@@ -1,0 +1,92 @@
+
+<div class="col-md-12">
+      <div class="card mb-4">
+          <h5 class="card-header row">
+            <div class="col-md-10"> <span> [users-edit-3] </span><a  class="menu_back" style="display: none;"><i class='bx bx-chevron-left'  class="arrow-back"></i></a></div>
+            <div class="col-md-2 cell-left">
+              <a href="javascript:void(0);" onclick="goBack();" class="btn btn-back btn-sm">[users-edit-4]</a>
+            </div>
+          </h5>
+      <div class="card-body">
+        <form class="form row" action="[language]/[pagename]" onsubmit="return validate();" method="post" enctype="multipart/form-data">
+        <input type="hidden" id="id" name="id" value="[request_id]" /> 
+        <hr />
+        <div class="col-md-6">
+          <b> [users-edit-5]  </b>  
+          <input type="text"   id="name" name="name" value="[name]" data-require="true" data-send="true"  placeholder="" value="" />
+        </div>
+        <div class="col-md-6">
+          <b>  [users-edit-6]  </b>  
+          <input type="text"   id="mobile" name="mobile" value="[mobile]" data-require="true" data-send="true"  placeholder="" />
+        </div>
+
+        <div class="col-md-6">
+          <b>  [users-edit-7] </b>  
+          <input type="text"   id="email" name="email" data-require="true" data-send="true"  placeholder="" value="[email]" />
+        </div>
+
+        <div class="col-md-6">
+          <b>  [users-edit-8]  </b>  
+          <input type="text"   id="address" name="address"  data-require="true" data-send="true"  placeholder="" value="[address]" />
+        </div>
+
+        <div class="col-md-6">
+          <b>  [users-edit-9] </b>  
+          <input type="password" id="password" name="password" data-require="true" data-send="true"  placeholder="" value="" />
+          <input type="hidden"   id="old_password" name="old_password"  data-require="true" data-send="true"  placeholder="" value="[old_password]" />
+        </div>
+
+        <div class="col-md-6">
+          <b>  [users-edit-10] </b>  
+          <input type="text" id="codeactivation" name="codeactivation" value="[codeactivation]" data-require="true" data-send="true"  placeholder="" value="[codeactivation]" />
+        </div>
+
+        <div class="col-md-6">
+          <b>  [users-edit-13]  </b>  
+          <input type="text" id="lang" name="lang" value="[lang]" data-require="true" data-send="true"  placeholder="" value="[lang]" />
+        </div>
+
+        <div class="col-md-6"> 
+          <b>  [users-edit-14]  </b>  
+          <a  href="javascript:void(0);" class="btn-upload" onclick="OpenUploadimage();">[users-edit-15]</a>
+          <input type="file" id="image" name="image" onchange="loadImage(event);"  multiple class="hidden"  />
+          <div id="output-image"><img class="img-output" src="../[old_image]" /></div>
+          <input type="text"   id="old_image" name="old_image"  placeholder="" value="[old_image]" style="display: none;"/>
+        </div>
+
+        <div class="col-md-6">
+          <b> [users-edit-16] </b>  
+          <input type="text"   id="facebook" name="facebook" value="[facebook]" data-require="true" data-send="true"  placeholder="" />
+        </div>
+
+        <div class="col-md-6">
+          <b>  [users-edit-17]  </b>  
+          <input type="text"   id="twitter" name="twitter" value="[twitter]" data-require="true" data-send="true"  placeholder="" />
+        </div>
+
+        <div class="col-md-6">
+          <b>   [users-edit-18]   </b>  
+          <input type="text"   id="instagram" name="instagram" value="[instagram]" data-require="true" data-send="true"  placeholder="" />
+        </div>
+
+        <div class="col-md-6">
+          <b class="label-small">[users-edit-19] </b>  
+          <label class="switch">
+            <input type="checkbox" id="is_active" name="is_active" value="1" />
+            <span class="slider round"></span>
+          </label>
+        </div>
+
+        <hr />
+        
+        <div class="row justify-content-md-center">
+          <p id="msg">[msg]</p>
+          <div class="col-md-2">
+            <input type="submit" value="[users-edit-20]"    class="btn btn-primary btn-1"  name="save" />
+            <input type="hidden" value="save"     name="saverequest" />
+          </div>
+        </div>
+        </form>
+      </div>
+      </div>
+      </div>

@@ -1,0 +1,177 @@
+<div class="page-title-bar page-title-bar-01">
+	<div class="page-title-bar-inner">
+		
+        <div class="container">
+            <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item tool"   data-file-ar="home-ar.gif" data-file-en="home-en.gif"><a href="[lang]/home">[profile-transaction-1]</a></li>
+                <li class="breadcrumb-item active" aria-current="page">[profile-transaction-2]</li>
+            </ol>
+            </nav>
+        </div>
+
+		<div class="container">
+			<div class="row row-xs-center">
+				<div class="col-md-12">
+					<div class="page-title-bar-heading">
+				        <h1 class="heading">[profile-transaction-3]</h1>			
+                    </div>
+				</div>
+			</div>
+		</div>
+
+	</div>
+</div>
+<section class="container">
+<div class="row profile-head">
+<div class="col-md-3">
+    <img src="[user-profile]" class="ico-profile" />
+</div>
+<div class="col-md-8">
+<img src="img/underline.svg" class="ico-curvey">
+<h2>[profile-transaction-4] [user-name]</h2>
+<p> <img src="img/category-white.svg" class="ico" /> <b>  [profile-transaction-5] : </b> [user-course-num]</p>
+
+    <div class="row">
+        <div class="col-md-6">
+            <p> <img src="img/certificate-white.svg" class="ico" /> <b> [profile-transaction-6] : </b> [user-transaction-num]</p>
+        </div>
+
+        <div class="col-md-6">
+            <p> <img src="img/date-white.svg" class="ico" /> <b> [profile-transaction-7] : </b> [user-last-date]</p>
+        </div>
+    
+        <div class="col-md-4">
+        </div>
+    </div>
+</div>
+</div>
+</div>
+</section>
+
+<br />
+<br />
+<br />
+
+<section class="container">
+<div class="row">
+    <div class="col-md-3 nav-menu">
+    <ul class="nav flex-column">
+        <li class="nav-item">
+            <a class="nav-link " aria-current="page" href="[lang]/profile"><img src="img/category.svg" class="ico-menu"> [profile-transaction-8] </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="[lang]/profile-transaction"> <img src="img/certificate.svg" /> [profile-transaction-9] </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" href="[lang]/profile-quizzes"><img src="img/exam.svg" />  [profile-transaction-10] </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link active" href="[lang]/profile-transaction">
+                <svg width="800px" height="800px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 10H10" stroke="#cb1d4d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M20.8333 11H18.2308C16.4465 11 15 12.3431 15 14C15 15.6569 16.4465 17 18.2308 17H20.8333C20.9167 17 20.9583 17 20.9935 16.9979C21.5328 16.965 21.9623 16.5662 21.9977 16.0654C22 16.0327 22 15.994 22 15.9167V12.0833C22 12.006 22 11.9673 21.9977 11.9346C21.9623 11.4338 21.5328 11.035 20.9935 11.0021C20.9583 11 20.9167 11 20.8333 11Z" stroke="#363853" stroke-width="1.5"/>
+                    <path d="M20.965 11C20.8873 9.1277 20.6366 7.97975 19.8284 7.17157C18.6569 6 16.7712 6 13 6H10C6.22876 6 4.34315 6 3.17157 7.17157C2 8.34315 2 10.2288 2 14C2 17.7712 2 19.6569 3.17157 20.8284C4.34315 22 6.22876 22 10 22H13C16.7712 22 18.6569 22 19.8284 20.8284C20.6366 20.0203 20.8873 18.8723 20.965 17" stroke="#363853" stroke-width="1.5"/>
+                    <path d="M6 6L9.73549 3.52313C10.7874 2.82562 12.2126 2.82562 13.2645 3.52313L17 6" stroke="#cb1d4d" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M17.9912 14H18.0002" stroke="#cb1d4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="en">Banking Transactions</span>
+                <span class="ar">المعاملات البنكية</span>
+            </a>
+        </li>
+
+        <hr />
+        
+        <li class="nav-item">
+            <a class="nav-link" href="[lang]/profile-personal"><img src="img/user-edit.svg" /> [profile-transaction-11] </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" href="[lang]/profile-change-image"><img src="img/user-edit.svg" /> 
+                <span class="en">Porofile Image</span>
+                <span class="ar">الصوره الشخصية</span>
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" href="[lang]/profile-change-password"><img src="img/password.svg" /> [profile-transaction-12] </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link"  href="[lang]/logout"><img src="img/logout.svg" /> [profile-transaction-13] </a>
+        </li>
+    </ul>
+    </div>
+    <div class="col-md-8">
+        
+        <table>
+        <thead>
+            <tr>
+                <th scope="col"></th>
+                <th scope="col">[profile-transaction-22]</th>
+                <th scope="col">[profile-transaction-23]</th>
+                <th scope="col">[profile-transaction-24]</th>
+                <th scope="col">[profile-transaction-25]</th>
+            </tr>
+        </thead>
+        <tbody>[html_]</tbody>
+        </table>
+
+        <!-- 
+        <div class="row">
+            <div class="col-md-4 col-sm-6 tab-item ">
+                <div class="item">
+                <h3> [profile-transaction-14] </h3>
+                <h2>1</h2>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-sm-6 tab-item ">
+                <div class="item">
+                <h3> [profile-transaction-15]</h3>
+                <h2>2</h2>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-sm-6 tab-item ">
+                <div class="item">
+                <h3>  [profile-transaction-16]</h3>
+                <h2>4</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+        <table>
+        <thead>
+            <tr>
+            <th scope="col"></th>
+            <th scope="col">[profile-transaction-17] </th>
+            <th scope="col">[profile-transaction-18]</th>
+            <th scope="col">[profile-transaction-19]</th>
+            </tr>
+        </thead>
+        <tbody>
+            [html_enrolled]
+        </tbody>
+        </table>
+        </div>
+        -->
+
+    </div>
+</div>
+</section>
+
+<br />
+<br />
+<br />
+<br /><style>
+.page-title-bar {
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+    margin-top: 20px !important;
+    margin-bottom: 20px !important;
+}
+</style>

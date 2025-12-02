@@ -1,0 +1,36 @@
+<section id="sec2">
+  <div class="container">
+    <div class="row">
+    <div class="section-title fl-wrap">
+      <h3> [message-details-4] </h3>
+      <p>  [message-details-5] </p>
+    </div>
+    </div>
+    <div class="main-about fl-wrap Forms">
+      <div class="justify-content-md-center">
+        <div class="col-lg-10 " style="margin:auto;">
+          <div class="row Forms">
+              <div class="col-lg-2"><label>[message-details-6]</lable></div>
+              <div class="col-lg-5"><p>[request_id]</p></div>
+              <div class="col-lg-2"><label>[message-details-7]</lable></div>
+              <div class="col-lg-3"><p>[datecreated]</p></div>
+
+
+              <div class="col-lg-2"><label>	[message-details-8] </lable></div>
+              <div class="col-lg-10"><p class="txt-blue">[title] </p></div>
+
+              <div class="col-lg-2"><label>[message-details-10]</lable></div>
+              <div class="col-lg-10">
+                <p>[message]</p>
+              </div>
+
+
+            </div>
+        </div>
+      </div>
+    </div>
+  <div class="sec-number">01.</div>.
+  <hr class="hr" />
+</div>
+</section>
+<div class="clear"></div>

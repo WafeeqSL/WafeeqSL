@@ -1,0 +1,173 @@
+
+<link href="https://www.jqueryscript.net/css/jquerysctipttop.css" rel="stylesheet" type="text/css">
+  <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js" integrity="sha384-ZMP7rVo3mIykV+2+9J3UJ46jBk0WLaUAdn689aCwoqbBJiSnjAK/l8WvCWPIPm49" crossorigin="anonymous"></script>
+ 
+  <link rel="stylesheet" href="dist/css/quill.css">
+  <link rel="stylesheet" href="dist/css/quill.snow.css">
+  <link rel="stylesheet" href="dist/css/quill.bubble.css">
+  <script src="dist/bootstrap-quill.js"></script>
+  <script src="dist/sprite.svg.js"></script>
+
+
+<div class="col-md-12">
+      <div class="card mb-4">
+          <h5 class="card-header row">
+            <div class="col-md-10"> 
+              <span class="en">Send New Email</span>
+              <span class="ar">ارسال اميل جديد</span><a  class="menu_back" style="display: none;"><i class='bx bx-chevron-left'  class="arrow-back"></i></a></div>
+            <div class="col-md-2 cell-left">
+              <a href="javascript:void(0);" onclick="goBack();" class="btn btn-back btn-sm">
+                <span class="en">BACK</span>
+                <span class="ar">العودة</span>
+              </a>
+            </div>
+          </h5>
+      <div class="card-body">
+        <form class="form row" action="[language]/[pagename]" onsubmit="return validate();" method="post" enctype="multipart/form-data">
+        <hr />
+        <div class="col-md-12">
+          <b>
+            <span class="en">Choose Email Student</span> 
+            <span class="ar">اختار اميلات المستخدمين</span> 
+          </b>  
+          [html_users]
+        </div>
+
+        <div class="col-md-8">
+          <b>
+            <span class="en">Subject</span> 
+            <span class="ar">العنوان</span> 
+          </b>  
+          <input type="text" id="subject" name="subject" value="[subject]" />
+        </div>
+        <div class="col-md-11">
+         <b> 
+            <span class="en">Message</span> 
+            <span class="ar">الرساله</span>
+         </b>
+        <div id="edit_message" style="margin-top: 30px;"></div>
+        <div class="editor-full" style="direction:ltr;">
+          <div id="document-full" class="ql-scroll-y" style="height: 300px;">
+          </div>
+        </div>
+
+         <textarea id="message" name="message" style="display:none;">[message]</textarea>
+
+
+
+        </div>
+       
+        <hr />
+        <div class="row justify-content-md-center">
+        <p id="msg">[msg]</p>
+          <div class="col-md-2">
+          
+          <input type="submit" value="[send-mail-add-7]"    class="btn btn-primary btn-1"    name="save" />
+          <input type="hidden" value="save"   name="saverequest" />
+          </div>
+        </div>
+        </form>
+      </div>
+      </div>
+</div>
+
+
+  <script>
+    var toolbarOptions = [
+      [{
+        'header': [1, 2, 3, 4, 5, 6, false]
+      }],
+      ['bold', 'italic', 'underline', 'strike'], // toggled buttons
+      ['blockquote', 'code-block'],
+
+      [{
+        'header': 1
+      }, {
+        'header': 2
+      }], // custom button values
+      [{
+        'list': 'ordered'
+      }, {
+        'list': 'bullet'
+      }],
+      [{
+        'script': 'sub'
+      }, {
+        'script': 'super'
+      }], // superscript/subscript
+      [{
+        'indent': '-1'
+      }, {
+        'indent': '+1'
+      }], // outdent/indent
+      [{
+        'direction': 'rtl'
+      }], // text direction
+
+      [{
+        'size': ['small', false, 'large', 'huge']
+      }], // custom dropdown
+
+      [{
+        'color': []
+      }, {
+        'background': []
+      }], // dropdown with defaults from theme
+      [{
+        'font': []
+      }],
+      [{
+        'align': []
+      }],
+      ['link', 'image'],
+
+      ['clean'] // remove formatting button
+    ];
+
+    var quillFull = new Quill('#document-full', {
+      modules: {
+        toolbar: toolbarOptions,
+        autoformat: true
+      },
+      theme: 'snow',
+      placeholder: "Write something..."
+    });
+
+    var quillCompact = new Quill('#document-compact', {
+      modules: {
+        form: {
+          submitKey: {
+            key: 'Enter',
+            shortKey: true
+          }
+        },
+        autoformat: true
+      },
+      theme: 'bubble',
+      placeholder: "Type a message. " + (/mac/i.test(navigator.platform) ? "⌘" : "Ctrl") + "+Enter to send."
+    });
+
+
+quillFull.on('text-change', function (delta, oldDelta, source) {
+    var content = $("#document-full").html();
+    content = content.replace('<div class="ql-tooltip ql-hidden"><a class="ql-preview" target="_blank" href="about:blank"></a><input type="text" data-formula="e=mc^2" data-link="https://quilljs.com" data-video="Embed URL"><a class="ql-action"></a><a class="ql-remove"></a></div>', '');
+    $("#message").val(content);
+});
+
+
+/*
+quillFull.on('text-change', function() {
+  alert("Ccc");
+  // sets the value of the hidden input to
+  // the editor content in Delta format
+  inputElement.value = JSON.stringify(quillCompact.getContents())
+
+  // you can alternatively use
+  // inputElement.value = quill.root.innerHTML
+  // if you want the data as HTML
+});
+*/
+
+
+  </script>

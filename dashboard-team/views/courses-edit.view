@@ -1,0 +1,318 @@
+
+<section class="hidden-section scroll-con-sec bot-element">
+<div class="container">
+
+  <div class="row">
+    <div class="section-title fl-wrap">
+      <h3> [courses-edit-1] </h3>
+      <p>  [courses-edit-41] </p>
+    </div>
+  </div>
+
+<form class="form" action="[language]/[pagename]" onsubmit="return validate();" method="post" enctype="multipart/form-data">
+  <div class="col-md-11 col-sm-11 shadow-reset bg-card">
+    <div class="main-about fl-wrap Forms">
+    <input type="hidden" id="id" name="id" value="[request_id]" /> 
+
+      <div class="row">
+        <hr />
+      <div class="col-md-6">
+          <b> [courses-edit-2]  </b>
+          <select name="categories" id="categories">
+            [html_categories]
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6">
+          <b> [courses-edit-4]  </b>
+          <input type="text"   id="name_en" name="name_en" data-require="true" data-send="true"   value="[name_en]" />
+        </div>
+        
+        <div class="col-md-6">
+          <b> [courses-edit-5]  </b>
+          <input type="text"   id="name_ar" name="name_ar"  data-require="true" data-send="true"   value="[name_ar]" />
+        </div>
+
+        <div class="col-md-6">
+          <b>  [courses-edit-27] </b>
+          <textarea id="short_en" name="short_en">[short_en]</textarea>
+        </div>
+
+        <div class="col-md-6">
+          <b>  [courses-edit-26] </b>
+          <textarea id="short_ar" name="short_ar">[short_ar]</textarea>
+        </div>
+
+
+        <div class="col-md-6">
+          <b>  [courses-edit-7] </b>
+          <textarea id="desc_en" name="desc_en" data-require="true" data-send="true"  >[desc_en]</textarea>
+        </div>
+
+        <div class="col-md-6">
+          <b>  [courses-edit-6] </b>
+          <textarea id="desc_ar" name="desc_ar" data-require="true" data-send="true"  placeholder="الاسم بالعربي">[desc_ar]</textarea>
+        </div>
+
+        <div class="col-md-6">
+          <b>  [courses-edit-8] </b>
+          <textarea id="condition_ar" name="condition_ar" data-require="true" data-send="true"  placeholder="متطلبات الدوره بالعربي">[condition_ar]</textarea>
+        </div>
+
+        <div class="col-md-6">
+           <b>  [courses-edit-9] </b>
+          <textarea id="condition_en" name="condition_en" data-require="true" data-send="true"  placeholder="متطلبات الدوره بالانجليزي ">[condition_en]</textarea>
+        </div>
+
+        <div class="col-md-6">
+          <b> [courses-edit-10] </b>
+          <textarea id="includes_ar" name="includes_ar" data-require="true" data-send="true"  >[includes_ar]</textarea>
+        </div>
+
+        <div class="col-md-6">
+           <b>  [courses-edit-11]   </b>
+          <textarea id="includes_en" name="includes_en" data-require="true" data-send="true"  >[includes_en]</textarea>
+        </div>
+
+        <div class="col-md-6">
+          <b> [courses-edit-12] </b>
+          <input type="date"   id="date_start" name="date_start"  data-require="true" data-send="true"  value="[date_start]" placeholder="الموبيل" />
+        </div>
+
+        <div class="col-md-6" style="display:none;">
+          <b> [courses-edit-13] </b>
+          <input type="date"   id="date_end" name="date_end"  data-require="true" data-send="true" value="[date_end]"  placeholder="نهايه الكورس" />
+        </div>
+
+        <div class="col-md-6">
+          <b>  [courses-edit-14] </b>
+          <input type="number"   id="price" name="price"  data-require="true" data-send="true" value="[price]"  placeholder="0" />
+        </div>
+
+        <div class="col-md-6">
+          <b>  [courses-edit-15] </b>
+          <input type="text"   id="keywords" name="keywords"  data-require="true" data-send="true" value="[keywords]" placeholder="اكتب هنا الكلمات المفتاحية" />
+        </div>
+
+        <div class="col-md-6">
+          <b>[courses-edit-16]</b>
+          <select name="status" id="status">
+            [html_status_options]
+          </select>
+        </div>
+
+        <div class="col-md-6"> 
+          <b>  [courses-edit-21]  </b>
+          <a  href="javascript:void(0);" class="btn-upload" onclick="OpenUploadimage();"> [courses-edit-23] </a>
+          <input type="file" id="image" name="image[]" onchange="loadImage(event);"  multiple class="hidden" />
+          <div id="output-image"></div>
+          <div>[html_old_images]</div>
+          <input type="text"   id="old_imgcourses"  name="old_imgcourses"  value='[old_imgcourses]' style="display: none;"/>
+        </div>
+
+
+        <div class="col-md-6"> 
+          <b>  [courses-edit-33]  </b>
+          <a  href="javascript:void(0);" class="btn-upload" onclick="OpenUploadimageEn();">     [courses-edit-23] </a>
+          <input type="file" id="images_en" name="images_en[]" onchange="loadImage_en(event);"  multiple class="hidden" />
+          <div id="output-image-en"></div>
+          <div>[html_old_images_en]</div>
+          <input type="text"   id="old_image_en" name="old_imgcourses_en" data-send="true" value='[old_image_en]' style="display: none;"/>
+        </div>
+
+        <div class="col-md-6">
+         <b>  [courses-edit-22] </b>
+          <input type="file" class="fileInp" id="fileInp" onchange="getFile(event)" />
+          <input type="text" id="url" name="url" value="[old_video]" style="display:none;"/>
+          <div id="ViewVedio" style="width: 400px; height: 300px;">[video_iframe]</div>
+          <span class="fileText"></span>
+          <div id="files"></div>
+          <input type="text" id="old_video" name="old_video" data-send="true"  value="[old_video]" style="display: none;"/>
+        </div>
+
+
+        <div class="col-md-6">
+          <b class="label-small"> [courses-edit-25] </b>
+          <label class="switch">
+            <input type="checkbox" id="is_active" name="is_active" value="1" />
+            <span class="slider round"></span>
+          </label>
+          <input type="hidden" id="current_is_active" value="[isactive]" />
+        </div>
+
+        <hr />
+
+        <div class="col-lg-6 justify-content-md-center"><p id="msg">[msg]</p></div>
+
+        <div class="row justify-content-md-center">
+          <div class="col-md-12">
+            <input type="submit" value="[courses-edit-17]"      class="btn btn-primary btn-1"  name="save" />
+            <input type="hidden" value="save"                 name="saverequest" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </form>
+<br />
+<br />
+<br />
+
+</div>
+</section>
+
+<script>
+
+// Set toggle button state based on database value
+$(document).ready(function() {
+    var currentActiveState = $('#current_is_active').val();
+    if(currentActiveState == '1') {
+        $('#is_active').prop('checked', true);
+    } else {
+        $('#is_active').prop('checked', false);
+    }
+});
+
+function validate() {
+  // This function is called by onsubmit
+  // The actual validation is handled by the click handler below
+  return true;
+}
+
+let key_start = "course_add";
+
+// Video upload variables
+var fileText = document.querySelector(".fileText");
+var progress = document.querySelector(".progress");
+var fileItem = "";
+var fileName = "";
+var percentVal;
+
+function getFile(e){
+  fileItem = e.target.files[0];
+  fileName = fileItem.name;
+  if(fileText) {
+    fileText.innerHTML = fileName;
+  }
+  
+  // Show file selected message
+  $("#msg").html("<p class='success'>Video file selected: " + fileName + "</p>");
+  
+  // Clear the old video preview and URL when new file is selected
+  $("#ViewVedio").html("");
+  $("#old_video").val("");
+  
+  // Automatically upload the video
+  uploadImage();
+}
+
+async function uploadImage() {
+  console.log("🎬 VIDEO UPLOAD: Starting video upload process...");
+
+  if (!fileItem || !fileItem.name) {
+    console.error("❌ VIDEO UPLOAD: No file selected");
+    $("#msg").html("<p class='error'>Please select a video file.</p>");
+    return false;
+  }
+
+  console.log("📁 VIDEO UPLOAD: File selected:", fileItem.name, "Size:", fileItem.size);
+  $("#msg").html("<p class='info'>Uploading video: " + fileItem.name + "...</p>");
+
+  const proxyEndpoint = 'https://wafeeq.com/includes/upload-proxy.php';
+  console.log("🌐 VIDEO UPLOAD: Using proxy endpoint:", proxyEndpoint);
+
+  const formData = new FormData();
+  formData.append('file', fileItem);
+  console.log("📦 VIDEO UPLOAD: FormData prepared with file");
+
+  const xhr = new XMLHttpRequest();
+
+  xhr.upload.onprogress = (event) => {
+    if (event.lengthComputable) {
+      const percentVal = Math.round((event.loaded / event.total) * 100);
+      console.log(`📈 VIDEO UPLOAD: Progress ${percentVal}%`);
+      $("#msg").html("<p class='info'>Uploading video: " + percentVal + "%</p>");
+    }
+  };
+
+  xhr.onload = () => {
+    console.log("📥 VIDEO UPLOAD: Upload completed, status:", xhr.status);
+    console.log("📥 VIDEO UPLOAD: Response:", xhr.responseText);
+
+    if (xhr.status >= 200 && xhr.status < 300) {
+      try {
+        const response = JSON.parse(xhr.response);
+        console.log("✅ VIDEO UPLOAD: Parsed response:", response);
+
+        if (response.result && response.result.uid) {
+          console.log("🎬 VIDEO UPLOAD: Video ID received:", response.result.uid);
+          $("#url").val(response.result.uid);
+          
+          // Update the video preview
+          var videoIframe = "<iframe src='https://customer-jmbvcz4fd4ept1s6.cloudflarestream.com/" + response.result.uid + "/iframe' style='border: none; border-radius: 10px;' height='100%' width='100%' allow='accelerometer; gyroscope; encrypted-media; picture-in-picture;' allowfullscreen='true'></iframe>";
+          $("#ViewVedio").html(videoIframe);
+          
+          $("#msg").html("<p class='success'>✅ Video uploaded successfully! You can now save the course.</p>");
+        } else {
+          console.error("❌ VIDEO UPLOAD: Invalid response structure:", response);
+          $("#msg").html("<p class='error'>Video upload failed: Invalid response format</p>");
+        }
+      } catch (e) {
+        console.error("❌ VIDEO UPLOAD: JSON parse error:", e, "Raw response:", xhr.responseText);
+        $("#msg").html("<p class='error'>Video upload failed: Invalid JSON response</p>");
+      }
+    } else {
+      console.error("❌ VIDEO UPLOAD: HTTP error:", xhr.status, xhr.responseText);
+      $("#msg").html("<p class='error'>Video upload failed: " + xhr.responseText + "</p>");
+    }
+  };
+
+  xhr.onerror = () => {
+    console.error("❌ VIDEO UPLOAD: Network error occurred");
+    $("#msg").html("<p class='error'>Video upload failed: Network error</p>");
+  };
+
+  xhr.ontimeout = () => {
+    console.error("❌ VIDEO UPLOAD: Upload timeout");
+    $("#msg").html("<p class='error'>Video upload failed: Timeout</p>");
+  };
+
+  console.log("🚀 VIDEO UPLOAD: Sending request to proxy...");
+  xhr.open('POST', proxyEndpoint);
+  xhr.send(formData);
+}
+
+$("input[type='submit']").click(function(e){
+
+  if( $("#name_en").val() == "" ){
+    $("#msg").html("<p class='error'>[courses-edit-35]</p>");
+    e.preventDefault();
+    return false;
+  }
+  else if( $("#name_ar").val() == "" ){
+    $("#msg").html("<p class='error'>[courses-edit-36]</p>");
+    e.preventDefault();
+    return false;
+  }
+
+  else if( $("#desc_en").val() == "" ){
+    $("#msg").html("<p class='error'>[courses-edit-38]</p>");
+    e.preventDefault();
+    return false;
+  }
+
+  else if( $("#desc_ar").val() == "" ){
+    $("#msg").html("<p class='error'>[courses-edit-39]</p>");
+    e.preventDefault();
+    return false;
+  }
+
+  // If validation passes, show loading message and allow form submission
+  $("#msg").html('<img src="../img/loading-1.gif" style="width: 50px; margin-left: 10px; margin-right: 10px;"/> [courses-edit-40]');
+  return true;
+
+});
+
+</script>

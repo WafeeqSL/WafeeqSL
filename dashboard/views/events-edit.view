@@ -1,0 +1,213 @@
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.4.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="css/editior-css/froala_editor.css">
+  <link rel="stylesheet" href="css/editior-css/froala_style.css">
+  <link rel="stylesheet" href="css/editior-css/plugins/code_view.css">
+  <link rel="stylesheet" href="css/editior-css/plugins/colors.css">
+  <link rel="stylesheet" href="css/editior-css/plugins/emoticons.css">
+  <link rel="stylesheet" href="css/editior-css/plugins/image_manager.css">
+  <link rel="stylesheet" href="css/editior-css/plugins/image.css">
+  <link rel="stylesheet" href="css/editior-css/plugins/line_breaker.css">
+  <link rel="stylesheet" href="css/editior-css/plugins/table.css">
+  <link rel="stylesheet" href="css/editior-css/plugins/char_counter.css">
+  <link rel="stylesheet" href="css/editior-css/plugins/video.css">
+  <link rel="stylesheet" href="css/editior-css/plugins/fullscreen.css">
+  <link rel="stylesheet" href="css/editior-css/plugins/file.css">
+  <link rel="stylesheet" href="css/editior-css/plugins/quick_insert.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.3.0/codemirror.min.css">
+  
+
+<script>
+$( document ).ready(function() {
+    $('input[name="parent"]').on('change', '', function (e) {
+        $('input[name="parent"]:checked').each(function () {
+            let value = $(this).val();
+
+            if(value == "2"){
+                $("#div_parent_id").css("display" , "block");
+            }
+        });
+    });
+});
+</script>
+<div class="col-md-12">
+      <div class="card mb-4">
+          <h5 class="card-header row">
+            <div class="col-md-10"> <span> [events-edit-1] </span><a  class="menu_back" style="display: none;"><i class='bx bx-chevron-left'  class="arrow-back"></i></a></div>
+            <div class="col-md-2 cell-left">
+              <a href="javascript:void(0);" onclick="goBack();" class="btn btn-back btn-sm">[events-edit-2]</a>
+            </div>
+          </h5>
+      <div class="card-body">
+        <form class="form row" action="[language]/[pagename]" onsubmit="return validate();" method="post" enctype="multipart/form-data">
+        <input type="hidden" id="id" name="id" value="[request_id]" /> 
+        <hr />
+        
+        <div class="col-md-6">
+          <b>[events-edit-5]</b>
+          <input type="text"   id="name_en" name="name_en" value="[name_en]" data-require="true" data-send="true"  placeholder="[events-edit-7]" value="" />
+        </div>
+        
+        <div class="col-md-6">
+          <b>[events-edit-6]</b>
+          <input type="text"   id="name_ar" name="name_ar" value="[name_ar]" data-require="true" data-send="true"  placeholder="[events-edit-8]" />
+        </div>
+
+        <div class="col-md-6">
+          <b>[events-edit-13]</b>
+          <input type="text"   id="address_en" name="address_en"  data-require="true" data-send="true"  placeholder="[events-edit-15]" value="[address_en]" />
+        </div>
+
+        <div class="col-md-6">
+          <b>[events-edit-14]</b>
+          <input type="text"   id="address_ar" name="address_ar"  data-require="true" data-send="true"  placeholder="[events-edit-16]" value="[address_ar]" />
+        </div>
+
+        <div class="col-md-6">
+          <b> [events-edit-17] </b>
+          <input type="date"   id="date" name="date" value="[date]" data-require="true" data-send="true"  placeholder="تاريخ المؤتمر" />
+        </div>
+
+        <div class="col-md-6"> 
+          <b>[events-edit-22]</b>
+          <a  href="javascript:void(0);" class="btn-upload" onclick="OpenUploadimage();"> [events-edit-23] </a>
+          <input type="file" id="image" name="image[]" onchange="loadImage(event);"  multiple class="hidden"/>
+          <div id="output-image"></div>
+          <input type="text"   id="old_imgevent" name="old_imgevent"  placeholder="" value='[old_imgevent]' style="display: none;"/>
+        </div>
+
+        <div class="col-md-6"> 
+          <b>[events-edit-27]</b>
+          <a  href="javascript:void(0);" class="btn-upload" onclick="OpenUploadvideo();">[events-edit-28]</a>
+          <input type="file" id="video" name="video[]" multiple class="hidden"/> <!-- onchange="loadImage(event);" -->
+          <input type="text"   id="old_videosevent" name="old_videosevent"  placeholder="" value='[old_videosevent]' style="display: none;"/>
+        </div>
+
+        <div class="col-md-6">
+          <b>[events-edit-18]</b>
+          <select name="status" id="status">
+              <option value="comming">[events-edit-19]</option>
+              <option value="finished">[events-edit-20]</option>
+              <option value="cancel">[events-edit-21]</option>
+          </select>
+        </div>
+
+
+        <div class="col-md-6">
+          <b> [events-edit-10] </b>
+          <div id="editor">
+            <div id="edit_ar" style="margin-top: 30px;"></div>
+          </div>
+
+          <textarea id="desc_ar" name="desc_ar" data-require="true" data-send="true"  placeholder="[events-edit-12]" style="display:none;">[desc_ar]</textarea>
+        </div>
+
+        <div class="col-md-6">
+          <b> [events-edit-9] </b>
+          <div id="editor">
+              <div id="edit_en" style="margin-top: 30px;"></div>
+          </div>
+
+          <textarea id="desc_en" name="desc_en" data-require="true" data-send="true"  placeholder="[events-edit-11]" style="display:none;">[desc_en]</textarea>
+        </div>
+
+
+        <div class="col-md-6">
+          <b class="label-small">[events-edit-29] </b>
+          <label class="switch">
+            <input type="checkbox" id="is_active" name="is_active" value="1" />
+            <span class="slider round"></span>
+          </label>
+        </div>
+
+        <hr />
+        <div class="row justify-content-md-center">
+          <p id="msg">[msg]</p>
+          <div class="col-md-2">
+            <input id="save_data"  type="submit" value="[events-edit-24]"  class="btn btn-primary btn-1"  name="save" />
+            <input type="hidden" value="save"     name="saverequest" />
+          </div>
+        </div>
+        </form>
+
+        <script>
+        $("input[name='save']").click(function(){
+          $("#msg").html('<img src="../img/loading-1.gif" style="width: 50px; margin-left: 10px; margin-right: 10px;"/> [events-edit-30]');
+        });
+        </script>
+      </div>
+      </div>
+      </div>
+
+
+      <script type="text/javascript"
+    src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.3.0/codemirror.min.js"></script>
+  <script type="text/javascript"
+    src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.3.0/mode/xml/xml.min.js"></script>
+
+  <script type="text/javascript" src="js/editior/froala_editor.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/align.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/char_counter.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/code_beautifier.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/code_view.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/colors.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/draggable.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/emoticons.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/entities.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/file.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/font_size.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/font_family.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/fullscreen.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/image.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/image_manager.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/line_breaker.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/inline_style.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/link.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/lists.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/paragraph_format.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/paragraph_style.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/quick_insert.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/quote.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/table.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/save.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/url.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/video.min.js"></script>
+
+<script>
+
+$("#edit_en").html($("#desc_en").val());
+$("#edit_ar").html($("#desc_ar").val());
+
+
+    (function () {
+      const editorInstance = new FroalaEditor('#edit_en', {
+        enter: FroalaEditor.ENTER_P,
+        events: {
+          initialized: function () {
+            const editor = this
+            document.getElementById('desc_en').innerHTML = editor.html.get()
+          },
+          contentChanged: function () {
+            const editor = this
+            document.getElementById('desc_en').innerHTML = editor.html.get()
+          }
+        }
+      })
+    })();
+
+    (function () {
+      const editorInstance = new FroalaEditor('#edit_ar', {
+        enter: FroalaEditor.ENTER_P,
+        events: {
+          initialized: function () {
+            const editor = this
+            document.getElementById('desc_ar').innerHTML = editor.html.get()
+          },
+          contentChanged: function () {
+            const editor = this
+            document.getElementById('desc_ar').innerHTML = editor.html.get()
+          }
+        }
+      })
+    })();
+
+</script>

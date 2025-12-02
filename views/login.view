@@ -1,0 +1,200 @@
+
+<br />
+<br />
+<br />
+<br />
+<br />
+<script src="https://www.gstatic.com/firebasejs/8.5.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.5.0/firebase-auth.js"></script>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyDqaf0XdsI_DXpELr53WCcgqDzVSRiojVE",
+  authDomain        : "wafeeq-ebab9.firebaseapp.com",
+  projectId         : "wafeeq-ebab9",
+  storageBucket     : "wafeeq-ebab9.appspot.com",
+  messagingSenderId : "901099847507",
+  appId             : "1:901099847507:web:430bfefed87a9133e7eba6",
+  measurementId: "G-58LKY93MKY"
+};
+
+firebase.initializeApp(firebaseConfig);
+var provider = new firebase.auth.TwitterAuthProvider();
+firebase.auth().languageCode = 'it';
+provider.setCustomParameters({
+  'lang': 'en'
+});
+
+function signInWithTwitter() {
+    firebase.auth().signInWithPopup(provider)
+        .then((result) => {
+            // User signed in successfully
+            const user = result.user;
+            console.log('User:', user);
+            document.getElementById("twitter_auth_id").value    = user.uid;
+            document.getElementById("twitter_given_name").value  = user.displayName;
+            document.getElementById("twitter_email").value      = user.email;
+            document.getElementById("twitter_photoURL").value   = user.photoURL;
+            /*
+            alert(user.uid);
+            alert(user.displayName);
+            alert(document.getElementById("twitter_email").value );
+            alert(user.photoURL);
+            alert('Signed in successfully!');
+            */
+            $("#save_twitter").click();
+        })
+        .catch((error) => {
+            // Handle errors here
+            console.error('Error during sign-in:', error.message);
+            alert('Failed to sign in. Please try again.');
+        });
+}
+
+</script>
+
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script>
+
+    function decodeJwtResponse(token) {
+    var base64Url = token.split(".")[1];
+    var base64 = base64Url.replace(/-/g, "+").replace(/_/g, "/");
+    var jsonPayload = decodeURIComponent(
+      atob(base64)
+        .split("")
+        .map(function (c) {
+          return "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2);
+        })
+        .join("")
+    );
+
+    return JSON.parse(jsonPayload);
+   }
+
+    function handleCredentialResponse(response) {
+        //alert(response.credential);
+
+        // decodeJwtResponse() is a custom function defined by you
+        // to decode the credential response.
+        const responsePayload = decodeJwtResponse(response.credential);
+
+        console.log("ID: "             + responsePayload.sub);
+        console.log('Full Name: '      + responsePayload.name);
+        console.log('Given Name: '     + responsePayload.given_name);
+        console.log('Family Name: '    + responsePayload.family_name);
+        console.log("Image URL: "      + responsePayload.picture);
+        console.log("Email: "          + responsePayload.email);
+        const firstName = responsePayload.given_name || responsePayload.name || responsePayload.email.split('@')[0] || 'User';
+        const cleanName = firstName.trim();
+        document.getElementById("given_name").value     =  cleanName;
+        document.getElementById("auth_id").value        =  responsePayload.sub;
+        document.getElementById("gmail_email").value    =  responsePayload.email;
+        document.getElementById("gmail_profile").value    =  responsePayload.picture;
+        document.getElementById("save_gmail").click();
+        
+    }
+    
+    function signOut(authID) {
+        document.getElementsByClassName("pro-data")[0].innerHTML = '';
+        document.querySelector("#btnWrap").classList.remove("hidden");
+        document.querySelector(".pro-data").classList.add("hidden");
+    }    
+</script>
+
+<form  method="post" action="[lang]/login" style="display:none;">
+    <input type="text"      id="given_name"      name="given_name" />
+    <input type="text"      id="auth_id"         name="auth_id" />
+    <input type="text"      id="gmail_email"     name="gmail_email" />
+    <input type="text"      id="gmail_profile"   name="gmail_profile" />
+    <input type="submit"    name="save_gmail"    id="save_gmail"  class="btn btn-primary" value="SAVE GMAIL" />
+    <input type="hidden"    name="login_gmail"   value="save_gmail" />
+</form>
+
+<form  method="post" action="[lang]/login" style="display:none;">
+    <input type="text"      id="twitter_given_name"      name="twitter_given_name"  />
+    <input type="text"      id="twitter_auth_id"         name="twitter_auth_id"     />
+    <input type="text"      id="twitter_email"           name="twitter_email"       />
+    <input type="text"      id="twitter_photoURL"        name="twitter_photoURL" />
+    <input type="submit"    name="save_twitter"          id="save_twitter"  class="btn btn-primary" value="SAVE TWITTER" />
+    <input type="hidden"    name="login_twitter"         value="save_twitter" />
+</form>
+
+<section class="container">
+<div class="row d-flex justify-content-center">
+<div class="col-md-6 align-items-center">
+    <form class="form login" method="post" action="">
+        <h3>[login-1]</h3>
+        <p>[login-12]</p>
+
+        <div id="buttonDiv"></div>
+
+        <div id="g_id_onload"
+            data-client_id="150273262455-bd45mpqouk0lp5fisjdc1ig6aiie05r3.apps.googleusercontent.com"
+            data-context="signin"
+            data-ux_mode="popup"
+            data-callback="handleCredentialResponse"
+            data-auto_prompt="true">
+        </div>
+
+        <div class="g_id_signin"
+            data-type="standard"
+            data-shape="rectangular"
+            data-theme="outline"
+            data-text="signin_with"
+            data-size="large"
+            data-logo_alignment="center">
+        </div>
+
+        <a onclick="signInWithTwitter()" class="btn-twitter"> <img src="img/twitter-blue.svg" /> [login-13]</a>
+        <div class="pro-data hidden"></div>
+
+        <div class="break-line" > <span>[login-2]</span> </div>
+
+        <div class="form-field">
+            <label for="email"> [login-4] &nbsp;<span class="required">*</span></label>
+            <input type="email" name="email" id="email" placeholder="[login-5]" autocomplete="email" data-require="true" data-send="true" />
+        </div>
+
+        <div class="form-field">
+            <label for="password"> [login-6] &nbsp;<span class="required">*</span></label>
+            <input type="password" name="password" id="password" placeholder="[login-7]" autocomplete="password" data-require="true" data-send="true" />
+        </div>
+
+		<p>
+            <input type="submit" name="save" class="btn btn-primary" value="[login-8]" /> <!-- onclick="saveData();" -->
+            <input type="hidden" name="login" value="save" />
+		</p>
+        <p id="loading">[msg]</p>
+
+		<p>
+	        <a href="[lang]/forget-password">[login-9]</a>
+		</p>
+
+
+	</form>
+
+    <br/>
+    <br/>
+    <br/>
+    <p style="text-align: center;">[login-10] <a href="[lang]/register"><b> [login-11] </b></a></p>
+</div>
+
+
+</div>
+
+</section>
+
+<br />
+<br />
+<br />
+<br />
+<style>
+.page-title-bar {
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+    margin-top: 20px !important;
+    margin-bottom: 20px !important;
+}
+</style>

@@ -1,0 +1,31 @@
+
+<br />
+<br />
+<section class="container">
+    <div class="success [display_success]">
+        <img src="img/happy.svg" />
+        <h3>[return-1]</h3>
+        <p>[return-2]</p>
+        <a class="btn btn-out-primary">[return-3]</a>
+    </div>
+
+    <div class="fail [display_fail]">
+        <img src="img/sad.svg" />
+        <h3>[return-4]</h3>
+        <p>[return-5]</p>
+        <a class="btn btn-out-primary">[return-3]</a>
+    </div>
+
+</section>
+
+<br />
+<br />
+<br />
+<br /><style>
+.page-title-bar {
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+    margin-top: 20px !important;
+    margin-bottom: 20px !important;
+}
+</style>

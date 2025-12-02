@@ -1,0 +1,242 @@
+<div class="row">
+    <div class="col-md-10">
+      <h4 class="fw-bold py-3 mb-4">  [questions-1] 
+        <div class="filter-bth">
+          <a href="[lang]/[pagename]" class="btn btn-outline-info">
+             [questions-3]
+          </a>
+          <a href="[lang]/[pagename]/active" class="btn btn-outline-warning">
+            [questions-3]
+          </a>
+          <a href="[lang]/[pagename]/not-active" class="btn btn-outline-warning">
+            [questions-5]
+          </a>
+        </div>
+        
+      </h4>
+    </div>
+    <div class="col-md-2 cell-left">
+      <a href="[lang]/questions-add" class="btn btn-outline-info"><i class='bx bx-plus'></i> [questions-6] </a>
+    </div>
+  </div>
+
+  <br />
+  <div>
+  <div class="card">
+    <h5 class="card-header row">
+      <div class="col-md-3">
+        <div class="navbar-nav">
+
+<form class="app-search" style="display:inline-block;" action="[language]/[pagename]" method="post">
+  <div class="nav-item d-flex align-items-center box-search">
+    <button class="btn input-group-text" type="submit" onclick="SearchKey();" style="padding:0px;">
+      <i class="bx bx-search fs-4 lh-0"></i>
+    </button>
+    <input type="search" name="keywords" id="keywords" class="form-control border-0 shadow-none" placeholder="[questions-7]" aria-label="[questions-7]">
+    <input class="submit" type="submit" value="Search" id="submitsearch" style="display:none;">
+  </div>
+</form>
+<script>
+  var input = document.getElementById("keywords");
+  input.addEventListener("keyup", function(event) {              
+    if (event.keyCode === 13) {
+      event.preventDefault();
+      document.getElementById("submitsearch").click();
+    }
+  });
+
+  function SearchKey(){
+    document.getElementById("submitsearch").click();
+  }
+</script>
+
+        </div>
+      </div>
+      <div class="col-md-9 cell-left">
+        <div class="btn-group">
+          <button type="button" class="btn btn-outline-info dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class='bx bx-sort-a-z' ></i> [questions-8]
+          </button>
+          <ul class="dropdown-menu" >
+            <li><a class="dropdown-item" href="[lang]/[pagename]/desc"> [questions-26]</a></li>
+            <li><a class="dropdown-item" href="[lang]/[pagename]/asc">  [questions-27] </a></li>
+          </ul>
+        </div>
+        <div class="btn-group" >
+          <button type="button" class="btn btn-outline-info dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class='bx bx-filter-alt'></i>  [questions-9]
+          </button>
+          <ul class="dropdown-menu" >
+            <li><a class="dropdown-item" href="[lang]/[pagename]">  [questions-2]</a></li>
+            <li><a class="dropdown-item" href="[lang]/[pagename]/active">   [questions-19] </a></li>
+            <li><a class="dropdown-item" href="[lang]/[pagename]/not-active">  [questions-20]   </a></li>
+          </ul>
+        </div>
+        <div class="btn-group" >
+          <button type="button" class="btn btn-outline-info dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class='bx bx-border-all'></i>[questions-10]
+          </button>
+          <ul class="dropdown-menu" >
+            <li><a class="dropdown-item" href="javascript:void(0);" onclick="gridView('table')">[questions-17]</a></li>
+            <li><a class="dropdown-item" href="javascript:void(0);" onclick="gridView('grid')">[questions-18]</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-md-10" style="font-size: 12px;margin: auto;text-align: center;">[msg_delete]</div>
+      <div class="col-md-10" style="font-size: 12px;margin: auto;text-align: center;"><p id="s_result">[msg_search]</p></div>
+    </h5>
+    <div class="table-responsive ">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>  #  </th>
+            <th>  [questions-11] </th>
+            <th>  [questions-12]  </th>
+            <th>  [questions-13] </th>
+            <th>  [questions-14] </th>
+            <th>  [questions-15] </th>
+            <th>  [questions-16] </th>
+          </tr>
+        </thead>
+        <tbody class="table-border-bottom-0" id="contain_data">
+          [html_data]
+        </tbody>
+      </table>
+    </div>
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-5 g-4" id="grid-view" style="padding: 20px;">[html_grid]</div>
+
+    <div id="loading"></div>
+  </div>
+  </div>
+<br /><br />
+      
+
+<div id="m_details" class="modal">
+  <div class="modal-content-del" style="height: 100%; overflow-x: scroll;">
+    <div class="modal-body">
+      <a onclick="closeModal();"><img src="img/close.svg" style="width: 30px; float: left; left: 20px; top: 5px; position: absolute;" /></a>
+       
+      <h2 class="modal_title"> تفاصيل سريعه </h2>
+      <div class="page-profile-display row" id="details_"></div>
+    </div>
+  </div>
+</div>
+
+<div
+  class="offcanvas offcanvas-start"
+  tabindex="-1"
+  id="offcanvasStart"
+  aria-labelledby="offcanvasStartLabel"
+>
+  <div class="offcanvas-header">
+    <h5 id="offcanvasStartLabel" class="offcanvas-title">المنتجات</h5>
+    <button
+      type="button"
+      class="btn-close text-reset"
+      data-bs-dismiss="offcanvas"
+      aria-label="Close"
+    ></button>
+  </div>
+  <div class="offcanvas-body mx-0 flex-grow-0" id="display_more_data"> <!--  my-auto -->
+    <p class="text-center">
+     ( 0 ) عدد المنتجات التي تخص هـذه الدرس 
+    </p>
+   
+  </div>
+</div>
+
+<div class="layout-overlay layout-menu-toggle"></div>
+</div>
+
+<div id="videos" style="display:none;"></div>
+
+
+<script src="https://www.gstatic.com/firebasejs/8.5.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.5.0/firebase-storage.js"></script>
+
+<script>
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDqaf0XdsI_DXpELr53WCcgqDzVSRiojVE",
+  authDomain: "wafeeq-ebab9.firebaseapp.com",
+  projectId: "wafeeq-ebab9",
+  storageBucket: "wafeeq-ebab9.appspot.com",
+  messagingSenderId: "901099847507",
+  appId: "1:901099847507:web:eac5143ad6f195e3e7eba6",
+  measurementId: "G-YFZ9X3Q0YC"
+};
+// Initialize Firebase
+firebase.initializeApp(firebaseConfig);
+
+// Get a reference to the storage service, which is used to create references in your storage bucket
+var storage = firebase.storage();
+
+// Create a storage reference from our storage service
+var storageRef = storage.ref();
+
+storageRef.child('vedio/001.mp4').getDownloadURL()
+  .then((url) => {
+    // `url` is the download URL for 'images/stars.jpg'
+
+    // This can be downloaded directly:
+    var xhr = new XMLHttpRequest();
+    xhr.responseType = 'blob';
+    xhr.onload = (event) => {
+      var blob = xhr.response;
+    };
+    xhr.open('GET', url);
+    //xhr.send();
+    //alert(url);
+    var data_file = '';
+        data_file += '<video width="320" height="240" controls>';
+        data_file += '<source src="'+ url +'" type="video/mp4">';
+        data_file += '<source src="movie.ogg" type="video/ogg">';
+        data_file += '<Your browser does not support the video tag.';
+        data_file += '</video>';
+       //alert(data_file);
+
+
+        document.getElementById("videos").innerHTML = data_file;
+  })
+  .catch((error) => {
+    // Handle any errors
+  });
+
+
+    // select BUTTOM
+const btn = document.querySelector('button')
+// ADD CLICK LISTENER TO THE BUTTON WE SELECTED
+btn.addEventListener('click',e =>{
+	// GET FILE FROM THE  FILE INPUT 
+	const file = document.querySelector('input').files[0]
+// MAKE A REFERNCE TO FIREBASE .
+	const storageRef = firebase.storage().ref()
+	// MAKE A CHILD REFERENCE . WE ARE MAKING A FOLDER  NAMED IMAGES AND ADDING THE FILE THE USER PICKED TO FIREBASE
+const final =storageRef.child(`2022/${file}`)
+// THIS UPLOAD THE FILE.. WE STORE IT IN A CONST TO DOWNLOAD THE THE FILE AND E.C.T
+	const task = final.put(file)
+
+task.on('state_changed',
+		// PROGRESS FUNCTION
+		function progress(progress){
+			console.log(progress.bytesTransferred / progress.totalBytes *100)
+		},  
+		function error(err){
+			console.log('There was An Err ' + err)
+		},
+		 function completed(){
+		 	final.getDownloadURL()
+		 	// RETURN A PROMISE
+		 	.then(url=>{
+		 		// SELECTING THE BODY AND APPENDING AN IMG TAG WITH  THE URL
+		 		document.querySelector('body').innerHTML =`<img src=${url} />`
+		 	})
+		 }
+
+		)
+
+})
+
+</script>

@@ -1,0 +1,173 @@
+<div class="container-xxl flex-grow-1 container-p-y">
+<h4 class="fw-bold py-3 mb-4">
+  <span class="text-muted fw-light">
+    <a href="/home"> 
+      <span class="ar">الصفحه الرئيسية </span>
+      <span class="en">Home</span>
+    </a> /
+  </span>  
+     <span class="ar">تعديل الملف الشخصي</span>
+    <span class="en">Edit Profile </span>
+  </h4>
+      <div class="row">
+      <div class="col-xl">
+                  <div class="card mb-4">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                      <h5 class="mb-0">
+                        <span class="en">Basic Information</span>
+                        <span class="ar">تعديل البيانات الشخصية</span>
+                      </h5>
+                      <small class="text-muted float-end"><p class="text-end">
+                        <span class="en">You can edit your profile data</span>
+                        <span class="ar">تعديل البيانات الشخصية</span>
+                      </p></small>
+                    </div>
+                    <div class="card-body">
+                      <form action="[language]/[pagename]" method="post" enctype="multipart/form-data">
+                        <div class="mb-3">
+                          <label class="form-label" for="basic-default-fullname">
+                            <span class="en">Full Name</span>
+                            <span class="ar">الاسم بالكامل</span>
+                          </label>
+                          <div class="input-group input-group-merge">
+                            <span id="basic-icon-default-fullname2" class="input-group-text"><i class="bx bx-user"></i></span>
+                            <input type="text" id="name" name="name" value="[name]" class="form-control" id="basic-icon-default-fullname" placeholder="John Doe" aria-label="John Doe" aria-describedby="basic-icon-default-fullname2" />
+                          </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                          <label class="form-label" for="basic-default-company">
+                            <span class="en">Phone No</span>
+                            <span class="ar">الهاتف</span>
+                          </label>
+                          <div class="input-group input-group-merge">
+                            <span id="basic-icon-default-phone2" class="input-group-text"><i class="bx bx-phone"></i></span>
+                            <input type="text" id="basic-icon-default-phone" value="[phone]" id="phone" name="phone"  class="form-control phone-mask" placeholder="20 102 0189 717" aria-label="658 799 8941" aria-describedby="basic-icon-default-phone2">
+                          </div>
+                        </div>
+
+                        <div class="mb-3">
+                          <label class="form-label" for="basic-default-email">
+                           <span class="en">Email</span>
+                            <span class="ar">البريد الالكتروني</span>
+                          </label>
+                          <div class="input-group input-group-merge">
+                            <span class="input-group-text"><i class="bx bx-envelope"></i></span>
+                            <input type="text" id="basic-icon-default-email" value="[email]" id="email" name="email" class="form-control" placeholder="john.doe" aria-label="john.doe" aria-describedby="basic-icon-default-email2">
+                            <span id="basic-icon-default-email2" class="input-group-text">@example.com</span>
+                          </div>
+
+                          <div class="form-text">You can use letters, numbers & periods</div>
+                        </div>
+
+                        <div class="mb-3">
+                          <label class="form-label" for="basic-default-phone">
+                            <span class="en">Address</span>
+                            <span class="ar">العنوان</span>
+                          </label>
+                          <div class="input-group input-group-merge">
+                            <span id="basic-icon-default-company2" class="input-group-text"><i class="bx bx-buildings"></i></span>
+                            <input type="text" id="basic-icon-default-company" value="[address]" id="address" name="address" class="form-control" placeholder="Write here address here ....." aria-label="Write here address here ....." aria-describedby="basic-icon-default-company2">
+                          </div>
+                        </div>
+
+                        <div class="mb-3" style="display:none;">
+                          <label class="form-label" for="basic-default-message">Note</label>
+                          <textarea
+                            id="basic-default-message"
+                            class="form-control"
+                            placeholder="Hi, Do you have a moment to talk Joe?"
+                          ></textarea>
+                        </div>
+                        <div><p>[msg]</p></div>
+
+                        <input type="submit" value="SAVE" name="save" class="btn btn-primary" />
+                        <input type="hidden" value="save"  name="updatedate" />
+
+                      </form>
+                    </div>
+                  </div>
+      </div>
+      <div class="col-xl">
+        <div class="card mb-4">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <h5 class="mb-0">
+                <span class="en">Change Password</span>
+                <span class="ar">كلمه المرور</span>
+              </h5>
+              <small class="text-muted float-end">
+                <span class="en">Using this part for change password</span>
+                <span class="ar">استخدام هذا الجزء لتغيير كلمة المرور</span>
+              </small>
+            </div>
+      <div class="card-body">
+            <form action="[language]/[pagename]" method="post" enctype="multipart/form-data">
+              <div class="mb-3">
+                <label class="form-label" for="basic-icon-default-fullname">
+                  <span class="en">Old Password</span>
+                  <span class="ar">كلمة المرور القديمة </span>
+                </label>
+                          <div class="input-group input-group-merge">
+                            <span id="basic-icon-default-oldpass" class="input-group-text"
+                              ><i class="bx bx-power-off"></i
+                            ></span>
+                            <input
+                              type="password"
+                              class="form-control"
+                              id="basic-icon-default-fullname"
+                              id="password" name="password"
+                              placeholder="old Password"
+                              aria-label="old Password"
+                              aria-describedby="basic-icon-default-oldpass"
+                            />
+                          </div>
+                        </div>
+                        <div class="mb-3">
+                          <label class="form-label" for="basic-icon-default-newpassword">
+                            <span class="en">New Password</span>
+                            <span class="ar">كلمة المرور الجديدة </span>
+                          </label>
+                          <div class="input-group input-group-merge">
+                            <span id="basic-icon-default-newpassword" class="input-group-text"
+                              ><i class="bx bx-power-off"></i
+                            ></span>
+                            <input
+                              type="password"
+                              id="basic-icon-default-newpassword"
+                              id="newpassword" name="newpassword"
+                              class="form-control"
+                              placeholder= "New Password"
+                              aria-label = "New Password"
+                              aria-describedby="basic-icon-default-newpassword"
+                            />
+                          </div>
+                        </div>
+                        <div class="mb-3">
+                          <label class="form-label" for="basic-icon-default-email">
+                            <span class="en">Confirm Password</span>
+                            <span class="ar">تاكيد المرور </span>
+                          </label>
+                          <div class="input-group input-group-merge">
+                            <span class="input-group-text"><i class="bx bx-power-off"></i></span>
+                            <input
+                              type="password"
+                              id="basic-icon-default-confirmpassword"
+                              id="confirmpassword" name="confirmpassword"
+                              class="form-control"
+                              placeholder="Confirm Password"
+                              aria-label="Confirm Password"
+                              aria-describedby="basic-icon-default-confirmpassword"
+                            />
+                            <span id="basic-icon-default-confirmpassword" class="input-group-text">*******</span>
+                          </div>
+                        </div>
+                        <div><p>[msg_pass]</p></div>
+            <input type="submit" value="[edit-20]" name="savepass" class="btn btn-primary" fl-btn color-bg" />
+            <input type="hidden" value="save"  name="updatepass" />
+
+        </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>

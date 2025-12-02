@@ -1,0 +1,210 @@
+<div class="page-title-bar page-title-bar-01">
+	<div class="page-title-bar-inner">
+		
+        <div class="container">
+            <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item tool"   data-file-ar="home-ar.gif" data-file-en="home-en.gif"><a href="[lang]/home">[about-us-1]</a></li>
+                <li class="breadcrumb-item active tool"   data-file-ar="about-ar.gif" data-file-en="about-en.gif" aria-current="page">[about-us-2]</li>
+            </ol>
+            </nav>
+        </div>
+
+		<div class="container">
+			<div class="row row-xs-center">
+				<div class="col-md-12">
+					<div class="page-title-bar-heading">
+				        <h1 class="heading"> [about-us-3] </h1>			
+                    </div>
+				</div>
+			</div>
+		</div>
+
+	</div>
+</div>
+
+
+<section class="container">
+<div class="row">
+    <div class="col-md-12 head-about">
+        <h5>[about-us-4]</h5>
+        <h2>[about-us-5]</h2>
+        <p>[about-us-6]</p>
+    </div>
+</div>
+
+
+<div class="row about-box-1" >
+    <div class="col-md-6" style="text-align:[direct]; padding-top:200px">
+        <img src="img/img-3.jpg" class="about-img-1" />
+        <img src="img/img-6.jpg" class="about-img-1 about-img-2" />
+    </div>
+    <div class="col-md-6">
+        <h2 class="head-2">[about-us-7]</h2>
+        <p class="p-about">[about-us-8]</p>
+    </div>
+</div>
+
+<div class="row about-box-2">
+    <div class="col-md-6">
+        <h2 class="head-2">[about-us-25]</h2>
+        <p class="p-about">[about-us-26]</p>
+    </div>
+    <div class="col-md-6" style="text-align: [not_direct];" ><img src="img/about/what-is-wafeeq-[lang].jpg"  class="about-img-3" /></div>
+</div>
+
+<div class="row about-box-2">
+    <div class="col-md-6" style="text-align: [direct];" ><img src="img/about/vision-[lang].jpg"  class="about-img-3" /></div>
+
+    <div class="col-md-6">
+        <h2 class="head-2">[about-us-9]</h2>
+        <p class="p-about">[about-us-10]</p>
+    </div>
+    
+</div>
+
+
+<div class="row about-box-2">
+    
+    <div class="col-md-4" style="text-align: [not_direct];" ><img src="img/img-4.jpg"  class="about-img-1" /></div>
+    <div class="col-md-4" style="text-align: [direct];"><img src="img/img-5.png"  class="about-img-1" /></div>
+
+    <div class="col-md-4">
+        <h2 class="head-2">[about-us-23]</h2>
+        <p class="p-about">[about-us-24]</p>
+    </div>
+</div>
+
+
+<div class="row about-box-2">
+    <div class="col-md-6">
+        <h2 class="head-2">[about-us-27]</h2>
+        <p class="p-about">[about-us-28]</p>
+    </div>
+    <div class="col-md-6" style="text-align: [not_direct];" ><img src="img/about/why-wafeeq-[lang].jpg"  class="about-img-3" /></div>
+</div>
+
+
+<div class="row justify-content-center">
+    <h2>[about-us-11]</h2>
+    <br/>
+    <br/>
+    <br/>
+</div>
+
+<div class="row justify-content-center">
+<div class="col-md-4">
+<div class="col-md-6" style="text-align: [not_direct];" ><img src="img/about/goals-[lang].jpg"  class="about-img-3" /></div>
+</div>
+<div class="col-md-8 col-sm-12">
+
+<div class="row">
+    <div class="col-md-4 col-sm-6 about-item ">
+    <div class="item">
+        <h3><img src="img/icons/idea.svg" /> [about-us-12]</h3>
+        <p>[about-us-13]</p>
+    </div>
+    </div>
+
+    <div class="col-md-4 col-sm-6 about-item ">
+    <div class="item">
+        <h3><img src="img/icons/quality.svg" /> [about-us-14]</h3>
+        <p>[about-us-15]</p>
+    </div>
+    </div>
+
+    <div class="col-md-4 col-sm-6 about-item ">
+    <div class="item">
+        <h3><img src="img/icons/flag.svg" /> [about-us-16]</h3>
+        <p>[about-us-17]</p>
+    </div>
+    </div>
+
+    <div class="col-md-4 col-sm-6 about-item ">
+    <div class="item">
+        <h3> <img src="img/icons/earth.svg" /> [about-us-18]</h3>
+        <p>[about-us-19]</p>
+    </div>
+    </div>
+
+    <div class="col-md-4 col-sm-6 about-item ">
+    <div class="item">
+        <h3><img src="img/icons/sustainability.svg" /> [about-us-20]</h3>
+        <p>[about-us-21]</p>
+    </div>
+    </div>
+</div>
+</div>
+   
+
+</div>
+</section>
+
+
+<section class="about-gallery" >
+<div class="container">
+<div class="row justify-content-center">
+<br/>
+    <br/>
+    <br/>
+    <br/>
+    <br/>
+    <h2 class="head-about">[about-us-22]</h2>
+    <br/>
+    <br/>
+    <br/>
+</div>
+
+
+
+<link href="js/lightgallery/lightgallery-bundle.css" rel="stylesheet" />
+<link href="js/lightgallery/lg-thumbnail.css"   rel="stylesheet" />
+<link href="js/lightgallery/lg-transitions.css" rel="stylesheet">
+<link href="js/lightgallery/lg-zoom.css"        rel="stylesheet">
+<link href="js/lightgallery/lg-video.css"       rel="stylesheet">
+<link   href="js/lightgallery/video-js.css" rel="stylesheet">
+<script src="js/lightgallery/video.js"></script>
+
+<div class="row mx-0" id="gallery-about">
+[html_about_images]
+</div>
+
+<style>
+.img-about {
+  height: 40vh !important;
+  object-fit: cover;
+}
+</style>
+
+
+<script src="js/lightgallery/lightgallery.min.js"></script>
+<script src="js/lightgallery/lg-pager.min.js"></script>
+<script src="js/lightgallery/lg-autoplay.min.js"></script>
+<script src="js/lightgallery/lg-fullscreen.min.js"></script>
+<script src="js/lightgallery/lg-zoom.min.js"></script>
+<script src="js/lightgallery/lg-hash.min.js"></script>
+<script src="js/lightgallery/lg-share.min.js"></script>
+<script src="js/lightgallery/lg-video.min.js"></script>
+<script src="js/lightgallery/lg-thumbnail.min.js"></script>
+<script src="js/lightgallery/lg-rotate.min.js"></script>
+<script>
+    lightGallery(document.getElementById('gallery-about'), {
+        selector    : '.lg-item',
+        plugins     : [lgZoom,   lgThumbnail],
+    });
+</script>
+
+
+</section>
+
+<br />
+<br />
+<br />
+<br /><style>
+.page-title-bar {
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+    margin-top: 20px !important;
+    margin-bottom: 20px !important;
+}
+</style>

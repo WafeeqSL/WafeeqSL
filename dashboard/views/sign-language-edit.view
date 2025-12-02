@@ -1,0 +1,196 @@
+
+<style>
+    
+form {
+  margin: 0px auto;
+  border-radius: .3rem;
+  padding: 1.3rem;
+  border: #2274ac40 1px solid;
+  text-align:center;
+}
+input {
+    width: 90%;
+    border: 0;
+    padding: 20px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    border: 1px solid #839af5;
+}
+.btn-upload {
+  width: 100%;
+  padding: .5rem;
+  border: 0;
+  background: #fe6f27;
+  font-size: 1.1em;
+  color: #fff;
+  text-shadow: 1px 1px 0px rgba(0, 0, 0, .4);
+  box-shadow: 0px 3px 0px #fe6f27;
+  margin-top: 1.2rem;
+  text-align:center;
+}
+.btn-upload:hover {
+    background: #696cff;
+    color: #b5b5b5;
+    box-shadow: none;
+}
+.form-control {
+    display: block;
+    width: 100%;
+    height: calc(1.5em + .75rem + 2px);
+    padding: .375rem .75rem;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #d6d8db;
+    background-color: #3c4760;
+    background-clip: padding-box;
+    border: 1px solid #72a7db;
+    border-radius: .25rem;
+    transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+}
+.progress {
+    background-color: #3fee8c;
+    position: relative;
+    margin: 20px;
+    height: 1.2rem;
+}
+.progress-bar {
+    background-color: #7eeed8;
+    width: 100%;
+    height: 1.2rem;
+}
+progress::-webkit-progress-value {
+    background: #3fee8c;
+}
+progress::-webkit-progress-bar {
+    background: #1e1e3c;
+}
+progress::-moz-progress-bar {
+    background: #3fee8c;
+}
+</style>
+
+<div class="col-md-12">
+      <div class="card mb-4">
+          <h5 class="card-header row">
+            <div class="col-md-10"> <span>  [sign-language-edit-1] </span><a  class="menu_back" style="display: none;"><i class='bx bx-chevron-left'  class="arrow-back"></i></a></div>
+            <div class="col-md-2 cell-left">
+              <a href="[lang]/sign-language" class="btn btn-back btn-sm">[sign-language-edit-2]</a>
+            </div>
+          </h5>
+      <div class="card-body" style="padding:30px;">
+  <form class="form row" action="[language]/[pagename]" onsubmit="return validate();" method="post" enctype="multipart/form-data">
+        <input type="hidden" id="id" name="id" value="[request_id]" /> 
+        <input type="hidden" id="key" name="key" value="[key]" /> 
+        <div class="col-md-6">
+          <b>  [sign-language-edit-4] </b>
+          <p class="p_short_title">[name_en]</p>
+          <a  href="javascript:void(0);" class="btn-upload" onclick="openUpload('image_en');">[sign-language-edit-6]</a>
+          <input type="file" id="image_en" name="image_en" onchange="loadImage(event);"  multiple class="hidden"/>
+          <div id="output-image"><img src="../[old_image_en]" class="img-output" /></div>
+          <input type="text"   id="old_image_en" name="old_image_en" value="[old_image_en]" style="display: none;"/>
+        </div>
+
+        <div class="col-md-6">
+            <b> [sign-language-edit-5] </b>
+            <p class="p_short_title">[name_ar]</p>
+            <a  href="javascript:void(0);" class="btn-upload" onclick="openUpload('image_ar');">[sign-language-edit-7]</a>
+            <input type="file" id="image_ar" name="image_ar" onchange="loadImage_output(event);"  multiple class="hidden"/>
+            <div id="output-image-ar"><img src="../[old_image_ar]" class="img-output" /></div>
+            <input type="text"   id="old_image_ar" name="old_image_ar"  value="[old_image_ar]" style="display: none;"/>
+        </div>
+
+        <hr />
+
+        <div class="row justify-content-md-center">
+          <p id="msg">[msg]</p>
+          <div class="col-md-2">
+            <input type="submit" value="[sign-language-edit-8]"    class="btn btn-primary btn-1"  name="save" />
+            <input type="hidden" value="save"     name="saverequest" />
+          </div>
+        </div>
+
+  </form>
+  </div>
+  </div>
+</div>
+
+<script>
+function _(abc) {
+    return document.getElementById(abc);
+}
+function uploadFileHandler() {
+
+    document.getElementById('progressDiv').style.display='block';
+    var file = _("uploadingfile_video_en").files[0];
+    var formdata = new FormData();
+    formdata.append("uploadingfile_video_en", file);
+    formdata.append("id" , document.getElementById("id").value );
+    formdata.append("key" , document.getElementById("key").value );
+    formdata.append("old_video_en" , document.getElementById("old_video_en").value );
+    var ajax = new XMLHttpRequest();
+    ajax.upload.addEventListener("progress", progressHandler, false);
+    ajax.addEventListener("load", completeHandler, false);
+    ajax.addEventListener("error", errorHandler, false);
+    ajax.addEventListener("abort", abortHandler, false);
+    ajax.open("POST", "upload-sign-language.php");
+    ajax.send(formdata);
+}
+function progressHandler(event) {
+    var loaded = new Number((event.loaded / 1048576));//Make loaded a "number" and divide bytes to get Megabytes
+    var total = new Number((event.total / 1048576));//Make total file size a "number" and divide bytes to get Megabytes
+    _("uploaded_progress").innerHTML = "Uploaded " + loaded.toPrecision(5) + " Megabytes of " + total.toPrecision(5);//String output
+    var percent = (event.loaded / event.total) * 100;//Get percentage of upload progress
+    _("progressBar").value = Math.round(percent);//Round value to solid
+    _("status").innerHTML = Math.round(percent) + "% uploaded";//String output
+}
+function completeHandler(event) {
+    _("status").innerHTML = event.target.responseText;//Build and show response text
+    _("progressBar").value = 0;//Set progress bar to 0
+    document.getElementById('progressDiv').style.display = 'none';//Hide progress bar
+}
+function errorHandler(event) {
+    _("status").innerHTML = "Upload Failed";//Switch status to upload failed
+}
+function abortHandler(event) {
+    _("status").innerHTML = "Upload Aborted";//Switch status to aborted
+}
+
+
+function uploadFileHandlerAR() {
+
+    document.getElementById('progressDivAR').style.display='block';
+    var file = _("uploadingfile_video_ar").files[0];
+    var formdata = new FormData();
+    formdata.append("uploadingfile_video_ar", file);
+    formdata.append("id" , document.getElementById("id_ar").value );
+    formdata.append("key" , document.getElementById("key_ar").value );
+    formdata.append("old_video_ar" , document.getElementById("old_video_ar").value );
+    var ajax = new XMLHttpRequest();
+    ajax.upload.addEventListener("progress", progressHandlerAR, false);
+    ajax.addEventListener("load", completeHandlerAR, false);
+    ajax.addEventListener("error", errorHandlerAR, false);
+    ajax.addEventListener("abort", abortHandlerAR, false);
+    ajax.open("POST", "upload-sign-language-ar.php");
+    ajax.send(formdata);
+}
+function progressHandlerAR(event) {
+    var loaded = new Number((event.loaded / 1048576));//Make loaded a "number" and divide bytes to get Megabytes
+    var total = new Number((event.total / 1048576));//Make total file size a "number" and divide bytes to get Megabytes
+    _("uploaded_progressAR").innerHTML = "Uploaded " + loaded.toPrecision(5) + " Megabytes of " + total.toPrecision(5);//String output
+    var percent = (event.loaded / event.total) * 100;//Get percentage of upload progress
+    _("progressBarAR").value = Math.round(percent);//Round value to solid
+    _("statusAR").innerHTML = Math.round(percent) + "% uploaded";//String output
+}
+function completeHandlerAR(event) {
+    _("statusAR").innerHTML = event.target.responseText;//Build and show response text
+    _("progressBarAR").value = 0;//Set progress bar to 0
+    document.getElementById('progressDivAR').style.display = 'none';//Hide progress bar
+}
+function errorHandlerAR(event) {
+    _("statusAR").innerHTML = "Upload Failed";//Switch status to upload failed
+}
+function abortHandlerAR(event) {
+    _("statusAR").innerHTML = "Upload Aborted";//Switch status to aborted
+}
+</script>

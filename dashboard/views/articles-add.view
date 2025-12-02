@@ -1,0 +1,213 @@
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.4.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="css/editior-css/froala_editor.css">
+  <link rel="stylesheet" href="css/editior-css/froala_style.css">
+  <link rel="stylesheet" href="css/editior-css/plugins/code_view.css">
+  <link rel="stylesheet" href="css/editior-css/plugins/colors.css">
+  <link rel="stylesheet" href="css/editior-css/plugins/emoticons.css">
+  <link rel="stylesheet" href="css/editior-css/plugins/image_manager.css">
+  <link rel="stylesheet" href="css/editior-css/plugins/image.css">
+  <link rel="stylesheet" href="css/editior-css/plugins/line_breaker.css">
+  <link rel="stylesheet" href="css/editior-css/plugins/table.css">
+  <link rel="stylesheet" href="css/editior-css/plugins/char_counter.css">
+  <link rel="stylesheet" href="css/editior-css/plugins/video.css">
+  <link rel="stylesheet" href="css/editior-css/plugins/fullscreen.css">
+  <link rel="stylesheet" href="css/editior-css/plugins/file.css">
+  <link rel="stylesheet" href="css/editior-css/plugins/quick_insert.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.3.0/codemirror.min.css">
+
+
+<script>
+$( document ).ready(function() {
+    $('input[name="parent"]').on('change', '', function (e) {
+        $('input[name="parent"]:checked').each(function () {
+            let value = $(this).val();
+
+            if(value == "2"){
+                $("#div_parent_id").css("display" , "block");
+            }
+        });
+    });
+});
+</script>
+<div class="col-md-12">
+      <div class="card mb-4">
+          <h5 class="card-header row">
+            <div class="col-md-10"> <span> [articles-add-1] </span><a  class="menu_back" style="display: none;"><i class='bx bx-chevron-left' class="arrow-back"></i></a></div>
+            <div class="col-md-2 cell-left">
+              <a href="javascript:void(0);" onclick="goBack();" class="btn btn-back btn-sm">العودة</a>
+            </div>
+          </h5>
+      <div class="card-body">
+        <form class="form row" action="[language]/[pagename]" method="post" enctype="multipart/form-data">
+        <hr />
+
+      <div class="row">
+        <div class="col-md-10">
+          <ul class="nav nav-tabs " role="tablist">
+              <li class="nav-item">
+                    <button type="button" class="nav-link active" role="tab" data-bs-toggle="tab" data-bs-target="#navs-ar" aria-controls="navs-ar" aria-selected="false">
+                      <img src="img/ar.svg" class="ico-lang" /> [articles-add-2]
+                    </button>
+              </li>
+              <li class="nav-item">
+                    <button type="button" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#navs-en" aria-controls="navs-en" aria-selected="false">
+                      <img src="img/en.svg" class="ico-lang" /> [articles-add-3]
+                    </button>
+              </li>
+          </ul>
+          <div class="tab-content">
+              <div class="tab-pane fade active show" id="navs-ar" role="tabpanel">
+                <div class="col-md-12">
+                  <b>  [articles-add-4] </b>
+                  <input type="text"   id="title_ar" name="title_ar"  data-require="true" data-send="true"  placeholder="" />
+                </div>
+
+                <div class="col-md-12">
+                  <b> [articles-add-5] </b>
+                  <div id="editor">
+                    <div id="edit_ar" style="margin-top: 30px;">
+                    </div>
+                  </div>
+
+                  <textarea id="desc_ar" name="desc_ar" data-require="true" data-send="true" style="display:none;"></textarea>
+                </div>
+
+              </div>
+              <div class="tab-pane fade" id="navs-en" role="tabpanel">
+                <div class="col-md-12">
+                  <b>  [articles-add-6] </b>
+                  <input type="text"   id="title_en" name="title_en" data-require="true" data-send="true"  placeholder="" value="" />
+                </div>
+                <div class="col-md-12">
+                  <b> [articles-add-7] </b>
+                  <div id="editor">
+                    <div id="edit_en" style="margin-top: 30px;">
+                    </div>
+                  </div>
+
+                  <textarea id="desc_en" name="desc_en" data-require="true" data-send="true"  style="display:none;"></textarea>
+                </div>
+              </div>
+          </div>
+    <br/>
+        <br/>
+        <br/>
+        </div>
+
+        <div class="col-md-2">
+            <div class="col-md-12">
+              <b> [articles-add-8] </b>
+              <select name="status" id="status">
+                  <option value="publish">نشره</option>
+                  <option value="not-publish">عدم نشره</option>
+              </select>
+            </div>
+
+            <div class="col-md-12">
+              <b>  [articles-add-9] </b>
+              <input type="date"   id="data_publish" name="data_publish"  data-require="true" data-send="true"  placeholder="[articles-add-13]" />
+            </div>
+
+            <div class="col-md-12"> 
+              <b>    [articles-add-10]</b>
+              <a  href="javascript:void(0);" class="btn-upload" onclick="OpenUploadimage();"> [articles-add-11]</a>
+              <input type="file" id="image" name="image[]" onchange="loadImage(event);" accept="image/*" multiple style="display: none;" />
+              <div id="output-image"></div>
+              <input type="text"   id="old_image"  data-send="true"  placeholder="" value="" style="display: none;"/>
+            </div>
+        </div>
+
+      </div>
+
+
+        <hr />
+
+
+        <div class="row justify-content-md-center">
+        <p id="msg">[msg]</p>
+          <div class="col-md-2">
+            <input type="submit" value="[articles-add-12]"    class="btn btn-primary btn-1"    name="save" />
+            <input type="hidden" value="save"   name="saverequest" />
+          </div>
+        </div>
+        </form>
+      </div>
+      </div>
+      </div>
+
+  
+
+
+<div id="preview" class="fr-view"></div>
+
+
+<script type="text/javascript"
+    src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.3.0/codemirror.min.js"></script>
+  <script type="text/javascript"
+    src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.3.0/mode/xml/xml.min.js"></script>
+
+  <script type="text/javascript" src="js/editior/froala_editor.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/align.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/char_counter.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/code_beautifier.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/code_view.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/colors.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/draggable.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/emoticons.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/entities.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/file.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/font_size.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/font_family.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/fullscreen.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/image.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/image_manager.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/line_breaker.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/inline_style.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/link.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/lists.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/paragraph_format.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/paragraph_style.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/quick_insert.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/quote.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/table.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/save.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/url.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/video.min.js"></script>
+
+<script>
+
+    (function () {
+      const editorInstance = new FroalaEditor('#edit_en', {
+        enter: FroalaEditor.ENTER_P,
+        events: {
+          initialized: function () {
+            const editor = this
+            document.getElementById('desc_en').innerHTML = editor.html.get()
+          },
+          contentChanged: function () {
+            const editor = this
+            document.getElementById('desc_en').innerHTML = editor.html.get()
+          }
+        }
+      })
+    })();
+
+    (function () {
+      const editorInstance = new FroalaEditor('#edit_ar', {
+        enter: FroalaEditor.ENTER_P,
+        events: {
+          initialized: function () {
+            const editor = this
+            document.getElementById('desc_ar').innerHTML = editor.html.get()
+          },
+          contentChanged: function () {
+            const editor = this
+            document.getElementById('desc_ar').innerHTML = editor.html.get()
+          }
+        }
+      })
+    })();
+
+    
+
+</script>

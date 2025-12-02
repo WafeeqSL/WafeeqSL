@@ -1,0 +1,1141 @@
+<style>
+/* Selected but WRONG */
+.form-check.selected:not(.correct) {
+    background: #f8d7da !important;
+    border-color: #dc3545 !important;
+    box-shadow: 0 0 0 0.2rem rgba(220,53,69,.25);
+}
+/* Selected AND correct */
+.form-check.selected.correct {
+    background: #d4edda !important;
+    border-color: #28a745 !important;
+    box-shadow: 0 0 0 0.2rem rgba(40,167,69,.25);
+}
+/* Just correct (when user picked wrong) */
+.form-check.correct:not(.selected) {
+    background: #d4edda !important;
+    border-color: #28a745 !important;
+}
+</style>
+<div class="page-title-bar page-title-bar-01">
+    <div class="page-title-bar-inner">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="[lang]/home">
+                        <span class="en">Home</span>
+                        <span class="ar">الرئيسية</span>
+                    </a></li>
+                    <li class="breadcrumb-item"><a href="[lang]/courses">
+                        <span class="en">Courses</span>
+                        <span class="ar">الدورات</span>
+                    </a></li>
+                    <li class="breadcrumb-item active" aria-current="page">[course_name]</li>
+                </ol>
+            </nav>
+        </div>
+        <div class="container">
+            <div class="row row-xs-center">
+                <div class="col-md-12">
+                    <div class="page-title-bar-heading">
+                        <h1 class="heading">[course_name]</h1>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<section class="container mt-4">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">[course_name]</h5>
+                    <div class="progress mt-2">
+                        <div class="progress-bar" role="progressbar" style="width: [course_progress]%" aria-valuenow="[course_progress]" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <small>
+                        <span class="en">[completed_lessons] of [total_lessons] lessons completed</span>
+                        <span class="ar">تم إكمال [completed_lessons] من [total_lessons] دروس</span>
+                    </small>
+                </div>
+                <div class="card-body p-0">
+                    <div class="list-group list-group-flush">
+                        [html_lessons_sidebar]
+                    </div>
+                </div>
+            </div>
+           
+            <!-- Final Quiz Section (if exists) -->
+            <div class="card mt-3" id="finalQuizSection" style="display: none;">
+                <div class="card-body text-center">
+                    <h5>
+                        <span class="en">🎯 Final Course Quiz</span>
+                        <span class="ar">🎯 الاختبار النهائي للدورة</span>
+                    </h5>
+                    <p>
+                        <span class="en">Complete all lessons to unlock</span>
+                        <span class="ar">أكمل جميع الدروس لفتح الاختبار</span>
+                    </p>
+                    <a href="/[lang]/quizzes/[course_id]" class="btn btn-primary" id="finalQuizBtn">
+                        <span class="en">Take Final Quiz</span>
+                        <span class="ar">خذ الاختبار النهائي</span>
+                    </a>
+                </div>
+            </div>
+           
+            <!-- Certificate Section -->
+            <div class="card mt-3" id="certificateSection" style="display: none;">
+                <div class="card-body text-center">
+                    <h5>
+                        <span class="en">🏆 Course Completed!</span>
+                        <span class="ar">🏆 تمت الدورة!</span>
+                    </h5>
+                    <p>
+                        <span class="en">Congratulations! You have completed all lessons.</span>
+                        <span class="ar">تهانينا! لقد أكملت جميع الدروس.</span>
+                    </p>
+                    <div id="loading-certification">
+                        [get_certification]
+                    </div>
+                </div>
+            </div>
+           
+            <style>
+            /* Brand Colors */
+            :root {
+                --brand-purple: #4d267c;
+                --brand-orange: #ef8010;
+                --brand-pink: #c9104c;
+            }
+           
+            /* Override Bootstrap primary colors with brand purple */
+            .bg-primary {
+                background-color: var(--brand-purple) !important;
+            }
+           
+            .text-primary {
+                color: var(--brand-purple) !important;
+            }
+           
+            .btn-primary {
+                background-color: var(--brand-purple) !important;
+                border-color: var(--brand-purple) !important;
+            }
+           
+            .btn-primary:hover {
+                background-color: #3a1d5f !important;
+                border-color: #3a1d5f !important;
+                transform: scale(1.05);
+                transition: all 0.3s ease;
+            }
+           
+            /* Progress bar with brand orange */
+            .progress-bar {
+                background-color: var(--brand-orange) !important;
+            }
+           
+            /* Success color with brand orange */
+            .text-success {
+                color: var(--brand-orange) !important;
+            }
+           
+            /* Warning color with brand pink */
+            .text-warning {
+                color: var(--brand-pink) !important;
+            }
+           
+            /* Secondary button styling */
+            .btn-secondary {
+                background-color: var(--brand-orange) !important;
+                border-color: var(--brand-orange) !important;
+            }
+           
+            .btn-secondary:hover {
+                background-color: #d67009 !important;
+                border-color: #d67009 !important;
+                transform: scale(1.05);
+                transition: all 0.3s ease;
+            }
+           
+            /* Lesson item hover */
+            .list-group-item:hover {
+                background-color: rgba(77, 38, 124, 0.1);
+                cursor: pointer;
+            }
+           
+            .list-group-item.active {
+                background-color: var(--brand-purple) !important;
+                border-color: var(--brand-purple) !important;
+            }
+           
+            /* Override Bootstrap's green success color for completed lessons */
+            .list-group-item-success {
+                background-color: rgba(239, 128, 16, 0.15) !important;
+                border-color: var(--brand-orange) !important;
+                color: #333 !important;
+            }
+           
+            .list-group-item-success:hover {
+                background-color: rgba(239, 128, 16, 0.25) !important;
+            }
+           
+            /* Disabled/locked lessons */
+            .list-group-item.disabled {
+                background-color: #f8f9fa !important;
+                opacity: 0.6;
+            }
+           
+            /* Links color */
+            a {
+                color: var(--brand-purple);
+            }
+           
+            a:hover {
+                color: var(--brand-pink);
+            }
+           
+            /* Spinner color */
+            .spinner-border.text-primary {
+                color: var(--brand-purple) !important;
+            }
+           
+            #certificateSection .btn-success {
+                background-color: var(--brand-orange) !important;
+                border-color: var(--brand-orange) !important;
+            }
+           
+            #certificateSection .btn-success:hover {
+                background-color: #d67009 !important;
+                border-color: #d67009 !important;
+                transform: scale(1.05);
+                transition: all 0.3s ease;
+                box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            }
+           
+            /* Quiz buttons */
+            .take-quiz {
+                color: var(--brand-pink) !important;
+            }
+           
+            .take-quiz:hover {
+                color: var(--brand-purple) !important;
+            }
+           
+            /* Success buttons for completed lessons (replay buttons) */
+            .watch-lesson.btn-success {
+                background-color: var(--brand-orange) !important;
+                border-color: var(--brand-orange) !important;
+            }
+           
+            .watch-lesson.btn-success:hover {
+                background-color: #d67009 !important;
+                border-color: #d67009 !important;
+            }
+           
+            /* Override active/pressed state for success buttons */
+            .btn-success:not(:disabled):not(.disabled):active,
+            .btn-success:not(:disabled):not(.disabled).active,
+            .show > .btn-success.dropdown-toggle {
+                background-color: var(--brand-orange) !important;
+                border-color: var(--brand-orange) !important;
+            }
+           
+            .btn-success:focus,
+            .btn-success.focus {
+                background-color: var(--brand-orange) !important;
+                border-color: var(--brand-orange) !important;
+                box-shadow: 0 0 0 0.2rem rgba(239, 128, 16, 0.5) !important;
+            }
+           
+            /* Badge colors */
+            .badge-primary {
+                background-color: var(--brand-purple) !important;
+            }
+           
+            .badge-secondary {
+                background-color: var(--brand-pink) !important;
+            }
+           
+            /* Card headers */
+            .card-header {
+                border-bottom: 2px solid var(--brand-orange);
+            }
+           
+            /* Breadcrumb links */
+            .breadcrumb-item a {
+                color: var(--brand-purple) !important;
+            }
+           
+            .breadcrumb-item a:hover {
+                color: var(--brand-orange) !important;
+            }
+           
+            .breadcrumb-item.active {
+                color: var(--brand-pink) !important;
+            }
+            </style>
+        </div>
+       
+        <!-- Main Content -->
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-body">
+                    <div id="lessonContentArea">
+                        <!-- Welcome Screen -->
+                        <div class="text-center py-5">
+                            <h2>
+                                <span class="en">👋 Welcome to [course_name]</span>
+                                <span class="ar">👋 مرحباً بك في [course_name]</span>
+                            </h2>
+                            <p class="mt-3">
+                                <span class="en">Select a lesson from the sidebar to begin learning.</span>
+                                <span class="ar">اختر درساً من الشريط الجانبي لبدء التعلم.</span>
+                            </p>
+                           
+                            <div class="row mt-5">
+                                <div class="col-md-4">
+                                    <h3 class="text-primary">[total_lessons]</h3>
+                                    <p>
+                                        <span class="en">Total Lessons</span>
+                                        <span class="ar">إجمالي الدروس</span>
+                                    </p>
+                                </div>
+                                <div class="col-md-4">
+                                    <h3 class="text-success">[completed_lessons]</h3>
+                                    <p>
+                                        <span class="en">Completed</span>
+                                        <span class="ar">مكتمل</span>
+                                    </p>
+                                </div>
+                                <div class="col-md-4">
+                                    <h3 class="text-warning">[course_progress]%</h3>
+                                    <p>
+                                        <span class="en">Progress</span>
+                                        <span class="ar">التقدم</span>
+                                    </p>
+                                </div>
+                            </div>
+                           
+                            <div class="mt-4">
+                                <p><strong>
+                                    <span class="en">Instructor:</span>
+                                    <span class="ar">المدرب:</span>
+                                </strong> [course_instructor]</p>
+                                <p><strong>
+                                    <span class="en">Duration:</span>
+                                    <span class="ar">المدة:</span>
+                                </strong> [course_duration]</p>
+                            </div>
+                           
+                            <div class="mt-4">
+                                <a href="/[lang]/course-details/[course_id]" class="btn btn-secondary">
+                                    <span class="en">← Back to Course Details</span>
+                                    <span class="ar">← العودة إلى تفاصيل الدورة</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<script src="ajax/lesson-viewed-add.js"></script>
+<script src="ajax/certification-add.js"></script>
+<script src="ajax/question-user-add.js"></script>
+<input type="hidden" id="course_id" value="[course_id]" />
+<input type="hidden" id="user_id" value="[user_id]" />
+<input type="hidden" id="lang_val" value="[lang]" />
+<script>
+$(document).ready(function() {
+    var courseProgress = [course_progress];
+    var courseQuizCount = [course_quiz_count];
+    var hasPurchased = [has_purchased];
+    var userId = [user_id];
+    var allLessonsCompleted = [all_lessons_completed];
+   
+    // Show final quiz section if course has quiz
+    if(courseQuizCount > 0) {
+        $('#finalQuizSection').show();
+        if(courseProgress >= 100) {
+            $('#finalQuizBtn').removeClass('disabled');
+        }
+    }
+   
+    // Show certificate section if all lessons completed
+    if(allLessonsCompleted && hasPurchased) {
+        $('#certificateSection').show();
+    }
+   
+    // Handle lesson click
+    $('.watch-lesson').click(function(e) {
+        e.preventDefault();
+        var lessonId = $(this).data('lesson-id');
+        var videoUrl = $(this).data('video');
+        var lessonName = $(this).data('lesson-name');
+        var lessonItem = $(this).closest('.list-group-item');
+       
+        console.log('Lesson clicked:', {
+            lessonId: lessonId,
+            videoUrl: videoUrl,
+            lessonName: lessonName
+        });
+       
+        // If no lesson name in data attribute, get from element
+        if(!lessonName) {
+            lessonName = lessonItem.find('.lesson-title').text();
+        }
+       
+        // Don't mark as viewed immediately - wait for user action
+       
+        // Update content area with video
+        var videoHtml = `
+            <div class="lesson-video">
+                <h3>${lessonName}</h3>
+                <div class="embed-responsive embed-responsive-16by9 mb-3">
+                    <video id="lesson-video-${lessonId}" controls autoplay class="embed-responsive-item"></video>
+                </div>
+               
+                <div class="lesson-actions mt-3">
+                    <button class="btn btn-primary" id="completeBtn-${lessonId}">
+                        <span class="en">Mark as Complete</span>
+                        <span class="ar">وضع علامة مكتمل</span>
+                    </button>
+                    <a href="/[lang]/course-details/[course_id]" class="btn btn-secondary">
+                        <span class="en">Back to Course</span>
+                        <span class="ar">العودة إلى الدورة</span>
+                    </a>
+                </div>
+            </div>
+        `;
+       
+        $('#lessonContentArea').html(videoHtml);
+       
+        // Setup HLS video player for Cloudflare Stream
+        var video = document.getElementById('lesson-video-' + lessonId);
+        console.log('Setting up video player:', videoUrl);
+       
+        if(videoUrl && videoUrl.includes('.m3u8')) {
+            console.log('HLS video detected');
+            if(Hls.isSupported()) {
+                console.log('Using HLS.js');
+                var hls = new Hls();
+                hls.loadSource(videoUrl);
+                hls.attachMedia(video);
+                hls.on(Hls.Events.MANIFEST_PARSED, function() {
+                    console.log('HLS manifest parsed, playing video');
+                    video.play();
+                });
+                hls.on(Hls.Events.ERROR, function(event, data) {
+                    console.error('HLS error:', data);
+                });
+            } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+                console.log('Using native HLS support');
+                video.src = videoUrl;
+                video.addEventListener('loadedmetadata', function() {
+                    video.play();
+                });
+            }
+        } else {
+            console.log('Regular video file');
+            // Regular video file
+            video.src = videoUrl;
+        }
+       
+        // Bind complete button
+        $('#completeBtn-' + lessonId).click(function() {
+            if(userId > 0) {
+                // Mark lesson as viewed only when user clicks complete
+                markLessonAsViewed(lessonId, userId);
+                $(this).prop('disabled', true).html('<span class="en">Completed ✓</span><span class="ar">مكتمل ✓</span>');
+            }
+        });
+    });
+   
+    // Handle quiz click
+    $('.take-quiz').click(function(e) {
+        e.preventDefault();
+        var lessonId = $(this).data('lesson-id');
+        var lessonName = $(this).data('lesson-name');
+       
+        console.log('Loading quiz for lesson:', lessonId);
+       
+        // Show loading
+        $('#lessonContentArea').html(`
+            <div class="text-center py-5">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="sr-only">Loading...</span>
+                </div>
+                <p class="mt-3">
+                    <span class="en">Loading quiz...</span>
+                    <span class="ar">جاري تحميل الاختبار...</span>
+                </p>
+            </div>
+        `);
+       
+        // Fetch quiz questions
+        $.ajax({
+            url: '/api/get-lesson-quiz.php',
+            type: 'POST',
+            data: {
+                token: 'REEMSHWKY',
+                lesson_id: lessonId,
+                user_id: userId,
+                lang: '[lang]'
+            },
+            success: function(response) {
+                try {
+                    var result = JSON.parse(response);
+                    if(result.message === 'success' && result.data.length > 0) {
+                        displayQuiz(result.data, lessonId, lessonName);
+                    } else {
+                        $('#lessonContentArea').html(`
+                            <div class="alert alert-info">
+                                <span class="en">No quiz questions available for this lesson.</span>
+                                <span class="ar">لا توجد أسئلة اختبار متاحة لهذا الدرس.</span>
+                            </div>
+                        `);
+                    }
+                } catch(e) {
+                    console.error('Error parsing quiz response:', e);
+                    $('#lessonContentArea').html(`
+                        <div class="alert alert-danger">
+                            <span class="en">Error loading quiz. Please try again.</span>
+                            <span class="ar">خطأ في تحميل الاختبار. حاول مرة أخرى.</span>
+                        </div>
+                    `);
+                }
+            },
+            error: function(xhr, status, error) {
+                console.error('Error loading quiz:', error);
+                $('#lessonContentArea').html(`
+                    <div class="alert alert-danger">
+                        <span class="en">Error loading quiz. Please try again.</span>
+                        <span class="ar">خطأ في تحميل الاختبار. حاول مرة أخرى.</span>
+                    </div>
+                `);
+            }
+        });
+    });
+});
+// Quiz state
+var quizState = {
+    questions: [],
+    currentQuestion: 0,
+    userAnswers: {},
+    correctAnswers: 0,
+    lessonId: 0
+};
+// Display quiz with enhanced styling
+function displayQuiz(questions, lessonId, lessonName) {
+    quizState.questions = questions;
+    quizState.currentQuestion = 0;
+    quizState.userAnswers = {};
+    quizState.correctAnswers = 0;
+    quizState.lessonId = lessonId;
+    var quizHtml = `
+        <style>
+        /* Enhanced Quiz Styles */
+        .quiz-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 30px 15px;
+        }
+        .quiz-progress {
+            background: #f5f5f5;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .progress-bar-container {
+            background: #e0e0e0;
+            height: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            background: linear-gradient(90deg, #4CAF50, #45a049);
+            height: 100%;
+            border-radius: 5px;
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+        .quiz-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        .question-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin: 20px 0;
+        }
+        .question-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+        .quiz-answers {
+            margin: 20px 0;
+        }
+        .quiz-answers .form-check {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .quiz-answers .form-check:hover {
+            background: #e9ecef;
+            border-color: var(--brand-purple);
+        }
+        .quiz-answers .form-check.selected {
+            background: #f0f8ff;
+            border-color: #4CAF50;
+            box-shadow: 0 2px 8px rgba(76, 175, 80, 0.2);
+        }
+        .quiz-answers .form-check-label {
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            margin: 0;
+        }
+        .quiz-answers .form-check-input {
+            margin-top: 5px;
+        }
+        .quiz-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        .quiz-completion {
+            display: none;
+            text-align: center;
+            padding: 50px 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin: 30px auto;
+            max-width: 600px;
+        }
+        .quiz-completion.show {
+            display: block;
+        }
+        .quiz-completion h2 {
+            color: #4CAF50;
+            margin-bottom: 20px;
+            font-size: 32px;
+        }
+        .quiz-score {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 20px 0;
+            color: #333;
+        }
+        .answer-result {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        .answer-result .correct {
+            color: #4CAF50;
+            font-size: 18px;
+        }
+        .answer-result .not-correct {
+            color: #f44336;
+            font-size: 18px;
+        }
+        @media (max-width: 768px) {
+            .quiz-stats {
+                flex-direction: column;
+                text-align: center;
+            }
+            .quiz-stats span {
+                margin: 5px 0;
+            }
+            .quiz-navigation {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+       
+        /* Image Zoom Modal */
+.image-zoom-modal {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.image-zoom-modal .modal-backdrop {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(5px);
+}
+.image-zoom-modal .modal-content {
+    position: relative;
+    max-width: 90%;
+    max-height: 90%;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    animation: modalFadeIn 0.3s ease;
+}
+.modal-header {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    padding: 15px;
+    background: rgba(0,0,0,0.6);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+}
+.modal-close {
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 0 10px;
+}
+.zoom-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+}
+.zoom-btn {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.zoom-btn:hover {
+    background: rgba(255,255,255,0.4);
+    transform: scale(1.1);
+}
+.modal-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px 20px;
+    max-height: 85vh;
+    overflow: auto;
+}
+.modal-body img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+.modal-backdrop{
+    z-index:0;
+}
+@keyframes modalFadeIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+        </style>
+<!-- Zoomable Image Modal -->
+      <div class="image-zoom-modal" id="imageZoomModal" style="display: none;">
+          <div class="modal-backdrop" onclick="closeImageModal()"></div>
+          <div class="modal-content">
+              <div class="modal-header">
+                  <span class="modal-close" onclick="closeImageModal()">&times;</span>
+                  <div class="zoom-controls">
+                      <button onclick="zoomImage(-0.2)" class="zoom-btn">-</button>
+                      <span id="zoomLevel">100%</span>
+                      <button onclick="zoomImage(0.2)" class="zoom-btn">+</button>
+                  </div>
+              </div>
+              <div class="modal-body">
+                  <img id="zoomedImage" src="" alt="Zoomed Image" style="transform: scale(1); transition: transform 0.3s ease;">
+              </div>
+          </div>
+      </div>
+        <div class="quiz-container">
+            <h3>${lessonName} - <span class="en">Quiz</span><span class="ar">اختبار</span></h3>
+            <div class="quiz-progress">
+                <h5>
+                    <span class="en">Quiz Progress</span>
+                    <span class="ar">تقدم الاختبار</span>
+                </h5>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" id="quizProgressBar"></div>
+                </div>
+                <div class="quiz-stats">
+                    <span>
+                        <span class="en">Question:</span>
+                        <span class="ar">السؤال:</span>
+                        <strong id="currentQ">1</strong> / <strong>${questions.length}</strong>
+                    </span>
+                    <span>
+                        <span class="en">Answered:</span>
+                        <span class="ar">تم الإجابة:</span>
+                        <strong id="answeredCount">0</strong>
+                    </span>
+                    <span>
+                        <span class="en">Correct:</span>
+                        <span class="ar">صحيح:</span>
+                        <strong id="correctCount">0</strong>
+                    </span>
+                </div>
+            </div>
+            <div id="questionContainer"></div>
+            <div class="quiz-navigation">
+                <button class="btn btn-secondary" id="prevQuestion" onclick="navigateQuestion(-1)" disabled>
+                    <span class="en">← Previous</span>
+                    <span class="ar">← السابق</span>
+                </button>
+                <div id="questionIndicator" class="question-indicator">
+                    <span class="en">Question <span class="current" id="currentQIndicator">1</span> of ${questions.length}</span>
+                    <span class="ar">السؤال <span class="current" id="currentQIndicatorAr">1</span> من ${questions.length}</span>
+                </div>
+                <button class="btn btn-primary" id="nextQuestion" onclick="navigateQuestion(1)">
+                    <span class="en">Next →</span>
+                    <span class="ar">التالي →</span>
+                </button>
+                <button class="btn btn-success" id="submitQuiz" onclick="submitQuiz()" style="display:none;">
+                    <span class="en">Submit Quiz</span>
+                    <span class="ar">إرسال الاختبار</span>
+                </button>
+            </div>
+            <!-- Quiz Completion Screen -->
+            <div class="quiz-completion" id="quizCompletion">
+                <h2>
+                    <span class="en">🎉 Quiz Completed!</span>
+                    <span class="ar">🎉 اكتمل الاختبار!</span>
+                </h2>
+                <div class="quiz-score">
+                    <span id="finalScore">0</span>%
+                </div>
+                <div class="quiz-message">
+                    <p id="scoreMessage"></p>
+                    <p>
+                        <span class="en">You answered <strong id="finalCorrect">0</strong> out of <strong id="finalTotal">0</strong> questions correctly.</span>
+                        <span class="ar">لقد أجبت على <strong id="finalCorrectAr">0</strong> من أصل <strong id="finalTotalAr">0</strong> أسئلة بشكل صحيح.</span>
+                    </p>
+                </div>
+                <div class="quiz-actions mt-4">
+                    <button onclick="retakeQuiz()" class="btn btn-secondary">
+                        <span class="en">Retake Quiz</span>
+                        <span class="ar">إعادة الاختبار</span>
+                    </button>
+                    <button onclick="location.reload()" class="btn btn-primary">
+                        <span class="en">Back to Dashboard</span>
+                        <span class="ar">العودة إلى لوحة التحكم</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    `;
+    $('#lessonContentArea').html(quizHtml);
+    showQuestion(0);
+}
+var currentLang = $('#lang_val').val(); // 'en' or 'ar'
+// Show a specific question
+function showQuestion(index) {
+    if (index < 0 || index >= quizState.questions.length) return;
+    var question = quizState.questions[index];
+    quizState.currentQuestion = index;
+    // Update progress
+    var progress = ((index + 1) / quizState.questions.length) * 100;
+    $('#quizProgressBar').css('width', progress + '%').attr('aria-valuenow', progress);
+    $('#currentQ, #currentQAr').text(index + 1);
+    // Use the title from the API response
+    var title = question.title;
+    // Debug title value
+    console.log('Question ID:', question.id, 'title:', question.title, 'lang:', $('#lang_val').val());
+    // Fallback for missing title
+    var lang = $('#lang_val').val();
+    if (!title || title.trim() === '') {
+        title = lang === 'en' ? 'Question ' + (index + 1) : 'السؤال ' + (index + 1);
+        console.warn('Title missing for question ID ' + question.id + ', using fallback: ' + title);
+    }
+    // Build question HTML with enhanced styling
+    var questionHtml = `
+        <div class="question-card">
+            <div class="question-title" id="question-title-${question.id}">${title}</div>
+    `;
+    // Media display logic: Video on left, image on right if both, otherwise video or image
+    if (question.video && question.video.trim() !== '' && question.image && question.image.trim() !== '') {
+        // Both video and image: show video on left, image on right
+        var isValidStreamId = !question.video.includes('.') && !question.video.includes('/') && question.video.length > 10;
+        if (isValidStreamId) {
+            questionHtml += `
+                <div class="media-container mb-3" style="display: flex; justify-content: space-between; align-items: center; gap: 20px;">
+                    <div style="flex: 1; text-align: center;">
+                        <div style="margin-bottom: 10px;">
+                            <span class="en">Video Explaining Image</span>
+                            <span class="ar">فيديو</span>
+                        </div>
+                       <video
+                        controls
+                        style="border-radius: 10px; max-width: 100%;margin-top: 6px"
+                        width="100%"
+                        allow="accelerometer; gyroscope; encrypted-media; picture-in-picture;"
+                        allowfullscreen
+                    >
+                        <source src="https://customer-jmbvcz4fd4ept1s6.cloudflarestream.com/${question.video}/manifest/video.m3u8" type="application/x-mpegURL">
+                        <source src="https://customer-jmbvcz4fd4ept1s6.cloudflarestream.com/${question.video}/downloads/default.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    </div>
+                    <div style="flex: 1; text-align: center;">
+                        <div style="margin-bottom: 10px;">
+                            <span class="en">Photo</span>
+                            <span class="ar">صورة</span>
+                        </div>
+<img src="/${question.image}"
+     class="img-fluid zoomable-image"
+     style="max-height: 300px; border-radius: 10px; max-width: 100%; cursor: zoom-in;"
+     onclick="openImageModal('/${question.image}')"> </div>
+                </div>
+            `;
+        } else {
+            // Invalid video, show only image
+            questionHtml += `
+                <div class="media-container mb-3" style="text-align: center;">
+                    <img src="/${question.image}" class="img-fluid" style="max-height: 300px; border-radius: 10px;">
+                </div>
+            `;
+        }
+    } else if (question.video && question.video.trim() !== '') {
+        // Only video
+        var isValidStreamId = !question.video.includes('.') && !question.video.includes('/') && question.video.length > 10;
+        if (isValidStreamId) {
+            questionHtml += `
+                <div class="media-container mb-3" style="text-align: center;">
+                    <iframe src="https://customer-jmbvcz4fd4ept1s6.cloudflarestream.com/${question.video}/iframe"
+                            style="border: none; border-radius: 10px; max-width: 100%;"
+                            height="300px"
+                            width="100%"
+                            allow="accelerometer; gyroscope; encrypted-media; picture-in-picture;"
+                            allowfullscreen="true">
+                    </iframe>
+                </div>
+            `;
+        }
+    } else if (question.image && question.image.trim() !== '') {
+        // Only image
+        questionHtml += `
+            <div class="media-container mb-3" style="text-align: center;">
+                <img src="/${question.image}" class="img-fluid" style="max-height: 300px; border-radius: 10px;">
+            </div>
+        `;
+    }
+    // Add answers (unchanged from old code)
+    questionHtml += '<div class="quiz-answers">';
+    question.answers.forEach(function(answer, i) {
+        var isSelected = quizState.userAnswers[question.id] === answer.id;
+        var selectedClass = isSelected ? 'selected' : '';
+        questionHtml += `
+            <div class="form-check ${selectedClass}" onclick="selectAnswer(this, ${question.id}, ${answer.id}, '${answer.is_correct}')">
+                <input class="form-check-input" type="radio" name="question-${question.id}"
+                       id="answer-${answer.id}" value="${answer.id}"
+                       data-correct="${answer.is_correct}"
+                       ${isSelected ? 'checked' : ''}>
+                <label class="form-check-label" for="answer-${answer.id}">
+        `;
+        // Prioritize video over image over text - ALL CENTERED
+        questionHtml += `<div style="text-align: center;">`;
+        if (answer.video && answer.video.trim() !== '') {
+            // Video answer (priority #1) - BIGGER SIZE
+            questionHtml += `
+                <iframe src="https://customer-jmbvcz4fd4ept1s6.cloudflarestream.com/${answer.video}/iframe"
+                        style="border: none; width: 300px; height: 180px; border-radius: 8px;"
+                        allow="accelerometer; gyroscope; encrypted-media; picture-in-picture;"
+                        allowfullscreen="true">
+                </iframe>
+            `;
+        } else if (answer.image && answer.image.trim() !== '') {
+            // Image answer (priority #2)
+            questionHtml += `<img src="/${answer.image}" style="max-width: 300px; max-height: 180px; border-radius: 8px;">`;
+        } else {
+            // Text answer (priority #3 - fallback)
+            questionHtml += `<span style="font-size: 16px; font-weight: 500;">${answer.text}</span>`;
+        }
+        questionHtml += `</div>`;
+        questionHtml += `
+                </label>
+            </div>
+        `;
+    });
+    questionHtml += '</div>';
+    questionHtml += '<div class="answer-result" id="result-' + question.id + '"></div>';
+    questionHtml += '</div>';
+    $('#questionContainer').html(questionHtml);
+    // Update navigation buttons and indicators
+    $('#prevQuestion').prop('disabled', index === 0);
+    $('#nextQuestion').toggle(index < quizState.questions.length - 1);
+    $('#submitQuiz').toggle(index === quizState.questions.length - 1);
+    $('#currentQIndicator, #currentQIndicatorAr').text(index + 1);
+    // Update progress bar
+    var answeredCount = Object.keys(quizState.userAnswers).length;
+    var progress = (answeredCount / quizState.questions.length) * 100;
+    $('#quizProgressBar').css('width', progress + '%');
+    $('#answeredCount').text(answeredCount);
+    $('#correctCount').text(quizState.correctAnswers);
+}
+// Enhanced answer selection function
+// Enhanced answer selection function – shows correct/incorrect instantly
+function selectAnswer(element, questionId, answerId, isCorrect) {
+    if (quizState.userAnswers[questionId]) return;
+    quizState.userAnswers[questionId] = answerId;
+    if (isCorrect == "1") quizState.correctAnswers++;
+    answerADD($('#course_id').val(), questionId, $('#user_id').val(), answerId);
+    const $answers = $(element).parent();
+    const $result = $('#result-' + questionId);
+    // Disable all
+    $answers.find('.form-check').css('pointer-events', 'none');
+    // Always add 'selected' to the clicked one
+    $(element).addClass('selected');
+    // If user chose correct → also add .correct class
+    if (isCorrect == "1") {
+        $(element).addClass('correct'); // This is the fix
+    } else {
+        // If wrong → highlight the actual correct answer
+        const $correct = $answers.find(`input[data-correct="1"]`).closest('.form-check');
+        $correct.addClass('correct');
+    }
+    // Show result message
+   let message = '';
+    if (isCorrect == "1") {
+        message = currentLang === 'ar'
+            ? 'إجابة صحيحة'
+            : 'Correct Answer';
+        $result.html(`<p class="correct" style="color:#28a745;">${message}</p>`);
+    } else {
+        message = currentLang === 'ar'
+            ? 'إجابة خاطئة'
+            : 'Incorrect Answer';
+        $result.html(`<p class="not-correct" style="color:#dc3545;">${message}</p>`);
+    }
+    // Update stats
+    const answered = Object.keys(quizState.userAnswers).length;
+    const progress = (answered / quizState.questions.length) * 100;
+    $('#quizProgressBar').css('width', progress + '%');
+    $('#answeredCount').text(answered);
+    $('#correctCount').text(quizState.correctAnswers);
+    // Auto-advance
+    setTimeout(() => {
+        if (quizState.currentQuestion < quizState.questions.length - 1) {
+            navigateQuestion(1);
+        } else {
+            $('#submitQuiz').show();
+        }
+    }, 1500);
+}
+// Navigate between questions
+function navigateQuestion(direction) {
+    var newIndex = quizState.currentQuestion + direction;
+    if(newIndex >= 0 && newIndex < quizState.questions.length) {
+        showQuestion(newIndex);
+    }
+}
+// Submit quiz with enhanced completion screen
+function submitQuiz() {
+    var score = Math.round((quizState.correctAnswers / quizState.questions.length) * 100);
+    // Hide question container
+    $('#questionContainer').hide();
+    $('.quiz-navigation').hide();
+    // Update final scores in completion screen
+    $('#finalScore').text(score);
+    $('#finalCorrect, #finalCorrectAr').text(quizState.correctAnswers);
+    $('#finalTotal, #finalTotalAr').text(quizState.questions.length);
+    // Set appropriate message based on score
+    var message = '';
+    if (score >= 80) {
+        message = '<span class="en">🎉 Excellent work! You\'ve mastered this lesson!</span><span class="ar">🎉 عمل ممتاز! لقد أتقنت هذا الدرس!</span>';
+    } else if (score >= 60) {
+        message = '<span class="en">👍 Good job! Keep practicing to improve.</span><span class="ar">👍 عمل جيد! استمر في التدرب للتحسن.</span>';
+    } else {
+        message = '<span class="en">📚 Keep studying! You can retake the quiz anytime.</span><span class="ar">📚 استمر في الدراسة! يمكنك إعادة الاختبار في أي وقت.</span>';
+    }
+    $('#scoreMessage').html(message);
+    // Show completion screen
+    $('#quizCompletion').addClass('show');
+}
+// Retake quiz function
+function retakeQuiz() {
+    // Reset quiz state
+    quizState = {
+        questions: quizState.questions,
+        currentQuestion: 0,
+        userAnswers: {},
+        correctAnswers: 0,
+        lessonId: quizState.lessonId
+    };
+    // Hide completion screen
+    $('#quizCompletion').removeClass('show');
+    // Show quiz elements
+    $('#questionContainer').show();
+    $('.quiz-navigation').show();
+    // Restart from first question
+    showQuestion(0);
+}
+let currentZoom = 1;
+const minZoom = 0.5;
+const maxZoom = 3;
+// Open modal with image
+function openImageModal(imageSrc) {
+    const modal = document.getElementById('imageZoomModal');
+    const img = document.getElementById('zoomedImage');
+    img.src = imageSrc;
+    currentZoom = 1;
+    img.style.transform = `scale(${currentZoom})`;
+    document.getElementById('zoomLevel').textContent = '100%';
+    modal.style.display = 'flex';
+    document.body.style.overflow = 'hidden'; // prevent background scroll
+}
+// Close modal
+function closeImageModal() {
+    const modal = document.getElementById('imageZoomModal');
+    modal.style.display = 'none';
+    document.body.style.overflow = 'auto';
+    currentZoom = 1;
+}
+// Zoom in/out
+function zoomImage(delta) {
+    currentZoom = Math.min(maxZoom, Math.max(minZoom, currentZoom + delta));
+    const img = document.getElementById('zoomedImage');
+    img.style.transform = `scale(${currentZoom})`;
+    document.getElementById('zoomLevel').textContent = Math.round(currentZoom * 100) + '%';
+}
+// Allow mouse wheel zoom
+document.getElementById('zoomedImage').addEventListener('wheel', function(e) {
+    e.preventDefault();
+    const delta = e.deltaY > 0 ? -0.1 : 0.1;
+    zoomImage(delta);
+});
+</script><style>
+.page-title-bar {
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+    margin-top: 20px !important;
+    margin-bottom: 20px !important;
+}
+</style>

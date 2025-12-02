@@ -1,0 +1,107 @@
+<!-- Section About us -->
+<section id="sec2" class="hidden-section scroll-con-sec bot-element">
+</section>
+<div class="clear"></div>
+
+<script>
+function validate_account(){
+    var err_job_en = "";  var err_job_ar = "";    var err_brief_en = "";   var err_brief_ar = "";
+    var msg = document.getElementById("msg");
+    msg.innerHTML = "";
+
+    var job_en = document.getElementById("job_en");
+    if(job_en.value == ""){
+      $('#job_en').addClass('err_input');        err_job_en = "Position ( english ) is empty";
+    }else{
+      $('#job_en').removeClass('err_input');     err_job_en = "";
+    }
+
+    var job_ar = document.getElementById("job_ar");
+    if(job_ar.value == ""){
+      $('#job_ar').addClass('err_input');        err_job_ar = "Position ( arabic ) is empty";
+    }else{
+      $('#job_ar').removeClass('err_input');     err_job_ar = "";
+    }
+
+    var brief_en = document.getElementById("brief_en");
+    if(brief_en.value == ""){
+      $('#brief_en').addClass('err_input');        err_brief_en = "Description ( english ) is empty";
+    }else{
+      $('#brief_en').removeClass('err_input');     err_brief_en = "";
+    }
+
+    var brief_ar = document.getElementById("brief_ar");
+    if(brief_ar.value == ""){
+      $('#brief_ar').addClass('err_input');        err_brief_ar = "Description ( arabic ) is empty";
+    }else{
+      $('#brief_ar').removeClass('err_input');     err_brief_ar = "";
+    }
+
+    if(err_job_en != "" || err_job_ar != "" || err_brief_en != "" ){
+            msg.innerHTML +=  "<p class='p_err'>" + err_job_en    + "</p>";
+            msg.innerHTML +=  "<p class='p_err'>" + err_job_ar    + "</p>";
+            msg.innerHTML +=  "<p class='p_err'>" + err_brief_en + "</p>";
+            msg.innerHTML +=  "<p class='p_err'>" + err_brief_ar + "</p>";
+          return false;
+    }else{
+      msg.innerHTML +='<div class="loader"></div>';
+      return true;
+    }
+}
+</script>
+
+<section id="sec2" class="hidden-section scroll-con-sec bot-element">
+  <div class="container">
+    <div class="row">
+    <div class="section-title fl-wrap">
+      <h3> [edit-education-10] </h3>
+      <p> [edit-education-11] </p>
+    </div>
+    </div>
+    <div class="row">
+    <div class=" col-md-10 col-sm-10">
+    <form action="[language]/edit-education" method="post" enctype="multipart/form-data">
+      <div class="main-about fl-wrap Forms">
+      <!--
+        <div>
+          <label for="service">[edit-education-4]</label>
+          <select name="service" id="service">[html_services]</select>
+        </div>
+        -->
+        <div>
+          <label for="job_en">[edit-education-5]</label>
+          <input type="text" value="[job_en]" id="job_en" name="job_en" class="name" />
+        </div>
+
+        <div>
+          <label for="job_ar">[edit-education-6]</label>
+          <input type="text" value="[job_ar]" id="job_ar" name="job_ar" class="name" />
+        </div>
+
+        <div>
+          <label for="brief_en">[edit-education-13]</label>
+          <textarea class="brief_en" id="brief_en" name="brief_en">[brief_en]</textarea>
+        </div>
+
+        <div>
+          <label for="brief_ar">[edit-education-12]</label>
+          <textarea class="brief_ar" id="brief_ar" name="brief_ar">[brief_ar]</textarea>
+        </div>
+
+        <div class="col-lg-12">
+          <p id="msg">[msg]</p>
+        </div>
+        
+        <input type="submit" value="[edit-education-14]" name="saveaccount" class="btn  fl-btn color-bg" />
+        <input type="hidden" value="save"  name="updateaccount" />
+
+        
+      </div>
+    </div>
+    </form>
+    </div>
+    <div class="sec-number-2">01.</div>.
+  </div>
+</section>
+
+<div class="clear"></div>

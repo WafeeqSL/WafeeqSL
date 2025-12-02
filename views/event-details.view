@@ -1,0 +1,191 @@
+<div class="page-title-bar page-title-bar-01">
+	<div class="page-title-bar-inner">
+		
+        <div class="container">
+            <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item tool"   data-file-ar="home-ar.gif" data-file-en="home-en.gif"><a href="[lang]/home">[event-details-1]</a></li>
+                <li class="breadcrumb-item"><a href="[lang]/events">[event-details-2]</a></li>
+                <li class="breadcrumb-item active" aria-current="page">[event-name]</li>
+            </ol>
+            </nav>
+        </div>
+
+		<div class="container">
+			<div class="row row-xs-center">
+				<div class="col-md-12">
+					<div class="page-title-bar-heading">
+				        <h1 class="heading"> [event-name] </h1>			
+                    </div>
+				</div>
+			</div>
+		</div>
+
+	</div>
+</div>
+
+<style>
+.gallery-container{
+    direction:ltr !important;
+}
+.gallery-container a {
+  width: 240px;
+  margin: 5px;
+}
+
+.lg-outer  , .lg-thumb-outer{
+    direction: ltr !important;
+}
+
+.gallery-container a img {
+  max-width: 100%;
+  height: auto;
+}
+video{
+    width:100%;
+}
+</style>
+
+
+<script src="js/lightgallery/player.js"></script>
+<link   href="js/lightgallery/css/lightgallery.css"  rel="stylesheet" />
+<link   href="js/lightgallery/css/lightgallery-bundle.css"  rel="stylesheet"    />
+<link   href="js/lightgallery/css/lg-thumbnail.css"         rel="stylesheet"    />
+<link   href="js/lightgallery/css/lg-transitions.css"       rel="stylesheet"    />
+<link   href="js/lightgallery/css/lg-zoom.css"              rel="stylesheet"    />
+<link   href="js/lightgallery/css/lg-video.css"             rel="stylesheet"    />
+<link href="js/lightgallery/justifiedGallery.css" />
+<script src="js/lightgallery/picturefill.min.js"></script>
+<script scr="js/lightgallery/jquery.js"></script>
+
+<!-- <script src="https://vjs.zencdn.net/8.16.1/video.min.js"></script> -->
+
+<script src="js/lightgallery/plugins/thumbnail/lg-thumbnail.umd.js"></script>
+<script src="js/lightgallery/plugins/video/lg-video.umd.js"></script>
+<script src="js/lightgallery/plugins/fullscreen/lg-fullscreen.umd.js"></script>
+<script src="js/lightgallery/plugins/share/lg-share.umd.js"></script>
+<script src="js/lightgallery/plugins/zoom/lg-zoom.umd.js"></script>
+<script src="js/lightgallery/jquery.justifiedGallery.js"></script>
+
+<script src="js/lightgallery/lightgallery.umd.js"></script>
+
+
+<script src="ajax/event-viwed-add.js" ></script>
+<section class="container">
+<div class="container">
+    <div class="row row-xs-center">
+        <div class="col-md-8 event-details">
+            <div class="row event-header-details">
+                <div class="col-md-8 address"><img src="img/address.svg" />[event-address]</div>
+                <div class="col-md-4 date"><img src="img/date-2.svg" /> [event-date]</div>
+            </div>
+<div><img src="[event-image]" class="img-cover" /></div>
+<h4 class="event-title">[event-name]</h4>
+<input type="hidden" id="lang_val"          value="[lang]"        />
+<input type="hidden" id="user_id"           value="[user-id]"     data-require="true" data-send="true"   /> 
+<input type="hidden" id="event_id"          value="[event-id]"    data-require="true" data-send="true"   />
+<div id="loading-event-viwed"></div>
+<div id="gallery-videojs-demo">[html_videos]</div>
+      
+<script>
+
+$( document ).ready(function() {
+
+/*
+$(document).bind('ended', function(e){
+alert("Eneded 2222 e");
+    });
+
+$('video')[0].addEventListener('ended', function() {
+    alert("Enedede");
+});
+
+
+let video_ = $(".video-js");
+
+$(video_).on('ended', function(){
+     alert("Enedede");
+  });
+
+alert(video_);
+
+*/
+});
+
+
+
+
+lightGallery(document.getElementById('gallery-videojs-demo'), {
+    plugins     : [lgFullscreen , lgShare , lgVideo ],
+    onSlideAfter  : function(plugins) {
+        alert("Newxt");
+    }
+   // videojs     : true,
+});
+
+const lg = document.getElementById('gallery-videojs-demo');
+lg.addEventListener('onBeforeOpen', function(e){
+  alert('onBeforeOpen');
+}, false);
+lg.addEventListener('onBeforeSlide', (event) => {
+    const { index, prevIndex } = event.detail;
+    alert(index, prevIndex);
+},false);
+
+/*
+
+*/
+
+</script>
+        
+<p class="desc">[event-desscription]</p>
+<hr />
+</div>
+
+<div class="col-md-4">
+        <div class="widget">
+            <h3 class="widget-title">[event-details-4]</h3>
+            <div class=" ">
+                    <div class="row item">
+                        <div class="col-md-5">[event-details-5]</div>
+                        <div class="col-md-7">[admin-name]</div>
+                    </div>
+                    <hr />
+
+                    <div class="row item">
+                        <div class="col-md-5">[event-details-6]</div>
+                        <div class="col-md-7">[event-datecreated]</div>
+                    </div>
+                    <hr />
+
+                    <div class="row item">
+                        <div class="col-md-5">[event-details-7]</div>
+                        <div class="col-md-7">[event-comment]</div>
+                    </div>
+            </div>
+        </div>
+
+        <div class="widget"> <h3 class="widget-title">[event-details-3]</h3> [html_] </div>
+        </div>
+    </div>
+</div>
+</section>
+
+
+
+
+<br />
+<br />
+<br />
+<br />
+
+
+
+<style>
+.page-title-bar {
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+    margin-top: 20px !important;
+    margin-bottom: 20px !important;
+}
+</style>

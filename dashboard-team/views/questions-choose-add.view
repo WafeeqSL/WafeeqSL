@@ -1,0 +1,181 @@
+<script>
+$( document ).ready(function() {
+
+  $( ".switch" ).on( "change", function() {
+    let is_correct = $("#is_correct").val();
+    if(is_correct == "1") { 
+     $("#is_correct").prop('checked' , ""); 
+     $("#is_correct").val('0'); 
+    }
+    else {
+     $("#is_correct").prop('checked' , "checked"); 
+     $("#is_correct").val('1'); 
+    }
+  });
+
+});
+</script>
+
+<section id="sec2" class="hidden-section scroll-con-sec bot-element">
+
+  <div class="container">
+    <div class="row">
+      <div class="section-title fl-wrap">
+        <h3> [questions-choose-add-5] </h3>
+        <p>  [questions-choose-add-6] </p>
+      </div>
+    </div>
+
+    <form class="form row" action="[language]/[pagename]" method="post" enctype="multipart/form-data">
+    <div class="col-md-11 col-sm-11 shadow-reset bg-card">
+      <div class="main-about fl-wrap Forms">
+      <div class="row">
+        <input type="hidden" id="id" name="id" value="[request_id]" /> 
+
+        <div class="col-md-6">
+          <b>  [questions-choose-add-7]  </b>  <!-- اختار السؤال التابع لها -->
+          <select id="courses" name="questions">[html_questions]</select>
+        </div>
+
+        <div class="col-md-6">
+          <b class="label-small" style="width: 100% !important; margin-bottom: 0px !important;"> [questions-choose-add-8] </b>  <!-- هل هـذه الاجابه صحيحه -->
+          <label class="switch">
+            <input type="checkbox" id="is_correct" name="is_correct" value="0" />
+            <span class="slider round"></span>
+          </label>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-6">
+          <b>  [questions-choose-add-9]   </b>  
+          <input type="text"   id="name_en" name="name_en" data-require="true" data-send="true"  placeholder="" value="" />
+        </div>
+        <div class="col-md-6">
+          <b>  [questions-choose-add-10]   </b>  
+          <input type="text"   id="name_ar" name="name_ar"  data-require="true" data-send="true"  placeholder="" />
+        </div>
+
+        <div class="col-md-6"> 
+          <b> Upload Image </b><br>
+          <input type="file" id="image" name="image" onchange="loadImage(event);" accept="image/*" style="margin: 10px 0;"/>
+          <div id="output-image"></div>
+        </div>
+
+        <div class="col-md-6">
+          <b>Upload Video</b><br>
+          <input type="file" class="fileInp" id="fileInp" onchange="getFile(event)" />
+          <input type="text" id="url" name="url" value="" style="display:none;"/>
+          <div id="ViewVedio"></div>
+          <span class="fileText"></span>
+          <div id="files"></div>
+
+          <div class="bar">
+              <div class="progress" style="background-color: #FFF; width: 1px; height: 2px;"></div>
+          </div>
+          <div class="uploadPercentage"></div>
+        </div>
+        
+        <hr />
+
+        <div class="col-lg-6 justify-content-md-center"><p>[msg]</p></div>
+        <div class="col-lg-6 justify-content-md-center"><p style="color: red;">[img_err]</p></div>
+
+        <div class="col-md-12 justify-content-md-center">
+          <div class="col-md-10">
+            <input type="button" onclick="uploadImage();" value="Upload & Save" class="btn btn-primary btn-1" />
+            <input type="submit" id="submit-btn" value="[questions-choose-add-13]" class="btn btn-primary btn-1" name="save" style="display:none !important;" />
+            <input type="hidden" value="save" name="saverequest" />
+          </div>
+        </div>
+  </form>
+<br />
+<br />
+<br />
+
+</div>
+</section>
+
+
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<div class="clear"></div>
+
+<script>
+// Simple image preview functionality
+function loadImage(event) {
+    var output = document.getElementById('output-image');
+    if (event.target.files && event.target.files[0]) {
+        var reader = new FileReader();
+        reader.onload = function(e) {
+            output.innerHTML = '<div style="margin: 10px 0;"><strong>Preview:</strong><br><img src="' + e.target.result + '" style="max-width: 200px; max-height: 150px; border: 1px solid #ddd; padding: 5px;"/></div>';
+        }
+        reader.readAsDataURL(event.target.files[0]);
+    }
+}
+
+// Video upload functionality (same as lessons)
+var fileText = document.querySelector(".fileText");
+var uploadPercentage = document.querySelector(".uploadPercentage");
+var progress = document.querySelector(".progress");
+var fileItem = "";
+var fileName = "";
+var percentVal;
+
+function getFile(e){
+    fileItem = e.target.files[0];
+    fileName = fileItem.name;
+    fileText.innerHTML = fileName;
+}
+
+async function uploadImage() {
+    const buttonElement = event.target;
+    const originalText = buttonElement.value;
+    buttonElement.disabled = true;
+
+    if (!fileItem) {
+        $("#submit-btn").click();
+        buttonElement.disabled = false;
+        return false;
+    }
+
+    // Use existing proxy endpoint
+    const proxyEndpoint = 'https://wafeeq.com/includes/upload-proxy.php';
+
+    const formData = new FormData();
+    formData.append('file', fileItem);
+
+    const xhr = new XMLHttpRequest();
+
+    xhr.upload.onprogress = (event) => {
+        if (event.lengthComputable) {
+            const percentVal = Math.round((event.loaded / event.total) * 100);
+            buttonElement.value = `${percentVal}%`;
+        }
+    };
+
+    xhr.onload = () => {
+        if (xhr.status >= 200 && xhr.status < 300) {
+            const response = JSON.parse(xhr.response);
+            $("#url").val(response.result.uid);
+            $("#submit-btn").click();
+        } else {
+            console.error("Upload failed:", xhr.responseText);
+        }
+        buttonElement.disabled = false;
+        buttonElement.value = originalText;
+    };
+
+    xhr.onerror = () => {
+        console.error("Upload failed");
+        buttonElement.disabled = false;
+        buttonElement.value = originalText;
+    };
+
+    xhr.open('POST', proxyEndpoint);
+    xhr.send(formData);
+}
+</script>

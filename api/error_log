@@ -1,0 +1,121 @@
+[01-Feb-2025 01:10:24 America/Boise] PHP Warning:  require_once(includes/Setting.php): Failed to open stream: No such file or directory in /home1/gcizctmy/public_html/init.php on line 6
+[01-Feb-2025 01:10:24 America/Boise] PHP Fatal error:  Uncaught Error: Failed opening required 'includes/Setting.php' (include_path='.:/opt/cpanel/ea-php82/root/usr/share/pear') in /home1/gcizctmy/public_html/init.php:6
+Stack trace:
+#0 /home1/gcizctmy/public_html/api/courses-view.php(2): require_once()
+#1 {main}
+  thrown in /home1/gcizctmy/public_html/init.php on line 6
+[01-Feb-2025 01:16:49 America/Boise] PHP Warning:  require_once(includes/Setting.php): Failed to open stream: No such file or directory in /home1/gcizctmy/public_html/init.php on line 6
+[01-Feb-2025 01:16:49 America/Boise] PHP Fatal error:  Uncaught Error: Failed opening required 'includes/Setting.php' (include_path='.:/opt/cpanel/ea-php82/root/usr/share/pear') in /home1/gcizctmy/public_html/init.php:6
+Stack trace:
+#0 /home1/gcizctmy/public_html/api/courses-view.php(2): require_once()
+#1 {main}
+  thrown in /home1/gcizctmy/public_html/init.php on line 6
+[01-Feb-2025 01:19:34 America/Boise] PHP Warning:  require_once(includes/Setting.php): Failed to open stream: No such file or directory in /home1/gcizctmy/public_html/init.php on line 6
+[01-Feb-2025 01:19:34 America/Boise] PHP Fatal error:  Uncaught Error: Failed opening required 'includes/Setting.php' (include_path='.:/opt/cpanel/ea-php82/root/usr/share/pear') in /home1/gcizctmy/public_html/init.php:6
+Stack trace:
+#0 /home1/gcizctmy/public_html/api/courses-view.php(2): require_once()
+#1 {main}
+  thrown in /home1/gcizctmy/public_html/init.php on line 6
+[01-Feb-2025 01:32:08 America/Boise] PHP Warning:  require_once(includes/Setting.php): Failed to open stream: No such file or directory in /home1/gcizctmy/public_html/init.php on line 6
+[01-Feb-2025 01:32:08 America/Boise] PHP Fatal error:  Uncaught Error: Failed opening required 'includes/Setting.php' (include_path='.:/opt/cpanel/ea-php82/root/usr/share/pear') in /home1/gcizctmy/public_html/init.php:6
+Stack trace:
+#0 /home1/gcizctmy/public_html/api/courses-view.php(2): require_once()
+#1 {main}
+  thrown in /home1/gcizctmy/public_html/init.php on line 6
+[01-Feb-2025 01:32:19 America/Boise] PHP Warning:  require_once(includes/Setting.php): Failed to open stream: No such file or directory in /home1/gcizctmy/public_html/init.php on line 6
+[01-Feb-2025 01:32:19 America/Boise] PHP Fatal error:  Uncaught Error: Failed opening required 'includes/Setting.php' (include_path='.:/opt/cpanel/ea-php82/root/usr/share/pear') in /home1/gcizctmy/public_html/init.php:6
+Stack trace:
+#0 /home1/gcizctmy/public_html/api/courses-view.php(2): require_once()
+#1 {main}
+  thrown in /home1/gcizctmy/public_html/init.php on line 6
+[01-Feb-2025 01:35:05 America/Boise] PHP Warning:  require_once(SendMessage.php): Failed to open stream: No such file or directory in /home1/gcizctmy/public_html/includes/email.php on line 2
+[01-Feb-2025 01:35:05 America/Boise] PHP Fatal error:  Uncaught Error: Failed opening required 'SendMessage.php' (include_path='.:/opt/cpanel/ea-php82/root/usr/share/pear') in /home1/gcizctmy/public_html/includes/email.php:2
+Stack trace:
+#0 /home1/gcizctmy/public_html/init.php(9): require_once()
+#1 /home1/gcizctmy/public_html/api/courses-view.php(2): require_once('/home1/gcizctmy...')
+#2 {main}
+  thrown in /home1/gcizctmy/public_html/includes/email.php on line 2
+[01-Feb-2025 01:36:22 America/Boise] PHP Warning:  require_once(SendMessage.php): Failed to open stream: No such file or directory in /home1/gcizctmy/public_html/includes/email.php on line 2
+[01-Feb-2025 01:36:22 America/Boise] PHP Fatal error:  Uncaught Error: Failed opening required 'SendMessage.php' (include_path='.:/opt/cpanel/ea-php82/root/usr/share/pear') in /home1/gcizctmy/public_html/includes/email.php:2
+Stack trace:
+#0 /home1/gcizctmy/public_html/init.php(9): require_once()
+#1 /home1/gcizctmy/public_html/api/courses-view.php(2): require_once('/home1/gcizctmy...')
+#2 {main}
+  thrown in /home1/gcizctmy/public_html/includes/email.php on line 2
+[01-Feb-2025 01:37:16 America/Boise] PHP Warning:  require_once(SendMessage.php): Failed to open stream: No such file or directory in /home1/gcizctmy/public_html/includes/email.php on line 2
+[01-Feb-2025 01:37:16 America/Boise] PHP Fatal error:  Uncaught Error: Failed opening required 'SendMessage.php' (include_path='.:/opt/cpanel/ea-php82/root/usr/share/pear') in /home1/gcizctmy/public_html/includes/email.php:2
+Stack trace:
+#0 /home1/gcizctmy/public_html/init.php(9): require_once()
+#1 /home1/gcizctmy/public_html/api/courses-view.php(2): require_once('/home1/gcizctmy...')
+#2 {main}
+  thrown in /home1/gcizctmy/public_html/includes/email.php on line 2
+[01-Feb-2025 01:41:44 America/Boise] PHP Warning:  require_once(includes/SendMessage.php): Failed to open stream: No such file or directory in /home1/gcizctmy/public_html/init.php on line 6
+[01-Feb-2025 01:41:44 America/Boise] PHP Fatal error:  Uncaught Error: Failed opening required 'includes/SendMessage.php' (include_path='.:/opt/cpanel/ea-php82/root/usr/share/pear') in /home1/gcizctmy/public_html/init.php:6
+Stack trace:
+#0 /home1/gcizctmy/public_html/api/courses-view.php(2): require_once()
+#1 {main}
+  thrown in /home1/gcizctmy/public_html/init.php on line 6
+[01-Feb-2025 01:42:42 America/Boise] PHP Warning:  require(PHPMailer/src/PHPMailer.php): Failed to open stream: No such file or directory in /home1/gcizctmy/public_html/includes/SendMessage.php on line 7
+[01-Feb-2025 01:42:42 America/Boise] PHP Fatal error:  Uncaught Error: Failed opening required 'PHPMailer/src/PHPMailer.php' (include_path='.:/opt/cpanel/ea-php82/root/usr/share/pear') in /home1/gcizctmy/public_html/includes/SendMessage.php:7
+Stack trace:
+#0 /home1/gcizctmy/public_html/init.php(6): require_once()
+#1 /home1/gcizctmy/public_html/api/courses-view.php(2): require_once('/home1/gcizctmy...')
+#2 {main}
+  thrown in /home1/gcizctmy/public_html/includes/SendMessage.php on line 7
+[01-Feb-2025 01:44:24 America/Boise] PHP Fatal error:  Cannot redeclare SendAMail() (previously declared in /home1/gcizctmy/public_html/SendMessage.php:11) in /home1/gcizctmy/public_html/includes/SendMessage.php on line 41
+[01-Feb-2025 01:45:11 America/Boise] PHP Fatal error:  Cannot redeclare SendAMail() (previously declared in /home1/gcizctmy/public_html/SendMessage.php:11) in /home1/gcizctmy/public_html/includes/SendMessage.php on line 41
+[01-Feb-2025 01:46:37 America/Boise] PHP Fatal error:  Cannot redeclare SendAMail() (previously declared in /home1/gcizctmy/public_html/SendMessage.php:11) in /home1/gcizctmy/public_html/includes/SendMessage.php on line 41
+[01-Feb-2025 07:41:50 America/Boise] PHP Warning:  require_once(SendMessage.php): Failed to open stream: No such file or directory in /home1/gcizctmy/public_html/init.php on line 10
+[01-Feb-2025 07:41:50 America/Boise] PHP Fatal error:  Uncaught Error: Failed opening required 'SendMessage.php' (include_path='.:/opt/cpanel/ea-php82/root/usr/share/pear') in /home1/gcizctmy/public_html/init.php:10
+Stack trace:
+#0 /home1/gcizctmy/public_html/api/course-add.php(2): require_once()
+#1 {main}
+  thrown in /home1/gcizctmy/public_html/init.php on line 10
+[01-Feb-2025 07:42:43 America/Boise] PHP Warning:  require_once(SendMessage.php): Failed to open stream: No such file or directory in /home1/gcizctmy/public_html/init.php on line 10
+[01-Feb-2025 07:42:43 America/Boise] PHP Fatal error:  Uncaught Error: Failed opening required 'SendMessage.php' (include_path='.:/opt/cpanel/ea-php82/root/usr/share/pear') in /home1/gcizctmy/public_html/init.php:10
+Stack trace:
+#0 /home1/gcizctmy/public_html/api/course-add.php(2): require_once()
+#1 {main}
+  thrown in /home1/gcizctmy/public_html/init.php on line 10
+[01-Feb-2025 07:44:15 America/Boise] PHP Warning:  Undefined variable $email in /home1/gcizctmy/public_html/api/course-add.php on line 64
+[01-Feb-2025 07:44:15 America/Boise] PHP Warning:  Undefined variable $obj_lg in /home1/gcizctmy/public_html/api/course-add.php on line 65
+[01-Feb-2025 07:44:15 America/Boise] PHP Fatal error:  Uncaught Error: Call to a member function GETLANG() on null in /home1/gcizctmy/public_html/api/course-add.php:65
+Stack trace:
+#0 {main}
+  thrown in /home1/gcizctmy/public_html/api/course-add.php on line 65
+[01-Feb-2025 08:01:24 America/Boise] PHP Warning:  Undefined variable $obj_lg in /home1/gcizctmy/public_html/api/course-add.php on line 65
+[01-Feb-2025 08:01:24 America/Boise] PHP Fatal error:  Uncaught Error: Call to a member function GETLANG() on null in /home1/gcizctmy/public_html/api/course-add.php:65
+Stack trace:
+#0 {main}
+  thrown in /home1/gcizctmy/public_html/api/course-add.php on line 65
+[05-Feb-2025 08:44:13 America/Boise] PHP Warning:  Undefined variable $obj_lg in /home1/gcizctmy/public_html/api/course-add.php on line 65
+[05-Feb-2025 08:44:13 America/Boise] PHP Fatal error:  Uncaught Error: Call to a member function GETLANG() on null in /home1/gcizctmy/public_html/api/course-add.php:65
+Stack trace:
+#0 {main}
+  thrown in /home1/gcizctmy/public_html/api/course-add.php on line 65
+[12-Feb-2025 07:18:18 America/Boise] PHP Warning:  Undefined variable $obj_lg in /home1/gcizctmy/public_html/api/course-add.php on line 65
+[12-Feb-2025 07:18:18 America/Boise] PHP Fatal error:  Uncaught Error: Call to a member function GETLANG() on null in /home1/gcizctmy/public_html/api/course-add.php:65
+Stack trace:
+#0 {main}
+  thrown in /home1/gcizctmy/public_html/api/course-add.php on line 65
+[12-Feb-2025 07:31:18 America/Boise] PHP Warning:  Undefined variable $obj_lg in /home1/gcizctmy/public_html/api/course-add.php on line 65
+[12-Feb-2025 07:31:18 America/Boise] PHP Fatal error:  Uncaught Error: Call to a member function GETLANG() on null in /home1/gcizctmy/public_html/api/course-add.php:65
+Stack trace:
+#0 {main}
+  thrown in /home1/gcizctmy/public_html/api/course-add.php on line 65
+[14-Feb-2025 19:16:07 America/Boise] PHP Warning:  Undefined variable $obj_lg in /home1/gcizctmy/public_html/api/course-add.php on line 65
+[14-Feb-2025 19:16:07 America/Boise] PHP Fatal error:  Uncaught Error: Call to a member function GETLANG() on null in /home1/gcizctmy/public_html/api/course-add.php:65
+Stack trace:
+#0 {main}
+  thrown in /home1/gcizctmy/public_html/api/course-add.php on line 65
+[14-Feb-2025 19:21:27 America/Boise] PHP Warning:  Undefined variable $obj_lg in /home1/gcizctmy/public_html/api/course-add.php on line 65
+[14-Feb-2025 19:21:27 America/Boise] PHP Fatal error:  Uncaught Error: Call to a member function GETLANG() on null in /home1/gcizctmy/public_html/api/course-add.php:65
+Stack trace:
+#0 {main}
+  thrown in /home1/gcizctmy/public_html/api/course-add.php on line 65
+[14-Feb-2025 19:23:30 America/Boise] PHP Fatal error:  Uncaught ArgumentCountError: Too few arguments to function email::forgetpassword(), 4 passed in /home1/gcizctmy/public_html/api/course-add.php on line 64 and exactly 5 expected in /home1/gcizctmy/public_html/includes/email.php:93
+Stack trace:
+#0 /home1/gcizctmy/public_html/api/course-add.php(64): email::forgetpassword('Reem Shwky', 'eng.reem.shwky@...', 'Congratulations...', 'https://wafeeq....')
+#1 {main}
+  thrown in /home1/gcizctmy/public_html/includes/email.php on line 93
+[14-Feb-2025 19:25:29 America/Boise] PHP Warning:  file_get_contents(contents.html): Failed to open stream: No such file or directory in /home1/gcizctmy/public_html/includes/SendMessage.php on line 28

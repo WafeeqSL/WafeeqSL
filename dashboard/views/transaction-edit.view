@@ -1,0 +1,89 @@
+
+<div class="col-md-12">
+      <div class="card mb-4">
+          <h5 class="card-header row">
+            <div class="col-md-10"> 
+            <span class="en">Modify payment information </span> 
+            <span class="ar"> تعديل بيانات الدفع</span> 
+            
+            <a  class="menu_back" style="display: none;"><i class='bx bx-chevron-left'  class="arrow-back"></i></a></div>
+            <div class="col-md-2 cell-left">
+              <a href="javascript:void(0);" onclick="goBack();" class="btn btn-back btn-sm">
+                <span class="en">Back</span>
+                <span class="ar">العودة</span> 
+              </a>
+            </div>
+          </h5>
+      <div class="card-body">
+        <form class="form row" action="[language]/[pagename]/[request_id]" onsubmit="return validate();" method="post" enctype="multipart/form-data">
+        <input type="hidden" id="id" name="id" value="[request_id]" /> 
+        <hr />
+        <div class="col-md-6">
+         <b>
+          <span class="en">User</span>
+          <span class="ar">المستخدم</span> 
+         </b>
+          <select name="users">[html_users]</select>
+        </div>
+        <div class="col-md-6">
+          <span class="en">Course</span>
+          <span class="ar">الدوره التدريبية</span> 
+        </b>
+        <select name="courses">[html_courses]</select>
+        </div>
+        <div class="col-md-6"> 
+          <b> 
+            <span class="en">Amount</span>
+            <span class="ar">المبلغ</span> 
+          </b>
+          <input type="number"   id="amount" name="amount"  min="0" step="0.01"  data-require="true" data-send="true" value="[amount]"
+           pattern="^\d+(?:\.\d{1,2})?$" onblur="this.parentNode.parentNode.style.backgroundColor=/^\d+(?:\.\d{1,2})?$/.test(this.value)?'inherit':'red'"
+          />
+        </div>
+        <div class="col-md-6">
+          <b> 
+            <span class="en">Status</span>
+            <span class="ar">حاله الدفع</span> 
+          </b>
+          <select name="status" id="status">
+          [html_status]
+          </select>
+        </div>
+
+        <div class="col-md-6">
+          <b> 
+            <span class="en">Visa ID</span>
+            <span class="ar">رقم الفيزا</span> 
+          </b>
+           <input type="text"   id="visaId" name="visaId"  value="[visaId]" />
+        </div>
+
+        <div class="col-md-6">
+          <b> 
+            <span class="en">Card Type </span>
+            <span class="ar">نوع الكارت</span> 
+          </b>
+           <input type="text"   id="cardType" name="cardType"  value="[cardType]" />
+        </div>
+
+        <div class="col-md-6">
+          <b> 
+            <span class="en">Card Number</span>
+            <span class="ar">رقم الكارت</span> 
+          </b>
+           <input type="text"   id="cardNumber" name="cardNumber"  value="[cardNumber]" />
+        </div>
+
+
+        <hr />
+        <div class="row justify-content-md-center">
+          <p id="msg">[msg]</p>
+          <div class="col-md-2">
+            <input type="submit" value="حفظ البيانات"    class="btn btn-primary btn-1"  name="save" />
+            <input type="hidden" value="save"     name="saverequest" />
+          </div>
+        </div>
+        </form>
+      </div>
+      </div>
+      </div>

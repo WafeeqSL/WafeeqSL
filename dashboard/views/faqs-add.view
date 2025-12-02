@@ -1,0 +1,48 @@
+
+<div class="col-md-12">
+      <div class="card mb-4">
+          <h5 class="card-header row">
+            <div class="col-md-10"> <span> [faqs-add-3] </span><a  class="menu_back" style="display: none;"><i class='bx bx-chevron-left'  class="arrow-back"></i></a></div>
+            <div class="col-md-2 cell-left">
+              <a href="javascript:void(0);" onclick="goBack();" class="btn btn-back btn-sm">العودة</a>
+            </div>
+          </h5>
+      <div class="card-body">
+        <form class="form row" action="[language]/[pagename]" onsubmit="return validate();" method="post" enctype="multipart/form-data">
+        <hr />
+
+        <div class="col-md-6">
+          <b>    [faqs-add-4] </b>
+          <input type="text"   id="question_en" name="question_en" data-require="true" data-send="true"  placeholder="" value="" />
+        </div>
+
+        <div class="col-md-6">
+          <b>    [faqs-add-5] </b>
+          <input type="text"   id="question_ar" name="question_ar"  data-require="true" data-send="true"  placeholder=" " />
+        </div>
+
+        <div class="col-md-6">
+           <b>   [faqs-add-7] </b>  
+          <textarea id="answer_en" name="answer_en" data-require="true" data-send="true"  placeholder="[faqs-add-8]"></textarea>
+        </div>
+
+        <div class="col-md-6">
+          <b>   [faqs-add-6] </b>  
+          <textarea id="answer_ar" name="answer_ar" data-require="true" data-send="true"  placeholder="[faqs-add-9]"></textarea>
+        </div>
+
+        <hr />
+
+
+        <div class="row justify-content-md-center">
+        <p id="msg">[msg]</p>
+          <div class="col-md-2">
+          
+          <input type="submit" value="[faqs-add-12]"    class="btn btn-primary btn-1"    name="save" />
+          <input type="hidden" value="save"   name="saverequest" />
+          </div>
+        </div>
+        </form>
+      </div>
+      </div>
+      </div>

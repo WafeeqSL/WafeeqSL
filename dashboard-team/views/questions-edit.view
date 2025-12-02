@@ -1,0 +1,266 @@
+<script>
+$( document ).ready(function() {
+    // Set toggle button state based on database value
+    var currentActiveState = $('#current_is_active').val();
+    console.log('Question Edit - Current active state:', currentActiveState);
+
+    if(currentActiveState == '1') {
+        $('#is_active_checkbox').prop('checked', true);
+        $('#is_active').val('1');
+        console.log('Question Edit - Set toggle to checked (active)');
+    } else {
+        $('#is_active_checkbox').prop('checked', false);
+        $('#is_active').val('0');
+        console.log('Question Edit - Set toggle to unchecked (inactive)');
+    }
+
+    // Handle toggle changes
+    $('#is_active_checkbox').on('change', function() {
+        if($(this).is(':checked')) {
+            $('#is_active').val('1');
+            console.log('Question Edit - Toggle changed to ACTIVE (1)');
+        } else {
+            $('#is_active').val('0');
+            console.log('Question Edit - Toggle changed to INACTIVE (0)');
+        }
+    });
+
+    // Add manual click handler for the switch container
+    $('.switch').click(function(e) {
+        e.preventDefault();
+        var checkbox = $('#is_active_checkbox');
+        checkbox.prop('checked', !checkbox.prop('checked')).trigger('change');
+    });
+
+    $('input[name="parent"]').on('change', '', function (e) {
+        $('input[name="parent"]:checked').each(function () {
+            let value = $(this).val();
+
+            if(value == "2"){
+                $("#div_parent_id").css("display" , "block");
+            }
+        });
+    });
+});
+</script>
+
+
+
+<section id="sec2" class="hidden-section scroll-con-sec bot-element">
+
+  <div class="container">
+    <div class="row">
+      <div class="section-title fl-wrap">
+        <h3> [questions-edit-4] </h3>
+        <p>  [questions-edit-5] </p>
+      </div>
+    </div>
+
+    <form class="form row" action="[language]/[pagename]" onsubmit="return validate();" method="post" enctype="multipart/form-data">
+    <div class="col-md-11 col-sm-11 shadow-reset bg-card">
+      <div class="main-about fl-wrap Forms">
+      <div class="row">
+        <input type="hidden" id="id" name="id" value="[request_id]" /> 
+
+        <hr />
+
+        <div class="col-md-6">
+          <b> [questions-edit-6] </b>
+          <input type="text"   id="title_en" name="title_en" data-require="true" data-send="true"  placeholder="الاسم بالانجليزي" value="[title_en]" />
+        </div>
+        <div class="col-md-6">
+          <b> [questions-edit-7] </b>
+          <input type="text"   id="title_ar" name="title_ar"  data-require="true" data-send="true"  placeholder="الاسم بالعربي" value="[title_ar]" />
+        </div>
+
+        <div class="col-md-6">
+          <b> [questions-edit-8]  </b>
+          <select id="courses" name="courses" onchange="filterLessons()">[html_courses]</select>
+        </div>
+
+        <div class="col-md-6">
+          <b> Lesson (Optional) </b>
+          <select id="lessons" name="lessons">[html_lessons]</select>
+        </div>
+       
+        <div class="col-md-6"> 
+          <b> [questions-edit-9] </b>
+          <a  href="javascript:void(0);" class="btn-upload" onclick="OpenUploadimage();">ارفع صوره السؤال </a>
+          <input type="file" id="image" name="image" onchange="loadImage(event);"  multiple class="hidden"/>
+          <div id="output-image"></div>
+          <div>[html_old_image]</div>
+          <input type="text"   id="old_image" name="old_image" value="[old_image]"  data-send="true" style="display: none;"/>
+        </div>
+
+        <div class="col-md-6">
+          <b> [questions-edit-11] </b>
+          <input type="file"  class="fileInp" id="fileInp"  onchange="getFile(event)"
+          />
+          <input type="text" id="url" name="url" value="[video]" style="display:none;"/>
+          <div id="ViewVedio">[video_view_html]</div>
+          <span class="fileText"></span>
+          <div id="files"></div>
+          
+
+          <div class="bar">
+              <div class="progress" style="background-color: blue; width: 1px; height: 2px;"></div>
+          </div>
+          <div class="uploadPercentage"></div>
+        </div>
+
+        <div class="col-md-6" style="display:none;">
+          <b> مده الفيديو  </b> 
+          <input type="text"   id="duration" name="duration"  data-require="true" data-send="true"  value="[duration]" placeholder="يكتب هنا مده الفيديو مثال 02:00" />
+        </div>
+
+        <div class="col-md-6">
+          <b class="label-small"> [questions-edit-14] </b>
+          <label class="switch">
+            <input type="checkbox" id="is_active_checkbox" />
+            <span class="slider round"></span>
+          </label>
+          <input type="hidden" id="current_is_active" value="[isactive]" />
+          <input type="hidden" id="is_active" name="is_active" value="1" />
+        </div>
+        <hr />
+
+        <div class="col-lg-6 justify-content-md-center"><p>[msg]</p></div>
+
+        <div class="row justify-content-md-center">
+          <div class="col-md-10">
+            <input type="button" onclick="uploadImage();"     value="[questions-edit-12]"        class="btn btn-primary btn-1" />
+            <input type="submit" id="submit-btn" value="حفظ"  class="btn btn-primary btn-1"    name="save" style="display:none !important;" />
+            
+            <input type="hidden" value="save"     name="saverequest" />
+          </div>
+        </div>
+        </form>
+
+        <br />
+<br />
+<br />
+
+</div>
+</section>
+
+
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<div class="clear"></div>
+
+
+<script>
+
+  var fileText  = document.querySelector(".fileText");
+  var uploadPercentage  = document.querySelector(".uploadPercentage");
+  var progress  = document.querySelector(".progress");
+  var fileItem  = "";
+  var fileName  = "";
+  var percentVal;
+
+  function getFile(e){
+  fileItem = e.target.files[0];
+  fileName = fileItem.name;
+  fileText.innerHTML = fileName;
+  }
+
+async function uploadImage() {
+    const buttonElement = event.target;
+    const originalText = buttonElement.value;
+    buttonElement.disabled = true;
+
+    if (!fileItem) {
+        $("#submit-btn").click();
+        buttonElement.disabled = false;
+        return false;
+    }
+
+    // Use Cloudflare Stream proxy endpoint (same as lessons-add)
+    const proxyEndpoint = 'https://wafeeq.com/includes/upload-proxy.php';
+
+    const formData = new FormData();
+    formData.append('file', fileItem);
+
+    const xhr = new XMLHttpRequest();
+
+    xhr.upload.onprogress = (event) => {
+        if (event.lengthComputable) {
+            const percentVal = Math.round((event.loaded / event.total) * 100);
+            buttonElement.value = `${percentVal}%`;
+        }
+    };
+
+    xhr.onload = () => {
+        if (xhr.status >= 200 && xhr.status < 300) {
+            const response = JSON.parse(xhr.response);
+            // Cloudflare Stream returns uid in response.result.uid
+            $("#url").val(response.result.uid);
+            $("#submit-btn").click();
+        } else {
+            console.error("Upload failed:", xhr.responseText);
+        }
+        buttonElement.disabled = false;
+        buttonElement.value = originalText;
+    };
+
+    xhr.onerror = () => {
+        console.error("Upload failed");
+        buttonElement.disabled = false;
+        buttonElement.value = originalText;
+    };
+
+    xhr.open("POST", proxyEndpoint, true);
+    xhr.send(formData);
+}
+
+// Filter lessons based on selected course
+function filterLessons() {
+    var courseSelect = document.getElementById('courses');
+    var lessonSelect = document.getElementById('lessons');
+    var selectedCourse = courseSelect.value;
+    
+    // Show all options first
+    var options = lessonSelect.querySelectorAll('option');
+    var optgroups = lessonSelect.querySelectorAll('optgroup');
+    
+    // Hide all optgroups first
+    optgroups.forEach(function(group) {
+        group.style.display = 'none';
+    });
+    
+    // Show only the optgroup for selected course
+    optgroups.forEach(function(group) {
+        var groupOptions = group.querySelectorAll('option');
+        var hasMatchingOption = false;
+        
+        groupOptions.forEach(function(option) {
+            if(option.getAttribute('data-course') == selectedCourse) {
+                hasMatchingOption = true;
+            }
+        });
+        
+        if(hasMatchingOption) {
+            group.style.display = '';
+        }
+    });
+    
+    // Reset selection if current selection doesn't match course
+    var currentSelection = lessonSelect.value;
+    if(currentSelection) {
+        var currentOption = lessonSelect.querySelector('option[value="' + currentSelection + '"]');
+        if(currentOption && currentOption.getAttribute('data-course') != selectedCourse) {
+            lessonSelect.value = '';
+        }
+    }
+}
+
+// Run filter on page load
+document.addEventListener('DOMContentLoaded', function() {
+    filterLessons();
+});
+
+</script>

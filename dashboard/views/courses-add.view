@@ -1,0 +1,256 @@
+
+
+
+<div class="col-md-12">
+  <div class="card mb-4">
+    <h5 class="card-header row">
+      <div class="col-md-10"> <span> [courses-add-1] </span><a  class="menu_back" style="display: none;"><i class='bx bx-chevron-left'  class="arrow-back"></i></a></div>
+      <div class="col-md-2 cell-left">
+        <a href="javascript:void(0);" onclick="goBack();" class="btn btn-back btn-sm">[courses-add-34]</a>
+      </div>
+    </h5>
+      <div class="card-body">
+        <form class="form row" action="[language]/[pagename]" onsubmit="return validate();" method="post" enctype="multipart/form-data">
+        <hr />
+        <div class="col-md-6">
+          <b>  [courses-add-2]  </b>
+          <select name="categories" id="categories">
+            [html_categories]
+          </select>
+        </div>
+
+        <div class="col-md-6">
+          <b>    [courses-add-3] </b>
+          <select name="teams" id="teams">
+            [html_teams]
+          </select>
+        </div>
+
+        <div class="col-md-6">
+          <b> [courses-add-4]  </b>
+          <input type="text"   id="name_en" name="name_en"   placeholder="[courses-add-31]" value="" />
+        </div>
+        
+        <div class="col-md-6">
+          <b> [courses-add-5]  </b>
+          <input type="text"   id="name_ar" name="name_ar"    placeholder="[courses-add-32]" />
+        </div>
+
+        <div class="col-md-6">
+          <b>  [courses-add-26] </b>
+          <textarea id="short_ar" name="short_ar" ></textarea>
+        </div>
+
+        <div class="col-md-6">
+          <b>  [courses-add-27] </b>
+          <textarea id="short_en" name="short_en" ></textarea>
+        </div>
+
+        <div class="col-md-6">
+          <b>  [courses-add-7] </b>
+          <textarea id="desc_en" name="desc_en"   placeholder=""></textarea>
+        </div>
+
+        <div class="col-md-6">
+          <b>  [courses-add-6] </b>
+          <textarea id="desc_ar" name="desc_ar"   placeholder=""></textarea>
+        </div>
+
+        <div class="col-md-6">
+           <b>  [courses-add-9] </b>
+          <textarea id="condition_en" name="condition_en"   placeholder="متطلبات الدوره بالانجليزي ">[condition_en]</textarea>
+        </div>
+       
+
+        <div class="col-md-6">
+          <b>   [courses-add-8] </b>
+          <textarea id="condition_ar" name="condition_ar"   placeholder="متطلبات الدوره بالعربي">[condition_ar]</textarea>
+        </div>
+
+        <div class="col-md-6">
+           <b>  [courses-add-11]   </b>
+          <textarea id="includes_en" name="includes_en"   placeholder="تشتمل الدوره علي بالانجليزي">[includes_en]</textarea>
+        </div>
+
+
+        <div class="col-md-6">
+          <b> [courses-add-10] </b>
+          <textarea id="includes_ar" name="includes_ar"   placeholder="تشتمل الدوره علي بالعربي">[includes_ar]</textarea>
+        </div>
+
+        <div class="col-md-6">
+          <b> [courses-add-12] </b>
+          <input type="date"   id="date_start" name="date_start"    placeholder="" />
+        </div>
+
+        <div class="col-md-6" style="display:none;">
+          <b> [courses-add-13] </b>
+          <input type="date"   id="date_end" name="date_end"       placeholder="" />
+        </div>
+
+        <div class="col-md-6">
+          <b>  [courses-add-14] </b>
+          <input type="number"   id="price" name="price" min="0" step="0.01"  placeholder="0" value="[price]"
+          pattern="^\d+(?:\.\d{1,2})?$" onblur="this.parentNode.parentNode.style.backgroundColor=/^\d+(?:\.\d{1,2})?$/.test(this.value)?'inherit':'red'"
+          />
+        </div>
+
+<div class="col-md-6">
+  <b> 
+    <span class="en">Duration of course</span>
+    <span class="ar">مده الدوره التدربية</span>
+  </b>
+  <input type="text"   id="duration" name="duration"  placeholder="00:00:00" value="[duration]"/>
+</div>
+    <div class="col-md-6">
+      <b>  [courses-add-15] </b>
+      <input type="text"   id="keywords" name="keywords"    placeholder="اكتب هنا الكلمات المفتاحية" />
+    </div>
+
+        <div class="col-md-6">
+          <b>  [courses-add-16] </b>
+          <select name="status" id="status">
+              <option value="waiting">  [courses-add-28] </option>
+              <option value="finished"> [courses-add-29] </option>
+              <option value="cancel">   [courses-add-30] </option>
+          </select>
+        </div>
+
+<div class="col-md-6">
+    <b> <span class="en">Language Course</span> <span class="ar">لغه الدوره التدربية</span></b>
+    <select name="language_course" id="language_course">[html_language] </select>
+</div>
+
+<div class="col-md-6">
+    <b> <span class="en">Level Course</span> <span class="ar"> مستوي الدوره التدربية </span></b>
+    <select name="level_course" id="level_course">[html_level_course] </select>
+</div>
+
+<div class="col-md-6">
+  <b>  
+    <span class="en">Number Students to Attend </span>
+    <span class="ar">عدد الطلاب لحضور الكروس</span>
+  </b>
+  <input type="number"   id="max_num_student" name="max_num_student"    placeholder="0" value="[max_num_student]" />
+</div>
+
+        <div class="col-md-6"> 
+          <b>  [courses-add-21]  </b>
+          <a  href="javascript:void(0);" class="btn-upload" onclick="OpenUploadimage();"> [courses-add-23] </a>
+          <input type="file" id="image" name="image[]" onchange="loadImage(event);"  multiple class="hidden" />
+          <div id="output-image"></div>
+          <input type="text"   id="old_image"  data-send="true"  placeholder="" value="" style="display: none;"/>
+        </div>
+
+        <div class="col-md-6"> 
+          <b>  [courses-add-33]  </b>
+          <a  href="javascript:void(0);" class="btn-upload" onclick="OpenUploadimageEn();">     [courses-add-23] </a>
+          <input type="file" id="images_en" name="images_en[]" onchange="loadImage_en(event);"  multiple class="hidden" />
+          <div id="output-image-en"></div>
+          <input type="text"   id="old_image_en"  data-send="true"  placeholder="" value="" style="display: none;"/>
+        </div>
+
+        <div class="col-md-6"> 
+          <b>  [courses-add-22] </b>
+          <a  href="javascript:void(0);" class="btn-upload" onclick="OpenUploadVideo('video');"> [courses-add-24] </a>
+          <input type="file" id="video" name="video" onchange="loadVideo(event);"  class="hidden" />
+          <div id="output-video"></div>
+          <input type="text"   id="old_video"  data-send="true"  placeholder="" value="" style="display: none;"/>
+        </div>
+
+        <hr />
+
+
+        <div class="row justify-content-md-center">
+        <p id="msg">[msg]</p>
+          <div class="col-md-2">
+            <input type="submit" value="[courses-add-17]"  class="btn btn-primary btn-1"    name="save" />
+            <input type="hidden" value="save"   name="saverequest" />
+          </div>
+        </div>
+        </form>
+      </div>
+      </div>
+      </div>
+
+<script>
+
+let key_start = "course_add";
+
+$("input[type='submit']").click(function(){
+
+  var inputs_text = $("input,text,select,textarea");
+  inputs_text.each(function() {
+      data_k  = $(this).attr("id");
+      let key_local = key_start + "_" + data_k;
+      localStorage.setItem( key_local , "" );
+  });
+
+  if( $("#name_en").val() == "" ){
+    $("#msg").html("<p class='error'>[courses-add-35]</p>");
+    return false;
+  }
+  else if( $("#name_ar").val() == "" ){
+    $("#msg").html("<p class='error'>[courses-add-36]</p>");
+    return false;
+  }
+
+  else if( $("#desc_en").val() == "" ){
+    $("#msg").html("<p class='error'>[courses-add-38]</p>");
+    return false;
+  }
+
+  else if( $("#desc_ar").val() == "" ){
+    $("#msg").html("<p class='error'>[courses-add-39]</p>");
+    return false;
+  }
+
+  else if(document.getElementById('image').files.length == 0 ){
+    $("#msg").html("<p class='error'>[courses-add-37]</p>");
+    return false;
+  }
+
+  else if(document.getElementById('images_en').files.length == 0 ){
+    $("#msg").html("<p class='error'>[courses-add-41]</p>");
+    return false;
+  }
+
+  else{
+  $("#msg").html('<img src="../img/loading-1.gif" style="width: 50px; margin-left: 10px; margin-right: 10px;"/> [courses-add-40]');
+  }
+
+});
+
+
+var inputs_text = $("input,text,select,textarea");
+inputs_text.each(function() {
+    data_k        = $(this).attr("id");
+    let key_local = key_start + "_" + data_k;
+    console.log( localStorage.getItem( key_local ) );
+
+    if( localStorage.getItem( key_local ) != "" ){
+      $("#"+data_k).val( JSON.parse( localStorage.getItem( key_local ) ) );
+    }
+    
+});
+
+
+
+$("input[type='text'],textarea").change( function() {
+  
+  data_k  = $(this).attr("id");
+  var val = $(this).val();
+
+  let key_local = key_start + "_" + data_k;
+  localStorage.setItem( key_local , JSON.stringify(val) );
+});
+
+$("input[type='text'],textarea").keyup(function(e) {
+  data_k  = $(this).attr("id");
+  var val = $(this).val();
+
+  let key_local = key_start + "_" + data_k;
+  localStorage.setItem( key_local , JSON.stringify(val) );
+});
+
+</script>

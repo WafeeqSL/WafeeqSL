@@ -1,0 +1,84 @@
+
+<script>
+$( document ).ready(function() {
+
+  let old_coming_soon = $("#old_coming_soon").val();
+  if(old_coming_soon == "1"){
+    $( ".switch" ).click();
+    $("#is_coming_soon").val("1");
+  }
+  $( ".switch" ).on( "change", function() {
+    let is_coming_soon = $("#is_coming_soon").val();
+    if(is_coming_soon == "1") { 
+     $("#is_coming_soon").prop('checked' , ""); 
+     $("#is_coming_soon").val('0'); 
+    }
+    else {
+     $("#is_coming_soon").prop('checked' , "checked"); 
+     $("#is_coming_soon").val('1'); 
+    }
+  });
+
+});
+</script>
+<div class="col-md-12">
+      <div class="card mb-4">
+          <h5 class="card-header row">
+            <div class="col-md-10"> <span> [setting-money-1] </span><a  class="menu_back" style="display: none;"><i class='bx bx-chevron-left'  class="arrow-back"></i></a></div>
+            <div class="col-md-2 cell-left">
+              <a href="javascript:void(0);" onclick="goBack();" class="btn btn-back btn-sm">[setting-money-2]</a>
+            </div>
+          </h5>
+      <div class="card-body">
+        <form class="form row" action="[language]/[pagename]" onsubmit="return validate();" method="post" enctype="multipart/form-data">
+        <hr />
+
+  <div class="col-md-6">
+    <input type="hidden"   id="old_coming_soon" name="old_coming_soon"  value="[old_coming_soon]" />
+    <b class="label-small" style="width: 50% !important; margin-bottom: 0px !important;     margin-left: 20px;">[setting-money-11] </b>  
+    <label class="switch" style="float:[float_comming_soon] !important; top:20px;"> 
+      <input type="checkbox" id="is_coming_soon" name="is_coming_soon" value="0" />
+      <span class="slider round"></span>
+    </label>
+  </div>
+
+<hr style="margin-top:30px" />
+<div class="col-md-8">
+  <b>  
+    <span class="en">Convert Qatari Riyal to $</span> 
+    <span class="ar">نسبه تحويل الريال القطري الي الدولار</span>
+  </b>
+  <input type="text"  id="conversionrate" name="conversionrate" value="[old_conversionrate]" />
+</div>
+
+        <div class="col-md-8">
+          <b>  [setting-money-3] </b>
+          <input type="text"  id="percentage_course" name="percentage_course" value="[percentage_course]" />
+        </div>
+
+
+
+        <div class="col-md-8">
+          <b> [setting-money-4] </b>
+          <input type="text"   id="min_price" name="min_price" value="[min_price]" />
+          <p>[setting-money-5]</p>
+        </div>
+
+        <div class="col-md-8">
+          <b> [setting-money-9] </b>
+          <input type="text"   id="annual_subscription" name="annual_subscription" value="[annual_subscription]" />
+          <p>[setting-money-10]</p>
+        </div>
+
+        <div class="row justify-content-md-center">
+        <p id="msg">[msg]</p>
+          <div class="col-md-2">
+          
+          <input type="submit" value=" [setting-money-6]"    class="btn btn-primary btn-1"    name="save" />
+          <input type="hidden" value="save"   name="saverequest" />
+          </div>
+        </div>
+        </form>
+      </div>
+      </div>
+      </div>

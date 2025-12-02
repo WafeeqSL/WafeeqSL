@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="[language]">
+<head>
+    
+    <base href="[url_web]" target="_self">
+    <title>[page-title]</title>
+    <meta name="description" content="[page-description]" />
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="facebook-domain-verification" content="694w82glh7zh6myw52fyw8sdfiulex" />
+
+    <meta name="viewport"           content="initial-scale=1, maximum-scale=2, minimum-scale=1, width=device-width, height=device-height, target-densitydpi=device-dpi, viewport-fit=cover" />
+    <meta name="description"        content="application for Wafeeq.com "   />
+    <meta name="author"             content="Eng: Reem Shwky , eng.reem.shwky@gmail.com">
+    <meta name="keywords"           content="" />
+    <link rel="apple-touch-icon" sizes="180x180"     href="img/ico/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32"  href="img/ico/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16"  href="img/ico/favicon-16x16.png">
+    <link href="css/bootstrap.css" 	            rel="stylesheet" />
+   <link href="https://cdnjs.cloudflare.com/ajax/libs/video.js/7.10.2/video-js.min.css" rel="stylesheet"/>
+    <link href="css/owl.carousel.css" 	        rel="stylesheet" />
+    <link href="css/demo-[lang].css" 	        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@200;300;400;500;700;800;900&display=swap" rel="stylesheet">
+  	 <script src="js/jquery.js"></script>
+    <script src="ajax/general.js"></script>
+    <script src="ajax/search-scripts.js"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0L06BP1SJZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-0L06BP1SJZ');
+</script>
+</head>
+<style>
+.page-title-bar {
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+    margin-top: 20px !important;
+    margin-bottom: 20px !important;
+}
+</style>

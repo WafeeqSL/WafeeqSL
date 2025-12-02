@@ -1,0 +1,324 @@
+
+<input type="hidden" id="lang_val" value="[lang]" />
+<div id="animated-tooltip" style="
+    position: absolute;
+    background-color: #e7e7e7;
+    border-radius: 15px;
+    padding: 0px;
+    width: 120px;
+    height: 120px;
+    display: none;
+    box-shadow: rgba(50,50,93,0.25) 0px 30px 60px -12px,
+                rgba(0,0,0,0.3) 0px 18px 36px -18px;
+    border: 3px solid #ffc107;
+background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    z-index: 999999;">
+  <img id="img-gif" src="uploads/tooltips/sign_loading.gif" style="
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    object-fit: contain;" />
+</div>
+<script>
+$(document).ready(function(){
+  $(".tool").on("mouseenter", function(){
+    let lang = $("#lang_val").val();
+    let path_file = $(this).attr("data-file");
+    let tool_position = $(this).attr("data-position");
+    let $this = $(this);
+    let offset = $this.offset();
+    let height = $this.outerHeight();
+    let width = $this.outerWidth();
+    
+    let tooltip = $("#animated-tooltip");
+    let img = $("#img-gif");
+    let imagePath = "uploads/tooltips/" + path_file;
+// Tooltip size
+      let tooltipWidth = tooltip.outerWidth();
+      let tooltipHeight = tooltip.outerHeight();
+      let windowWidth = $(window).width();
+      let leftPos = offset.left;
+      if (leftPos + tooltipWidth > windowWidth) {
+        leftPos = windowWidth - tooltipWidth - 10;
+        if (leftPos < 10) leftPos = 10;
+      }
+      let rightPos = offset.left + width;
+      if(!tool_position){
+        tooltip.css({
+          top: (offset.top + height + 10) + "px",
+          left: leftPos + "px"
+        });
+      }else if(tool_position == "header"){
+        tooltip.css({
+          top: (offset.top + height + 10) + "px",
+          left: leftPos + "px"
+        });
+      }else if (tool_position == "footer"){
+        tooltip.css({
+          top: (offset.top - 120 - 10) + "px",
+          left: leftPos + "px"
+        });
+      }else if (tool_position == "center"){
+        let center = (leftPos + rightPos) / 2;
+        tooltip.css({
+          top: (offset.top + height + 10) + "px",
+          left: (center - tooltipWidth / 2) + "px"
+        });
+      }else if (tool_position == "center-center"){
+        let center = (leftPos + rightPos) / 2;
+        let centerheight = height / 2;
+        tooltip.css({
+          top: (offset.top + centerheight + 10) + "px",
+          left: (center - tooltipWidth / 2) + "px"
+        });
+      }else{
+        tooltip.css({
+          top: (offset.top + height + 10) + "px",
+          left: leftPos + "px"
+        });
+      }
+      // Reset the image and show loader background
+    tooltip.css({
+      display: "block",
+      visibility: "visible"
+    });
+    // Preload image
+    let tester = new Image();
+    tester.onload = function() {
+      img.attr("src", imagePath);
+    };
+
+    tester.onerror = function() {
+      tooltip.hide();
+    };
+
+    tester.src = imagePath;
+  });
+
+  $(".tool").on("mouseleave", function(){
+    $("#animated-tooltip").hide();    
+    // Reset image to loader and hide
+    $("#img-gif").attr("src", "uploads/tooltips/sign_loading.gif");
+  });
+});
+</script> 
+ <footer>
+        <div class="container">
+            <div class="row justify-content-md-center">
+                <div class="col-md-4  item tool " data-position="center-center" data-file="contact-us-[lang].gif">
+                    <img src="img/phone.svg" alt="[footer-1]"/>
+                    <h2>[footer-1]</h2>
+                    <p>[setting-phone1]</p>
+                </div>
+                <div class="col-md-4 item tool " data-position="center-center" data-file="email-[lang].gif">
+                    <img src="img/send.svg " alt="[footer-2]/>
+                    <h2>[footer-2]</h2>
+                    <a href="mailto:[setting-email]"><p>[setting-email]</p></a>
+                </div>
+                <div class="col-md-4 item tool " data-position="center-center" data-file="address-[lang].gif">
+                    <img src="img/address.svg" alt="[footer-3]/>
+                    <h2>[footer-3]</h2>
+                    <a href="javascript:void(0);"><p>[setting-address]</p></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-down">
+            <div class="container">
+                <div class="row">
+                <div class="col-md-2"><img src="[footer_logo]" class="logo" alt="logo"/></div>
+                <div class="col-md-7" style="text-align:center;">
+                    <ul>
+                        <li><a class="tool"  data-position="footer" data-file="teams-[lang].gif" href="[lang]/teams">[footer-9]</a></li>
+                        <li><a class="tool"  data-position="footer" data-file="faqs-[lang].gif" href="[lang]/faqs">   [footer-12]  </a></li>
+                        <li><a class="tool"  data-position="footer" data-file="articles-[lang].gif" href="[lang]/articles">    [footer-10] </a></li>
+                        <li><a class="tool"  data-position="footer" data-file="contact-us-[lang].gif" href="[lang]/contact-us" >[footer-13]</a></li>
+                        <li><a class="tool"  data-position="footer" data-file="terms-of-use-[lang].gif" href="[lang]/terms-conditions">[footer-5]</a></li>
+                        <li><a class="tool"  data-position="footer" data-file="privacy-policy-[lang].gif" href="[lang]/privacy-policy">[footer-6]</a></li>
+                        <li><a class="tool"  data-position="footer" data-file="be-a-lecturer-[lang].gif"   href="[lang]/be-lecturer">[footer-8]</a></li>
+                        <li><a href="[lang]/terms-upload-video">[footer-14]</a></li>
+                    </ul>
+
+                    <br />
+                    <a href="mailto:info@wafeeq.com" style="color: #333; font-size: 13px;  text-align: center;  display: block;  margin-top: 10px; margin-bottom: 5px;">[footer-4]</a>
+                </div>
+                <div class="col-md-3 social-icons">
+                    <ul>
+                        <li><a href="[setting-facebook]"  target="_blank"><img src="img/facebook.svg" alt="facebook"/></a></li>
+                        <li><a href="https://x.com/wafeeqsl"   target="_blank"><img src="img/twitter.svg" alt="twitter"/></a></li>
+                        <li><a href="[setting-instagram]" target="_blank"><img src="img/instagram.svg" alt="instagram"/></a></li>
+                        <li><a href="https://www.youtube.com/channel/UCVMcXW1B8BEp6X0KXLkCudQ"   target="_blank"><img src="img/youtube.svg" alt="youtube"/></a></li>
+                        <li><a href="[setting-linkedin]"  target="_blank"><img src="img/linkedin.svg" alt="linkedin"/></a></li>
+                        <li><a href="[setting-tiktok]"    target="_blank"><img src="img/tiktok.svg" alt="tiktok"/></a></li>
+                        <li><a href="[setting-snapchat]"  target="_blank"><img src="img/snapchat.svg" alt="snapchat"/></a></li>
+                        
+                    </ul>
+                </div>
+                </div>
+            </div>
+        </div>
+
+<!-- حقوق منصة وفيق -->
+<div style="text-align: center; padding: 5px 0; border-top: 1px solid #e0e0e0; margin-top: 10px;">
+    <p style="margin: 0; font-size: 14px; color: #c9104c; position: relative; display: inline-block; cursor: pointer;">
+        <a href="mailto:info@wafeeq.com" style="text-decoration: none; color: inherit; position: relative;">
+            <span class="en">
+                © 2025 <span style="color: #4d267c; font-weight: bold;">Wafeeq</span> ♥ All rights reserved
+            </span>
+            &nbsp;&nbsp;
+            <span class="ar" dir="rtl">
+                © 2025 <span style="color: #4d267c; font-weight: bold;">وفيق</span> ♥ جميع الحقوق محفوظة
+            </span>
+            <!-- الإيموشن مخفي افتراضيًا -->
+            <span class="emoji" style="
+                margin-left: 5px;
+                opacity: 0;
+                transition: opacity 0.3s, transform 0.3s;
+                display: inline-block;
+            ">😊</span>
+        </a>
+    </p>
+</div>
+
+<style>
+    a:hover .emoji {
+        opacity: 1;
+        transform: translateY(-3px);
+    }
+</style>
+
+        <style>
+        @keyframes heartPulse {
+            0% {
+                transform: scale(1);
+            }
+            25% {
+                transform: scale(1.2);
+            }
+            50% {
+                transform: scale(1);
+            }
+            75% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .heart-pulse:hover {
+            animation: heartPulse 0.8s ease-in-out infinite;
+        }
+
+        a[href*="qeematech.net"]:hover {
+            color: #5a0ba3 !important;
+            text-shadow: 0 0 8px rgba(66, 0, 131, 0.3);
+        }
+        </style>
+  </footer>
+
+
+ 
+    
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/video.js/7.10.2/video.min.js"></script>
+ 
+
+  <script src="js/popper.min.js"    crossorigin="anonymous"></script>
+<script src="js/bootstrap.min.js" crossorigin="anonymous"></script>
+<script src="js/owl.carousel.js"></script>
+
+<script>
+var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+  return new bootstrap.Tooltip(tooltipTriggerEl)
+});
+$(document).ready(function() {
+  /*
+  var navbar = document.getElementById('navbar');
+
+  window.onscroll = function() {
+
+    if (window.pageYOffset > 100) {
+      navbar.classList.add('bg-hover-light');
+    } else {
+      navbar.classList.remove('bg-hover-light');
+    }
+  }
+  */
+});
+
+
+
+</script>
+
+<script>
+    $(document).ready(function() {
+      $('.owl-partners').owlCarousel({
+        rtl: true,
+        margin: 10,
+        nav: true,
+        loop: true,
+        dots:false,
+        responsive: {
+          0: {
+            items: 1
+          },
+          600: {
+            items: 3
+          },
+          1000: {
+            items: 4
+          }
+        }
+      });
+      $(".owl-teams").owlCarousel({
+        rtl: true,
+        margin: 10,
+        nav: true,
+        loop: true,
+        dots:false,
+        responsive: {
+          0: {
+            items: 1
+          },
+          600: {
+            items: 3
+          },
+          1000: {
+            items: 4
+          }
+        }
+      });
+
+      $(".owl-testimation").owlCarousel({
+        rtl: true,
+        margin: 10,
+        nav: true,
+        loop: true,
+        dots:false,
+        responsive: {
+          0: {
+            items: 1
+          },
+          600: {
+            items: 2
+          },
+          1000: {
+            items: 3
+          }
+        }
+      });
+    });
+  </script>
+  <script> window.addEventListener("load", (event) => { setTimeout(() => { let aioa_script_tag = document.createElement("script"); aioa_script_tag.src = "https://www.skynettechnologies.com/accessibility/js/all-in-one-accessibility-js-widget-minify.js?colorcode=#420083&token=&position=bottom_right"; aioa_script_tag.id = "aioa-adawidget"; document.getElementsByTagName("body")[0].appendChild(aioa_script_tag); }, 3000)}); </script>
+</body>
+</html><style>
+.page-title-bar {
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+    margin-top: 20px !important;
+    margin-bottom: 20px !important;
+}
+</style>

@@ -1,0 +1,64 @@
+<section id="sec2" class="hidden-section scroll-con-sec bot-element">
+<div class="container">
+
+    <div class="row">
+      <div class="section-title fl-wrap">
+        <h3> [certification-edit-3] </h3>
+        <p>  [certification-edit-4] </p>
+      </div>
+    </div>
+    
+
+
+<form action="[language]/certification-edit/[request_id]" onsubmit="return validate();" method="post" enctype="multipart/form-data">
+ <div class="col-md-11 col-sm-11 shadow-reset bg-card">
+    <div class="main-about fl-wrap Forms">
+      <div class="row justify-content-md-center">
+      <input type="hidden" id="request_id" name="request_id" value="[request_id]" class="service_name" />
+
+           <div class="row">
+                <div class="col-md-5">
+                  <label for="name_en"> [certification-edit-5]  </label>
+                  <input type="text" id="name_en" name="name_en" value="[name_en]" class="service_name" />
+                </div>
+                <div class="col-md-5">
+                  <label for="name_ar"> [certification-edit-6] </label>
+                  <input type="text" id="name_ar" name="name_ar" value="[name_ar]"  class="service_name" />
+                </div>
+            </div>
+
+            <div class="row">
+
+            <div class="col-md-6"> 
+              <label for="image">[certification-edit-7]</label>
+              <a  href="javascript:void(0);" class="btn-upload" onclick="OpenUploadimage();"> [certification-edit-8] <img src="img/upload.svg" /></a>
+              <input type="file" id="image" name="image" onchange="loadImage(event);"  class="hidden" />
+              <div id="output-image"><img src="../[old_image]" class="img-output" /></div>
+              <input type="text"   id="old_image" name="old_image"  value="[old_image]" style="display: none;"/>
+            </div>
+
+            </div>
+
+          <hr />
+
+          <div class="col-lg-6 justify-content-md-center"><p>[msg]</p></div>
+
+          <div class="col-lg-10">
+            <input type="submit" value="[certification-edit-9]" name="save" />
+            <input type="hidden" value="save"  name="saverequest" />
+          </div>
+          
+        </div>
+      </div>
+    </div>
+    </div>
+  </form>
+
+</div>
+
+<br />
+<br />
+<br />
+<br />
+</section>
+<div class="clear"></div>

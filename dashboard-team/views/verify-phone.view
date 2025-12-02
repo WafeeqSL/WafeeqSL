@@ -1,0 +1,151 @@
+<section id="sec2" class="hidden-section scroll-con-sec bot-element">
+
+<script>
+function ChangeActiveEn(){
+  var radio_en = $("input[name='radio_en']:checked").val();
+  var radio_ar = $("input[name='radio_ar']:checked").val();
+  if(typeof radio_en === 'undefined') {
+    document.getElementById("lang_ar").checked = true;
+  }else{
+    document.getElementById("lang_ar").checked = false;
+  }
+}
+
+function ChangeActiveAr(){
+  var radio_en = $("input[name='radio_en']:checked").val();
+  var radio_ar = $("input[name='radio_ar']:checked").val();
+  if(typeof radio_ar === 'undefined') {
+    document.getElementById("lang_en").checked = true;
+  }else{
+    document.getElementById("lang_en").checked = false;
+  }
+}
+</script>
+
+  <div class="container">
+    <div class="row">
+    <div class="section-title fl-wrap">
+      <h3>[verify-phone-3]</h3>
+      <p>[verify-phone-4]</p>
+    </div>
+    </div>
+    <div class="container">
+      <form action="[language]/verify-phone" method="post" enctype="multipart/form-data" style="display:none;">
+          <div class="fl-wrap Forms ">
+          <div class="row">
+           <div class="col-md-6">       
+            <label for="phone">[verify-phone-5]</label>
+            <input type="text" value="[phone_number]" id="phone" name="phone" class="phone" />
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-6">
+              <input type="submit" id="SaveDataDB" value="[verify-phone-7]" name="save" class="btn fl-btn color-bg" />
+              <input type="hidden" value="save"  name="updatelang" />
+            </div>
+          </div>
+          </div>
+      </form>
+
+    <div class="fl-wrap Forms " id="verify_1">
+      <div class="col-md-6">
+          <label for="phone">[verify-phone-5]</label>
+          <input type="text" value="[phone_number]" id="phoneNumber" name="phone" class="phone" />
+          <p style="color:#777; font-size:12px;">[verify-phone-6]</p>
+      </div>
+      <div class="col-md-12"><button id="sign-in-button" onclick="submitPhoneNumberAuth()" class="btn fl-btn color-bg">[verify-phone-7]</button></div>
+    </div>
+
+    <div class="fl-wrap Forms " id="verify_2" style="display:none;">
+      <div class="col-md-6">
+          <label for="phone">[verify-phone-8]</label>
+          <input type="text" id="code" class="phone" />
+          <p style="color:#777; font-size:12px;">[verify-phone-9]</p>
+          <br/>
+          <p>[msg]</p>
+      </div>
+      <div class="col-md-12"><button id="confirm-code" onclick="submitPhoneNumberAuthCode()" class="btn fl-btn color-bg">[verify-phone-10]</button></div>
+    </div>
+
+    <div id="recaptcha-container"></div>
+	    <script src="https://www.gstatic.com/firebasejs/8.1.1/firebase-app.js"></script>
+      <script src="https://www.gstatic.com/firebasejs/8.1.1/firebase-analytics.js"></script>
+	    <script src="https://www.gstatic.com/firebasejs/8.1.1/firebase-auth.js"></script>
+      <script>
+      
+        var firebaseConfig = {
+          apiKey: "AIzaSyDLo8Ze9W8KnvtjujPggznA3cf8wgW3VAQ",
+          authDomain: "mirqam-a2bb0.firebaseapp.com",
+          databaseURL: "https://mirqam-a2bb0.firebaseio.com",
+          projectId: "mirqam-a2bb0",
+          storageBucket: "mirqam-a2bb0.appspot.com",
+          messagingSenderId: "129109814169",
+          appId: "1:129109814169:web:00f85d922091f5bf048108",
+          measurementId: "G-0QKRJNBF76"
+        };
+        firebase.initializeApp(firebaseConfig);
+        firebase.analytics();
+        var phoneNumber 		 = "+2001020189717";
+
+        
+        window.recaptchaVerifier = new firebase.auth.RecaptchaVerifier(
+          "recaptcha-container",
+          {
+            size: "invisible",//"normal",   //invisible
+            callback: function(response) {
+              submitPhoneNumberAuth();
+            }
+          }
+        );
+
+        function submitPhoneNumberAuth() {
+          //verify_1
+          document.getElementById("verify_1").innerHTML = '<div class="loader"></div>';
+          var appVerifier = window.recaptchaVerifier;
+          firebase
+          .auth()
+          .signInWithPhoneNumber(phoneNumber, appVerifier)
+          .then(function(confirmationResult) {
+            window.confirmationResult = confirmationResult;
+            document.getElementById("verify_1").innerHTML = '';
+            document.getElementById("verify_2").style = "display:block;";
+          })
+          .catch(function(error) {
+            alert(" Error 2 " + error);
+          });
+        }
+
+        function submitPhoneNumberAuthCode() {
+          window.verifyingCode = true;
+          var code = document.getElementById("code").value;
+          confirmationResult.confirm(code).then(function(result) {
+            var user = result.user;
+            console.log( " code activiation  " + user);
+            document.getElementById("SaveDataDB").click();
+          })
+          .catch(function(error) {
+            alert("Error 3 :- "+error);
+          });
+        }
+
+        firebase.auth().onAuthStateChanged(function(user) {
+        if (user) {
+              document.getElementById("verify_1").innerHTML = '';
+              document.getElementById("verify_2").style = "display:block;";
+            //alert(" Users " + user);
+            console.log(user);
+            console.log("USER LOGGED IN");
+            } else {
+                // No user is signed in.
+                console.log("USER NOT LOGGED IN");
+            }
+        });
+	  
+    </script>
+
+
+    </div>
+  </div>
+</section>
+<br/><br/><br/>
+<div class="clear"></div>

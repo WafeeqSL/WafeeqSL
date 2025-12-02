@@ -1,0 +1,186 @@
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.4.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="css/editior-css/froala_editor.css">
+  <link rel="stylesheet" href="css/editior-css/froala_style.css">
+  <link rel="stylesheet" href="css/editior-css/plugins/code_view.css">
+  <link rel="stylesheet" href="css/editior-css/plugins/colors.css">
+  <link rel="stylesheet" href="css/editior-css/plugins/emoticons.css">
+  <link rel="stylesheet" href="css/editior-css/plugins/image_manager.css">
+  <link rel="stylesheet" href="css/editior-css/plugins/image.css">
+  <link rel="stylesheet" href="css/editior-css/plugins/line_breaker.css">
+  <link rel="stylesheet" href="css/editior-css/plugins/table.css">
+  <link rel="stylesheet" href="css/editior-css/plugins/char_counter.css">
+  <link rel="stylesheet" href="css/editior-css/plugins/video.css">
+  <link rel="stylesheet" href="css/editior-css/plugins/fullscreen.css">
+  <link rel="stylesheet" href="css/editior-css/plugins/file.css">
+  <link rel="stylesheet" href="css/editior-css/plugins/quick_insert.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.3.0/codemirror.min.css">
+
+
+<div class="col-md-12">
+      <div class="card mb-4">
+          <h5 class="card-header row">
+            <div class="col-md-10"> <span> [pages-add-1] </span><a  class="menu_back" style="display: none;"><i class='bx bx-chevron-left'  class="arrow-back"></i></a></div>
+            <div class="col-md-2 cell-left">
+              <a href="javascript:void(0);" onclick="goBack();" class="btn btn-back btn-sm">[pages-add-2]</a>
+            </div>
+          </h5>
+      <div class="card-body">
+        <form class="form row" action="[language]/[pagename]" onsubmit="return validate();" method="post" enctype="multipart/form-data">
+        <hr />
+
+      <div class="row">
+        <div class="col-md-10">
+          <ul class="nav nav-tabs " role="tablist">
+              <li class="nav-item">
+                    <button type="button" class="nav-link active" role="tab" data-bs-toggle="tab" data-bs-target="#navs-ar" aria-controls="navs-ar" aria-selected="false">
+                      <img src="img/ar.svg" class="ico-lang" /> [pages-add-3]
+                    </button>
+              </li>
+              <li class="nav-item">
+                    <button type="button" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#navs-en" aria-controls="navs-en" aria-selected="false">
+                      <img src="img/en.svg" class="ico-lang" /> [pages-add-4]
+                    </button>
+              </li>
+          </ul>
+          <div class="tab-content">
+              <div class="tab-pane fade active show" id="navs-ar" role="tabpanel">
+                <div class="col-md-12">
+                  <b>  [pages-add-5]  </b>
+                  <input type="text"   id="title_ar" name="title_ar"  data-require="true" data-send="true"  placeholder="الاسم بالعربي" />
+                </div>
+
+                <div class="col-md-12">
+                  <b>  [pages-add-6]  </b>
+                  <div id="editor">
+                    <div id="edit_ar" style="margin-top: 30px;">
+                    </div>
+                  </div>
+
+                  <textarea id="desc_ar" name="desc_ar" data-require="true" data-send="true"  placeholder="الاسم بالعربي" style="display:none;"></textarea>
+                </div>
+
+              </div>
+              <div class="tab-pane fade" id="navs-en" role="tabpanel">
+                <div class="col-md-12">
+                  <b>  [pages-add-7]  </b>
+                  <input type="text"   id="title_en" name="title_en" data-require="true" data-send="true"  placeholder="الاسم بالانجليزي" value="" />
+                </div>
+                <div class="col-md-12">
+                  <b>  [pages-add-8]  </b>
+                  <div id="editor">
+                    <div id="edit_en" style="margin-top: 30px;">
+                    </div>
+                  </div>
+
+                  <textarea id="desc_en" name="desc_en" data-require="true" data-send="true"  placeholder="الاسم بالانجليزي" style="display:none;"></textarea>
+                </div>
+              </div>
+          </div>
+    <br/>
+    <br/>
+    </div>
+
+        <div class="col-md-2">
+            <div class="col-md-12">
+              <b>  [pages-add-9]  </b>
+              <select name="status" id="status">
+                  <option value="publish">[pages-add-12]</option>
+                  <option value="not-publish">[pages-add-13]</option>
+              </select>
+            </div>
+        </div>
+
+      </div>
+
+
+        <hr />
+
+
+        <div class="row justify-content-md-center">
+        <p id="msg">[msg]</p>
+          <div class="col-md-2">
+            <input type="submit" value="[pages-add-14]"    class="btn btn-primary btn-1"    name="save" />
+            <input type="hidden" value="save"   name="saverequest" />
+          </div>
+        </div>
+        </form>
+      </div>
+      </div>
+      </div>
+
+  
+
+
+<div id="preview" class="fr-view"></div>
+
+
+<script type="text/javascript"
+    src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.3.0/codemirror.min.js"></script>
+  <script type="text/javascript"
+    src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.3.0/mode/xml/xml.min.js"></script>
+
+  <script type="text/javascript" src="js/editior/froala_editor.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/align.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/char_counter.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/code_beautifier.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/code_view.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/colors.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/draggable.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/emoticons.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/entities.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/file.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/font_size.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/font_family.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/fullscreen.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/image.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/image_manager.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/line_breaker.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/inline_style.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/link.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/lists.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/paragraph_format.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/paragraph_style.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/quick_insert.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/quote.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/table.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/save.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/url.min.js"></script>
+  <script type="text/javascript" src="js/editior/plugins/video.min.js"></script>
+
+<script>
+
+    (function () {
+      const editorInstance = new FroalaEditor('#edit_en', {
+        enter: FroalaEditor.ENTER_P,
+        events: {
+          initialized: function () {
+            const editor = this
+            document.getElementById('desc_en').innerHTML = editor.html.get()
+          },
+          contentChanged: function () {
+            const editor = this
+            document.getElementById('desc_en').innerHTML = editor.html.get()
+          }
+        }
+      })
+    })();
+
+    (function () {
+      const editorInstance = new FroalaEditor('#edit_ar', {
+        enter: FroalaEditor.ENTER_P,
+        events: {
+          initialized: function () {
+            const editor = this
+            document.getElementById('desc_ar').innerHTML = editor.html.get()
+          },
+          contentChanged: function () {
+            const editor = this
+            document.getElementById('desc_ar').innerHTML = editor.html.get()
+          }
+        }
+      })
+    })();
+
+    
+
+</script>

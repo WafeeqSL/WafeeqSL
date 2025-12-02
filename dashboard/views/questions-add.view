@@ -1,0 +1,192 @@
+<div class="col-md-12">
+      <div class="card mb-4">
+          <h5 class="card-header row">
+            <div class="col-md-10"> <span> [questions-add-1] </span><a  class="menu_back" style="display: none;"><i class='bx bx-chevron-left'  class="arrow-back"></i></a></div>
+            <div class="col-md-2 cell-left">
+              <a href="javascript:void(0);" onclick="goBack();" class="btn btn-back btn-sm">[questions-add-2]</a>
+            </div>
+          </h5>
+      <div class="card-body">
+        <form class="form row" action="[language]/[pagename]" onsubmit="return validate();" method="post" enctype="multipart/form-data">
+        <hr />
+
+        <div class="col-md-6">
+          <b>   [questions-add-3]  </b>   
+          <input type="text"   id="title_en" name="title_en" data-require="true" data-send="true"  />
+        </div>
+        <div class="col-md-6">
+          <b>   [questions-add-4] </b>   
+          <input type="text"   id="title_ar" name="title_ar"  data-require="true" data-send="true"  />
+        </div>
+
+        <div class="col-md-6">
+          <b>  [questions-add-5] </b>   
+          <select id="courses" name="courses" onchange="filterLessons()">[html_courses]</select>
+        </div>
+
+        <div class="col-md-6">
+          <b>  Lesson (Optional) </b>   
+          <select id="lessons" name="lessons">[html_lessons]</select>
+        </div>
+
+        <div class="col-md-6"> 
+          <b>   [questions-add-6]  </b>   
+          <a  href="javascript:void(0);" class="btn-upload" onclick="OpenUploadimage();"> [questions-add-7] </a>
+          <input type="file" id="image" name="image" onchange="loadImage(event);"  multiple class="hidden"/>
+          <div id="output-image"></div>
+          <input type="text"   id="old_image"  data-send="true" style="display: none;"/>
+        </div>
+        
+        <div class="col-md-6"> 
+          <b>   [questions-add-8]  </b>   
+          <input type="file"          class="fileInp" id="fileInp" onchange="getFile(event)"  />
+          <input type="text"          id="url" name="url" value="" style="display:none;"/>
+          <div id="ViewVedio"></div>
+          <span class="fileText"></span>
+          <div id="files"></div>
+
+          <div class="bar">
+            <div class="progress" style="background-color: blue; width: 1px; height: 2px;"></div>
+          </div>
+          <div class="uploadPercentage"></div>
+          
+        </div>
+
+        <div class="col-md-6" style="display:none;">
+          <b>   [questions-add-9]  </b>   
+          <input type="text"   id="duration" name="duration"  data-require="true" data-send="true"  placeholder="[questions-add-12]" />
+        </div>
+        
+        <hr />
+        <div class="row justify-content-md-center">
+          <p id="msg">[msg]</p>
+          <div class="col-md-2">
+            <input type="button" onclick="uploadImage();"     value="[questions-add-13]"        class="btn btn-primary btn-1" />
+            <input type="submit" id="submit-btn" value="حفظ"  class="btn btn-primary btn-1"    name="save" style="display:none !important;" />
+            <input type="hidden" value="save"   name="saverequest" />
+          </div>
+        </div>
+        </form>
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/8.5.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.5.0/firebase-storage.js"></script>
+
+<script>
+  
+  const firebaseConfig = {
+    apiKey        : "AIzaSyDqaf0XdsI_DXpELr53WCcgqDzVSRiojVE",
+    authDomain    : "wafeeq-ebab9.firebaseapp.com",
+    projectId     : "wafeeq-ebab9",
+    storageBucket : "wafeeq-ebab9.appspot.com",
+    messagingSenderId: "901099847507",
+    appId         : "1:901099847507:web:eac5143ad6f195e3e7eba6",
+    measurementId : "G-YFZ9X3Q0YC"
+  };
+  firebase.initializeApp(firebaseConfig);
+
+
+  var fileText = document.querySelector(".fileText");
+  var uploadPercentage  = document.querySelector(".uploadPercentage");
+  var progress = document.querySelector(".progress");
+  var fileItem = "";
+  var fileName = "";
+  var percentVal;
+
+  function getFile(e){
+  fileItem = e.target.files[0];
+  fileName = fileItem.name;
+  fileText.innerHTML = fileName;
+  }
+
+async function uploadImage() {
+    const buttonElement = event.target;
+    const originalText = buttonElement.value;
+    buttonElement.disabled = true;
+
+    if (!fileItem) {
+        $("#submit-btn").click();
+        buttonElement.disabled = false;
+        return false;
+    }
+
+    // Use your proxy endpoint instead
+    const proxyEndpoint = 'https://wafeeq.com/includes/upload-proxy.php';
+
+    const formData = new FormData();
+    formData.append('file', fileItem);
+
+    const xhr = new XMLHttpRequest();
+    
+    xhr.upload.onprogress = (event) => {
+        if (event.lengthComputable) {
+            const percentVal = Math.round((event.loaded / event.total) * 100);
+            buttonElement.value = `${percentVal}%`;
+        }
+    };
+
+    xhr.onload = () => {
+        if (xhr.status >= 200 && xhr.status < 300) {
+            const response = JSON.parse(xhr.response);
+            $("#url").val(response.result.uid);
+            $("#submit-btn").click();
+        } else {
+            console.error("Upload failed:", xhr.responseText);
+        }
+        buttonElement.disabled = false;
+        buttonElement.value = originalText;
+    };
+
+    xhr.onerror = () => {
+        console.error("Upload failed");
+        buttonElement.disabled = false;
+        buttonElement.value = originalText;
+    };
+
+    xhr.open("POST", proxyEndpoint, true);
+    xhr.send(formData);
+}
+
+// Filter lessons based on selected course
+function filterLessons() {
+    var courseSelect = document.getElementById('courses');
+    var lessonSelect = document.getElementById('lessons');
+    var selectedCourse = courseSelect.value;
+    
+    // Show all options first
+    var options = lessonSelect.querySelectorAll('option');
+    var optgroups = lessonSelect.querySelectorAll('optgroup');
+    
+    // Hide all optgroups first
+    optgroups.forEach(function(group) {
+        group.style.display = 'none';
+    });
+    
+    // Show only the optgroup for selected course
+    optgroups.forEach(function(group) {
+        var groupOptions = group.querySelectorAll('option');
+        var hasMatchingOption = false;
+        
+        groupOptions.forEach(function(option) {
+            if(option.getAttribute('data-course') == selectedCourse) {
+                hasMatchingOption = true;
+            }
+        });
+        
+        if(hasMatchingOption) {
+            group.style.display = '';
+        }
+    });
+    
+    // Reset selection to empty option
+    lessonSelect.value = '';
+}
+
+// Run filter on page load
+document.addEventListener('DOMContentLoaded', function() {
+    filterLessons();
+});
+
+</script>

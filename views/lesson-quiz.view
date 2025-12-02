@@ -1,0 +1,113 @@
+<div class="page-title-bar page-title-bar-01">
+	<div class="page-title-bar-inner">
+		
+        <div class="container">
+            <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item tool" data-file-ar="home-ar.gif" data-file-en="home-en.gif"><a href="[lang]/home">[quizzes-1]</a></li>
+                <li class="breadcrumb-item"><a href="[lang]/courses">[quizzes-2]</a></li>
+                <li class="breadcrumb-item"><a href="[lang]/course-details/[course-id]">[course-name]</a></li>
+                <li class="breadcrumb-item"><a href="[lang]/lesson-details/[lesson-id]">[lesson-name]</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Lesson Quiz</li>
+            </ol>
+            </nav>
+        </div>
+
+		<div class="container">
+			<div class="row row-xs-center">
+				<div class="col-md-12">
+					<div class="page-title-bar-heading">
+				        <h1 class="heading">Quiz: [lesson-name]</h1>			
+                    </div>
+				</div>
+			</div>
+		</div>
+
+	</div>
+</div>
+
+<link href="https://vjs.zencdn.net/8.10.0/video-js.css" rel="stylesheet" />
+
+<section class="container">
+<div class="row">
+    <div class="p-archive">
+        Lesson Quiz: <span class="count">[quizzes-num]</span> Questions
+    </div>
+</div>
+<input type="hidden" id="course_id" value="[course-id]" />
+<input type="hidden" id="user_id" value="[user-id]" />
+<input type="hidden" id="lesson_id" value="[lesson-id]" />
+    
+    <div class="row qual-height-row d-flex flex-wrap quizzes-">
+        <div class="owl-carousel owl-theme owl-quizze"> 
+            [html_]
+        </div>
+    </div>
+</section>
+
+<script src="ajax/question-user-add.js"></script>
+<script src="https://vjs.zencdn.net/8.10.0/video.min.js"></script>
+
+<script>
+function initVid(id_name){
+    myPlayer = videojs(id_name);
+}
+
+function playVid(id_name){
+    videojs(id_name).play();
+}
+
+function restartVid(id_name){
+    var myPlayer = videojs(id_name);
+    myPlayer.currentTime(0);
+    myPlayer.play();
+}
+
+function checkAnswer(id_name, is_correct, question_id, choose_id){
+    if(is_correct == "1")
+        $("#"+ id_name +" .answer-result").html("<p class='correct'>Correct Answer</p>");
+    else{
+        $("#"+ id_name +" .answer-result").html("<p class='not-correct'>NOT CORRECT ANSWER</p>");
+    }
+    
+    // Save DATA in DATAbase
+    answerADD($("#course_id").val(), question_id, $("#user_id").val(), choose_id);
+}
+
+function showAnswer(id_name){
+    $("#"+id_name + " .answers li").each(function(i) {
+        let val = $(this).attr('data-is-correct'); 
+        if(val == "1")
+            $(this).find('span').addClass("correct");
+    });
+}
+
+$(document).ready(function() {
+    $('.owl-quizze').owlCarousel({
+        rtl: true,
+        margin: 10,
+        nav: true,
+        loop: false,
+        navText:["<div class='nav-btn prev-slide btn-out-second'><img src='img/arrow-left-sm.svg'> Previous</div>",
+                 "<div class='nav-btn next-slide btn-out-second'>Next <img src='img/arrow-left-sm.svg'></div>"],
+        responsive: {
+            0: {
+                items: 1
+            },
+            600: {
+                items: 1
+            },
+            1024: {
+                items: 1
+            }
+        }
+    });
+});
+</script><style>
+.page-title-bar {
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+    margin-top: 20px !important;
+    margin-bottom: 20px !important;
+}
+</style>

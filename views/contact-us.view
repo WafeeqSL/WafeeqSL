@@ -1,0 +1,108 @@
+<div class="page-title-bar page-title-bar-01">
+	<div class="page-title-bar-inner">
+		
+        <div class="container">
+            <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item tool"   data-file-ar="home-ar.gif" data-file-en="home-en.gif"><a href="[lang]/home">[contact-us-1]</a></li>
+                <li class="breadcrumb-item active tool" data-file-ar="اتصل بنا.gif" aria-current="page">[contact-us-2]</li>
+            </ol>
+            </nav>
+        </div>
+
+		<div class="container">
+			<div class="row row-xs-center">
+				<div class="col-md-12">
+					<div class="page-title-bar-heading">
+				        <h1 class="heading"> [contact-us-3]</h1>			
+                        <p class="p-heading">[contact-us-4]</p>
+                    </div>
+				</div>
+			</div>
+		</div>
+
+	</div>
+</div>
+
+
+<section class="container">
+
+    <div class="row qual-height-row d-flex flex-wrap">
+        <div class=" col-md-4 flex-column justify-content-between contact-item">
+                <div class="ico"><img class="card-img-top" src="img/address.svg" alt="Card image cap"></div>
+                <div class="card-body">
+                    <h5 class="card-title">[contact-us-11]</h5>
+                    <p class="card-text">[contact-address]</p>
+                </div>
+        </div>
+
+        <div class=" col-md-4 flex-column justify-content-between contact-item">
+                <div class="ico"><img class="card-img-top" src="img/phone.svg" alt="Card image cap"></div>
+                <div class="card-body">
+                    <h5 class="card-title">[contact-us-13]</h5>
+                    <p class="card-text">[contact-us-14] : <b> [contact-phone1] </b></p>
+                    <p class="card-text tool" data-file-ar="البريد الإلكتروني.gif">[contact-us-15] : <b> [contact-email] </b> </p>
+                </div>
+        </div>
+
+        <div class=" col-md-4 flex-column justify-content-between contact-item">
+                <div class="ico"><img class="card-img-top" src="img/timer.svg" alt="Card image cap"></div>
+                <div class="card-body">
+                    <h5 class="card-title">[contact-us-16]</h5>
+                    <p class="card-text">[contact-us-17]: 09:00 - 20:00</p>
+                    <p class="card-text">[contact-us-18] : 10:30 - 22:00 </p>
+                </div>
+        </div>
+    </div>
+
+    <br />
+    <br />
+
+</section>
+<section class="container">
+    <div class="row">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d846.8361565915706!2d51.51861471585654!3d25.313288940704414!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e45c4cc3957eba5%3A0xfdecdd3e220aaca9!2sAl%20Nasr%20Tower%20B%2C%20Doha%2C%20Qatar!5e0!3m2!1sen!2seg!4v1717338068739!5m2!1sen!2seg" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+</section>
+<section class="container">
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <h6 class="contact-head">[contact-us-5]</h6>
+        <p style="text-align:center;">[contact-us-6]</p>
+        <div class="row form">
+            <div class="col-md-6">
+                <input type="text"   id="name" name="name"  data-require="true" data-send="true"  placeholder="[contact-us-7]" />
+            </div>
+            <div class="col-md-6">
+                <input type="text"   id="email" name="email"  data-require="true" data-send="true"  placeholder="[contact-us-8]" />
+            </div>
+            <div class="col-md-12">
+                <input type="text"   id="subject" name="subject"  data-require="true" data-send="true"  placeholder="[contact-us-19]" />
+            </div>
+            <div class="col-md-12">
+                <textarea id="message" name="message" data-require="true" data-send="true"  placeholder="[contact-us-9]"></textarea>
+            </div>
+
+            <div class="col-md-12">
+                <input type="button" class="btn btn-primary" onclick="sendData();" value="[contact-us-10]" />
+            </div>
+
+            <p id="loading"></p>
+        </div>
+    </div>
+</div>
+</section>
+
+<br />
+<br />
+<br />
+<br />
+<script src="ajax/contact-us.js" ></script>
+<style>
+.page-title-bar {
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+    margin-top: 20px !important;
+    margin-bottom: 20px !important;
+}
+</style>

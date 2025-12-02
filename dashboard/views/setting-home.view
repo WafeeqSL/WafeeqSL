@@ -1,0 +1,263 @@
+<div class="row">
+
+          <div class="col-md-3">
+                <a href="[lang]/setting-money" style="background: #4FC2F8" class="card hoverable card-xl-stretch mb-xl-8">
+                    <div class="card-body text-center py-3 item-home">
+                      <i class='menu-icon tf-icons bx bx-customize ico-home'></i>
+                      <div class="fw-bold fs-6 text-white mt-1">
+                        <span class="en">Setting Money</span>
+                        <span class="ar">الاعدادات المالية</span>
+                      </div>
+                      <div class="text-white fw-bold fs-3 mb-2 mt-2" id="num_course">
+                      </div>
+                    </div>
+                </a>
+          </div>
+
+          <div class="col-md-3">
+                <a href="[lang]/ages" style="background: #f84f98" class="card hoverable card-xl-stretch mb-xl-8">
+                <div class="card-body text-center py-3 item-home">
+                      <i class='menu-icon tf-icons bx bxs-component ico-home'></i>
+                      <div class="fw-bold fs-6 text-white mt-1">
+                        <span class="en">Setting Ages</span>
+                        <span class="ar">اعدادات فترات الاعمار</span>
+                      </div>
+                      <div class="text-white fw-bold fs-3 mb-2 mt-2" id="num_course">
+                      </div>
+                </div>
+                </a>
+          </div>
+<!--
+          <div class="col-md-3" >
+                <a href="[lang]/course-zoom" style="background: #f8b44f" class="card hoverable card-xl-stretch mb-xl-8">
+                <div class="card-body text-center py-3 item-home">
+                      <i class='menu-icon tf-icons bx bxs-category-alt ico-home'></i>
+                      <div class="fw-bold fs-6 text-white mt-1">
+                        <span class="en">Related Course & Zoom</span>
+                        <span class="ar">ربط الدوره مع الاجتماع</span>
+                      </div>
+                      <div class="text-white fw-bold fs-3 mb-2 mt-2" id="num_course">
+                          [count_course_zoom]
+                      </div>
+                </div>
+                </a>
+          </div>
+
+          <div class="col-md-3">
+              <a href="[lang]/questions" style="background: #696cff" class="card hoverable card-xl-stretch mb-xl-8">
+                  <div class="card-body text-center py-3 item-home">
+                    <i class='menu-icon tf-icons bx bx-file ico-home'></i>
+                    <div class="fw-bold fs-6 text-white mt-1"> [home-3] </div>
+                      <div class="text-white fw-bold fs-3 mb-2 mt-2" id="num_comment_survey">
+                          [count_faqs]
+                      </div>
+                      
+                  </div>
+              </a>
+          </div>
+
+          <div class="col-md-3">
+              <a href="[lang]/transaction" style="background: #ffab00" class="card hoverable card-xl-stretch mb-xl-8">
+                  <div class="card-body text-center py-3 item-home">
+                    <i class="menu-icon tf-icons bx bx-wallet-alt ico-home"></i>
+                    <div class="fw-bold fs-6 text-white mt-1">
+                        <span class="en">Transaction</span>
+                        <span class="ar">عمليات الدفع</span>
+                    </div>
+                    <div class="text-white fw-bold fs-3 mb-2 mt-2">
+                        [count_transactions]
+                    </div>
+                  </div>
+              </a>
+          </div>
+
+          <div class="col-md-3">
+              <a href="[lang]/events" style="background: #33DB9E" class="card hoverable card-xl-stretch mb-xl-8">
+                  <div class="card-body text-center py-3 item-home">
+                    <i class="menu-icon tf-icons bx bx-calendar ico-home"></i>
+                    <div class="fw-bold fs-6 text-white mt-1">[home-4]</div>
+                    <div class="text-white fw-bold fs-3 mb-2 mt-2"  id="num_events">
+                        [count_events]
+                    </div>
+                  </div>
+              </a>
+          </div>
+
+          <div class="col-md-3">
+            <a href="[lang]/categories" style="background: #4e2c6c" class="card hoverable card-xl-stretch mb-xl-8">
+                <div class="card-body text-center py-3 item-home">
+                    <i class="menu-icon tf-icons bx bxs-grid-alt ico-home"></i>
+                    <div class="fw-bold fs-6 text-white mt-1">[home-5]</div>
+                    <div class="text-white fw-bold fs-3 mb-2 mt-3" id="num_category">
+                      [count_categories]
+                  </div>
+                </div>
+            </a>
+          </div>
+          <div class="col-md-3">
+            <a href="[lang]/teams" style="background: #FF895F" class="card hoverable card-xl-stretch mb-xl-8">
+            <div class="card-body text-center py-3 item-home">
+                <span class="ico-alert">[count_teams_unread]</span>
+                <i class='menu-icon tf-icons bx bx-group ico-home'></i>
+                <div class="fw-bold fs-6 text-white mt-1">[home-6]</div>
+                <div class="text-white fw-bold fs-3 mb-2 mt-2">
+                    [count_teams]
+                </div>
+            </div>
+            </a>
+          </div>
+          <div class="col-md-3">
+              <a href="[lang]/users" style="background: #B54FF8" class="card hoverable card-xl-stretch mb-xl-8">
+                  <div class="card-body text-center py-3 item-home">
+                  <span class="ico-alert">[count_users_unread]</span>
+                  <i class='menu-icon tf-icons bx bxs-group ico-home'></i>
+                    <div class="fw-bold fs-6 text-white mt-1">[home-7]</div>
+                    <div class="text-white fw-bold fs-3 mb-2 mt-2">
+                      [count_users]
+                    </div>
+                  </div>
+              </a>
+          </div>
+          <div class="col-md-3">
+              <a href="[lang]/send-mail" style="background: #4f64f8" class="card hoverable card-xl-stretch mb-xl-8">
+                  <div class="card-body text-center py-3 item-home">
+                  <i class='menu-icon tf-icons bx bxs-envelope ico-home'></i>
+                    <div class="fw-bold fs-6 text-white mt-1">
+                        <span class="en">Send Mails</span>
+                        <span class="ar">ارسال الرسائل</span>
+                    </div>
+                    <div class="text-white fw-bold fs-3 mb-2 mt-2">
+                      [count_mails]
+                    </div>
+                  </div>
+              </a>
+          </div>
+          <div class="col-md-3">
+              <a href="[lang]/articles" style="background: #5d5558" class="card hoverable card-xl-stretch mb-xl-8">
+                  <div class="card-body text-center py-3 item-home">
+                    <i class='menu-icon tf-icons bx bx-copy ico-home'></i>
+                    <div class="fw-bold fs-6 text-white mt-1">[home-8]</div>
+                      <div class="text-white fw-bold fs-3 mb-2 mt-2">
+                          [count_articles]
+                      </div>
+                  </div>
+              </a>
+          </div>
+          <div class="col-md-3">
+          <a href="[lang]/partners" style="background: #696cff" class="card hoverable card-xl-stretch mb-xl-8">
+              <div class="card-body text-center py-3 item-home">
+                <i class='menu-icon tf-icons bx bx-library ico-home'></i>
+                <div class="fw-bold fs-6 text-white mt-1"> [home-9] </div>
+                  <div class="text-white fw-bold fs-3 mb-2 mt-2" id="num_offer">
+                      [count_partners]
+                  </div>
+                  
+              </div>
+          </a>
+          </div>
+          
+          <div class="col-md-3">
+              <a href="[lang]/rating" style="background: #ff3e1d" class="card hoverable card-xl-stretch mb-xl-8">
+                  <div class="card-body text-center py-3 item-home">
+                  <span class="ico-alert">[count_rating_agree_unread]</span>
+
+                    <i class='menu-icon tf-icons bx bx-library ico-home'></i>
+                    <div class="fw-bold fs-6 text-white mt-1">[home-10]</div>
+                      <div class="text-white fw-bold fs-3 mb-2 mt-2" id="count_rating">
+                          [count_rating]
+                      </div>
+                      
+                  </div>
+              </a>
+          </div>
+        
+
+          <div class="col-md-3">
+              <a href="[lang]/contactus" style="background: #5edb33" class="card hoverable card-xl-stretch mb-xl-8">
+                <div class="card-body text-center py-3 item-home">
+                <span class="ico-alert">[count_contact_us_unread]</span>
+                <i class='menu-icon tf-icons bx bx-library ico-home'></i>
+                    <div class="fw-bold fs-6 text-white mt-1"> [home-11] </div>
+                      <div class="text-white fw-bold fs-3 mb-2 mt-2" id="num_user">
+                          [count_contact_us]
+                      </div>
+                </div>
+              </a>
+          </div>
+
+        <div class="col-md-3">
+            <a href="[lang]/faqs" style="background: #F8CB4F" class="card hoverable card-xl-stretch mb-xl-8">
+                <div class="card-body text-center py-3 item-home">
+                    <i class='menu-icon tf-icons bx bx-question-mark ico-home'></i>
+                    <div class="fw-bold fs-6 text-white mt-1"> [home-12] </div>
+                      <div class="text-white fw-bold fs-3 mb-2 mt-2" id="num_faqs">
+                          0
+                      </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a href="[lang]/sign-language" style="background: #03c3ec" class="card hoverable card-xl-stretch mb-xl-8">
+                  <div class="card-body text-center py-3 item-home">
+                    <i class='menu-icon tf-icons bx bx-transfer-alt ico-home'></i>
+                    <div class="fw-bold fs-6 text-white mt-1">[home-17]</div>
+                      <div class="text-white fw-bold fs-3 mb-2 mt-2">
+                          [count_sign_language]
+                      </div>
+                  </div>
+              </a>
+        </div>
+
+        <div class="col-md-3">
+            <a href="[lang]/pages" style="background: #ffab00" class="card hoverable card-xl-stretch mb-xl-8">
+                  <div class="card-body text-center py-3 item-home">
+                    <i class='menu-icon tf-icons bx bx-file ico-home'></i>
+                    <div class="fw-bold fs-6 text-white mt-1">[home-14]</div>
+                      <div class="text-white fw-bold fs-3 mb-2 mt-2" id="num_comment_survey">
+                          [count_pages]
+                      </div>
+                  </div>
+              </a>
+        </div>
+
+        <div class="col-md-3">
+              <a href="[lang]/contact-data" style="background: #435971" class="card hoverable card-xl-stretch mb-xl-8">
+                  <div class="card-body text-center py-3 item-home">
+                    <i class='menu-icon tf-icons bx bx-phone ico-home'></i>
+                     
+                    <div class="fw-bold fs-6 text-white mt-1"> [home-13] </div>
+                    <div class="text-white fw-bold fs-3 mb-2 mt-2" style="visibility: hidden;">
+                        0
+                    </div>
+                  </div>
+              </a>
+        </div>
+
+        <div class="col-md-3">
+              <a href="[lang]/setting-money" style="background: #714345" class="card hoverable card-xl-stretch mb-xl-8">
+                  <div class="card-body text-center py-3 item-home">
+                    <i class='menu-icon tf-icons bx bx-cog ico-home'></i>
+                    <div class="fw-bold fs-6 text-white mt-1"> [home-16] </div>
+                    <div class="text-white fw-bold fs-3 mb-2 mt-2" style="visibility: hidden;">
+                        0
+                    </div>
+                  </div>
+              </a>
+        </div>
+
+
+        <div class="col-md-3">
+            <a href="[lang]/images" style="background: #4F9EF8" class="card hoverable card-xl-stretch mb-xl-8">
+                <div class="card-body text-center py-3 item-home">
+                   <i class='menu-icon tf-icons bx bx-images ico-home'></i>
+
+                    <div class="fw-bold fs-6 text-white mt-1">[home-15]</div>
+                    <div class="text-white fw-bold fs-3 mb-2 mt-2">
+                      [count_images]
+                  </div>
+                </div>
+            </a>
+        </div>
+-->
+</div>

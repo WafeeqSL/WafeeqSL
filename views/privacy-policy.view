@@ -1,0 +1,45 @@
+<div class="page-title-bar page-title-bar-01">
+	<div class="page-title-bar-inner">
+		
+        <div class="container">
+            <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item tool"   data-file-ar="home-ar.gif" data-file-en="home-en.gif"><a href="[lang]/home">[privacy-policy-1]</a></li>
+                <li class="breadcrumb-item active tool" data-file-ar="privacy-policy-ar.gif" data-file-ar="privacy-policy-en.gif" aria-current="page">[privacy-policy-2]</li>
+            </ol>
+            </nav>
+        </div>
+
+		<div class="container">
+			<div class="row row-xs-center">
+				<div class="col-md-12">
+					<div class="page-title-bar-heading">
+				        <h1 class="heading tool" data-file-ar="سياسة الخصوصية.gif">[privacy-policy-3]</h1>			
+                    </div>
+				</div>
+			</div>
+		</div>
+
+	</div>
+</div>
+
+
+<section class="container terms">
+<div class="row">
+    <div class="col-md-12">
+    [html_data]
+    </div>
+</div>
+</section>
+
+<br />
+<br />
+<br />
+<br /><style>
+.page-title-bar {
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+    margin-top: 20px !important;
+    margin-bottom: 20px !important;
+}
+</style>

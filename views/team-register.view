@@ -1,0 +1,355 @@
+<script>
+var loadImage = function(event) {
+	var image = document.getElementById('imge-upload');
+    image.innerHTML = '';
+    for(var i=0;i< event.target.files.length;i++){
+        image.innerHTML += "<img class='img-output' src='"+ URL.createObjectURL(event.target.files[i])  +"' />";
+        document.getElementById("imge-close").style.display = "none";
+    }
+};
+</script>
+
+<section class="page-forms" >
+<div class="container-fluid h-100">
+<div class="row h-100">
+<div class="col-lg-5 mx-auto">
+  <div class="row align-items-center h-100 bg_register_team">
+    <a class="header-logo tool" data-file-ar="home-ar.gif" data-file-en="home-en.gif" href="[lang]/home"><img src="img/logo-white.png" class="logo-larger" /></a>
+  </div>
+</div>
+  <div class="col-lg-7 Forms forms-dark h-100">
+    <div class="title-page" style="margin-top: 54px;">
+      <h1>[team-register-1]</h1>
+    </div>
+
+<form action="[lang]/team-register" method="post" style="width:100%; max-width: 600px;" enctype="multipart/form-data">      
+
+<style>
+nav{
+   margin-top: -40px;
+}
+.nav-tabs{
+  border-bottom:none;
+  text-align:center;
+  margin-top:-50px;
+  width: 380px;
+  margin: auto;
+}
+nav-tabs .nav-link.active , .nav-tabs .nav-link{
+  color: #495057;
+  background-color: #212121;
+  box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px;
+  border-color: transparent;
+  border-radius: 20px;
+  padding: 10px;
+  margin: 5px;
+  cursor: pointer;
+  border: 1px solid #3f3f3f;
+  position : relative;
+}
+nav-tabs .nav-link.active{
+  background-color: #FFF;
+}
+.ico-agree{
+  width:25px;
+  position : absolute;
+  right: -3px;
+  top: -5px;
+  background-color:transparent;
+}
+</style>
+    <nav>
+      <div class="nav nav-tabs" id="nav-tab" role="tablist">
+        <button class="nav-link active"   id="nav-home-tab" data-bs-toggle="tab" data-bs-target="#nav-home" type="button" role="tab" aria-controls="nav-home" aria-selected="true">
+          <img src="img/user-edit.svg"    style="width:30px;"/>
+        </button>
+        <button class="nav-link"     id="nav-share-tab" data-bs-toggle="tab" data-bs-target="#nav-share" type="button" role="tab" aria-controls="nav-share" aria-selected="true">
+          <img src="img/info.svg"    style="width:30px;"/>
+        </button>
+        <button class="nav-link"     id="nav-course-tab" data-bs-toggle="tab" data-bs-target="#nav-course" type="button" role="tab" aria-controls="nav-course" aria-selected="true">
+          <img src="img/course.svg"  style="width:30px;"/>
+        </button>
+
+        <button class="nav-link"     id="nav-expand-tab" data-bs-toggle="tab" data-bs-target="#nav-expand" type="button" role="tab" aria-controls="nav-expand" aria-selected="true">
+          <img src="img/expand.svg"  style="width:30px;"/>
+        </button>
+
+        <button class="nav-link" id="nav-profile-tab" data-bs-toggle="tab" data-bs-target="#nav-profile" type="button" role="tab" aria-controls="nav-profile" aria-selected="false"><img src="img/certificate-2.svg" style="width:30px;"/></button>
+        <button class="nav-link" id="nav-contact-tab" data-bs-toggle="tab" data-bs-target="#nav-contact" type="button" role="tab" aria-controls="nav-contact" aria-selected="false"><img src="img/social.svg" style="width:30px;"/></button>
+      </div>
+    </nav>
+    <div class="tab-content" id="nav-tabContent">
+    <div class="tab-pane fade show active" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab">
+      <div class="row [lang] justify-content-center">
+        <div class="col-lg-8">
+          <input type="file"   id="imgprofile" name="imgprofile" onchange="loadImage(event);" class="hidden" />
+          <label id="image_name" class="label-img" onclick="OpenUploadimage();">
+            <img src="img/upload.svg" class="ico-upload" />
+            <div id="imge-upload"></div>
+            <img src="img/image.svg" id="imge-close"/>
+          </label>
+          <b class="small-center">[team-register-20]</b>
+        </div>
+
+        <div class="col-lg-6">
+            <label for="email">[team-register-5]</label>
+            <input type="text" id="name" name="name" value="[name]" style="width:100%;"/>
+        </div>
+
+        <div class="col-lg-6">
+            <label for="email">[team-register-6]</label>
+            <input type="text" id="mobile" name="mobile" value="[mobile]" style="width:100%;"/>
+        </div>
+
+        <div class="col-lg-6">
+            <label for="email">[team-register-3]</label>
+            <input type="text" id="email" name="email" class="email" value="[email]" style="width:100%;"/>
+        </div>
+
+        <div class="col-lg-6">
+            <label for="password">[team-register-4]</label>
+            <input type="password" id="password" name="password" class="password" value="[password]" style="width:100%;"/>
+        </div>
+        <div class="col-lg-8"><p id="loading_personal"></p></div>
+        <div class="col-lg-8" style="text-align:center;">
+            <a onclick="nxtTwo();" class="form_a_lnk">[team-register-12]</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-pane fade" id="nav-share" role="tabpanel" aria-labelledby="nav-share-tab">
+        <div class="row [lang] justify-content-center">
+          <h2> [team-register-21] </h2>
+          <p>  [team-register-22] </p>
+          
+          <div class="col-lg-12">
+            <label for="job">[team-register-23] </label>
+           
+            <label class="contain_radio" >[team-register-24]
+              <input type="radio" checked="checked" value="1" name="radio_question_1">
+              <span class="checkmark"></span>
+            </label>
+
+            <label class="contain_radio">[team-register-25]
+              <input type="radio" checked="checked" value="2" name="radio_question_1">
+              <span class="checkmark"></span>
+            </label>
+
+            <label class="contain_radio">[team-register-26]
+              <input type="radio" checked="checked" value="3" name="radio_question_1">
+              <span class="checkmark"></span>
+            </label>
+
+            <label class="contain_radio">[team-register-27]
+              <input type="radio" checked="checked" value="4" name="radio_question_1">
+              <span class="checkmark"></span>
+            </label>
+          </div>
+
+          <div class="col-lg-8" style="text-align:center;">
+            <a onclick="nxtThree();" class="form_a_lnk">[team-register-12]</a>
+          </div>
+        </div>
+    </div>
+
+    <div class="tab-pane fade" id="nav-course" role="tabpanel" aria-labelledby="nav-course-tab">
+        <div class="row [lang] justify-content-center">
+          <h2>[team-register-28] </h2>
+          <p>[team-register-29]</p>
+          
+          <div class="col-lg-12">
+            <label for="job">[team-register-30]</label>
+           
+            <label class="contain_radio">[team-register-31]
+              <input type="radio" checked="checked" value="5" name="radio_question_2">
+              <span class="checkmark"></span>
+            </label>
+
+            <label class="contain_radio">[team-register-32]
+              <input type="radio" checked="checked" value="6" name="radio_question_2">
+              <span class="checkmark"></span>
+            </label>
+
+            <label class="contain_radio">[team-register-33]
+              <input type="radio" checked="checked" value="7" name="radio_question_2">
+              <span class="checkmark"></span>
+            </label>
+
+            <label class="contain_radio">[team-register-34]
+              <input type="radio" checked="checked" value="8" name="radio_question_2">
+              <span class="checkmark"></span>
+            </label>
+          </div>
+
+          <div class="col-lg-8" style="text-align:center;">
+            <a onclick="nxtFour();" class="form_a_lnk">[team-register-12]</a>
+          </div>
+        </div>
+    </div>
+
+    <div class="tab-pane fade" id="nav-expand" role="tabpanel" aria-labelledby="nav-course-tab">
+        <div class="row [lang] justify-content-center">
+          <h2>[team-register-35]</h2>
+          <p> [team-register-36]</p>
+          
+          <div class="col-lg-12">
+            <label for="job">[team-register-37]</label>
+            <label class="contain_radio">[team-register-38]
+              <input type="radio" checked="checked" value="9" name="radio_question_3">
+              <span class="checkmark"></span>
+            </label>
+
+            <label class="contain_radio">[team-register-39]
+              <input type="radio" checked="checked" value="10" name="radio_question_3">
+              <span class="checkmark"></span>
+            </label>
+
+            <label class="contain_radio">[team-register-40]
+              <input type="radio" checked="checked" value="11" name="radio_question_3">
+              <span class="checkmark"></span>
+            </label>
+          </div>
+
+          <div class="col-lg-8" style="text-align:center;">
+            <a onclick="nxtFive();" class="form_a_lnk">[team-register-12]</a>
+          </div>
+        </div>
+    </div>
+
+    <div class="tab-pane fade" id="nav-profile" role="tabpanel" aria-labelledby="nav-profile-tab">
+        <div class="row [lang] justify-content-center">
+          <h2> [team-register-44] </h2>
+          <p>  [team-register-45] </p>
+
+          <div class="col-lg-12">
+            <label for="job">[team-register-13]</label>
+            <input type="text" id="job" name="job" value="[job]" style="width:100%;"/>
+          </div>
+
+          <div class="col-lg-12">
+            <label for="email">[team-register-14]</label>
+            <textarea id="brief" name="brief"> [brief]</textarea>
+          </div>
+
+          <div class="col-lg-12">
+            <label for="email">[team-register-43]</label>
+            [html_categories]
+          </div>
+
+          <div class="col-lg-8" style="text-align:center;">
+            <a onclick="nxtSix();" class="form_a_lnk">[team-register-12]</a>
+          </div>
+        </div>
+    </div>
+      <div class="tab-pane fade" id="nav-contact" role="tabpanel" aria-labelledby="nav-contact-tab">
+      <div class="row [lang] justify-content-center">
+        <div class="col-lg-6">
+            <label for="facebook">[team-register-15]</label>
+            <input type="text" id="facebook" name="facebook" value="[facebook]" style="width:100%;"/>
+        </div>
+
+        <div class="col-lg-6">
+            <label for="twitter">[team-register-16]</label>
+            <input type="text" id="twitter" name="twitter" value="[twitter]" style="width:100%;"/>
+        </div>
+
+        <div class="col-lg-6">
+            <label for="instagram">[team-register-17]</label>
+            <input type="text" id="instagram" name="instagram" value="[instagram]" style="width:100%;"/>
+        </div>
+
+        <div class="col-lg-6">
+            <label for="youtube">[team-register-18]</label>
+            <input type="text" id="youtube" name="youtube" value="[youtube]" style="width:100%;"/>
+        </div>
+
+        <div class="col-lg-6">
+            <label for="whatsapp">[team-register-19]</label>
+            <input type="text" id="whatsapp" name="whatsapp" value="[whatsapp]" style="width:100%;"/>
+        </div>
+
+       <div class="col-lg-8" style="text-align:center;">
+          <input type="submit" value="[team-register-9]" name="save" style="margin-bottom: 0px;"/>
+          <input type="hidden" name="register" value="save" />
+          <p>[msg]</p>
+        </div>
+      </div>
+      </div>
+    </div>
+    <br />
+        
+    </form>
+    </div>
+  </div>
+</section>
+
+
+<script src="js/popper.min.js"    crossorigin="anonymous"></script>
+<script src="js/bootstrap.min.js" crossorigin="anonymous"></script>
+
+<script>
+function OpenUploadimage(){
+  document.getElementById("imgprofile").click();
+}
+
+function nxtTwo(){
+
+  let div_HTMLLoad = document.getElementById("loading_personal");
+  var check = IsNullText( "name" , div_HTMLLoad , "[team-register-46]" );
+  if( ! check) return false;
+
+  check = IsNullText( "mobile" , div_HTMLLoad , "[team-register-47]" );
+  if( ! check) return false;
+
+  check = IsNullText( "email" , div_HTMLLoad , "[team-register-48]" );
+  if( ! check) return false;
+
+  check = IsNullText( "password" , div_HTMLLoad , "[team-register-49]" );
+  if( ! check) return false;
+
+  $("#nav-share-tab").click();
+  $("#nav-home-tab").addClass("active");
+  
+  return false;
+}
+function nxtThree(){
+  $("#nav-course-tab").click();
+
+  $("#nav-share-tab").addClass("active");
+  $("#nav-home-tab").addClass("active");
+}
+function nxtFour(){
+  $("#nav-expand-tab").click();
+
+  $("#nav-course-tab").addClass("active");
+  $("#nav-share-tab").addClass("active");
+  $("#nav-home-tab").addClass("active");
+}
+function nxtFive(){
+  $("#nav-profile-tab").click();
+
+  $("#nav-expand-tab").addClass("active");
+  $("#nav-course-tab").addClass("active");
+  $("#nav-share-tab").addClass("active");
+  $("#nav-home-tab").addClass("active");
+}
+function nxtSix(){
+  $("#nav-contact-tab").click();
+  $("#nav-profile-tab").addClass("active");
+  $("#nav-expand-tab").addClass("active");
+  $("#nav-course-tab").addClass("active");
+  $("#nav-share-tab").addClass("active");
+  $("#nav-home-tab").addClass("active");
+  
+}
+function NextThree(){
+ //$("#nav-contact-tab").click(); 
+}
+</script><style>
+.page-title-bar {
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+    margin-top: 20px !important;
+    margin-bottom: 20px !important;
+}
+</style>

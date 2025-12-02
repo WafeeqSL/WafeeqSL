@@ -1,0 +1,286 @@
+
+<script>
+$( document ).ready(function() {
+    $('#publish').on('change', '', function (e) {
+
+        let value = $(this).val();
+        if(value == "2"){
+          $("#resonse_disagree").css("display" , "block");
+        }else{
+          $("#resonse_disagree").css("display" , "none");
+        }
+            /*
+        $('#publish').each(function () {
+            
+        });
+        */
+    });
+});
+</script>
+
+<div class="col-md-12">
+      <div class="card mb-4">
+          <h5 class="card-header row">
+            <div class="col-md-10"> <span> [lessons-edit-1]</span><a  class="menu_back" style="display: none;"><i class='bx bx-chevron-left'  class="arrow-back"></i></a></div>
+            <div class="col-md-2 cell-left">
+              <a href="javascript:void(0);" onclick="goBack();" class="btn btn-back btn-sm">العودة</a>
+            </div>
+          </h5>
+      <div class="card-body">
+        <form class="form row" action="[language]/[pagename]" onsubmit="return validate();" method="post" enctype="multipart/form-data">
+        <input type="hidden" id="id" name="id" value="[request_id]" /> 
+        <hr />
+
+        <div class="col-md-6">
+          <b>  [lessons-edit-2] </b>
+          <input type="text"   id="name_en" name="name_en" data-require="true" data-send="true"  placeholder="الاسم بالانجليزي" value="[name_en]" />
+        </div>
+        <div class="col-md-6">
+          <b>  [lessons-edit-3] </b>
+          <input type="text"   id="name_ar" name="name_ar"  data-require="true" data-send="true"  placeholder="الاسم بالعربي" value="[name_ar]" />
+        </div>
+
+        <div class="col-md-6">
+          <b>  [lessons-edit-4] </b>
+          <select id="courses" name="courses">[html_courses]</select>
+        </div>
+       
+        <div class="col-md-6">
+          <b>  [lessons-edit-5]  </b>
+          <input type="file"  class="fileInp" id="fileInp"  onchange="getFile(event)"
+          />
+          <input type="text" id="url" name="url" value="[video]" style="display:none;"/>
+          <div id="ViewVedio">[video_view_html]</div>
+          <span class="fileText" id="file_lesson_add"></span>
+          <div id="files"></div>
+
+        </div>
+
+        <div class="col-md-6">
+          <b> [lessons-edit-6] </b>
+          <input type="text"   id="duration" name="duration"  data-require="true" data-send="true"  value="[duration]" placeholder="يكتب هنا مده الفيديو مثال 02:00" />
+        </div>
+
+        <div class="col-md-6">
+          <b>  [lessons-edit-8] </b>
+          <button type="button" class="btn btn-primary btn-sm" onclick="OpenLessonFilesEdit();">
+            <i class="fa fa-upload"></i> [lessons-edit-9]
+          </button>
+          <input type="file" id="file" name="file[]" multiple style="display: none;" data-send="true" onchange="handleFileSelectEdit(event)" accept=".pdf,.doc,.docx,.txt,.zip,.rar,.jpg,.png" />
+          <input type="text" id="old_file" name="old_file" value='[old_file]' style="display: none;"/>
+          <div id="existingFiles" style="margin-top: 10px;">[existing_files_html]</div>
+          <div id="filePreviewEdit" style="margin-top: 10px;"></div>
+        </div>
+
+         <script>
+          function OpenLessonFilesEdit(){
+            try {
+              console.log("OpenLessonFilesEdit called"); // Debug
+              const fileInput = document.getElementById("file");
+              if(fileInput) {
+                console.log("File input found, triggering click"); // Debug
+                fileInput.click();
+              } else {
+                console.error("File input not found!");
+              }
+            } catch(error) {
+              console.error("Error in OpenLessonFilesEdit:", error);
+            }
+          }
+
+          function handleFileSelectEdit(event) {
+            const files = event.target.files;
+            const previewDiv = document.getElementById("filePreviewEdit");
+            previewDiv.innerHTML = "";
+
+            if (files.length > 0) {
+              previewDiv.style.marginTop = "10px";
+              previewDiv.style.padding = "10px";
+              previewDiv.style.background = "#e3f2fd";
+              previewDiv.style.borderRadius = "4px";
+              previewDiv.style.border = "1px solid #bbdefb";
+
+              let fileListHtml = "<strong><span class='en'>New Files Selected (" + files.length + "):</span><span class='ar'>الملفات الجديدة المحددة (" + files.length + "):</span></strong><br>";
+
+              for (let i = 0; i < files.length; i++) {
+                fileListHtml += "<div style='padding: 5px 0; border-bottom: 1px solid #ddd;'>";
+                fileListHtml += "📎 " + files[i].name + " (" + (files[i].size / 1024).toFixed(1) + " KB)";
+                fileListHtml += "</div>";
+              }
+
+              previewDiv.innerHTML = fileListHtml;
+            } else {
+              previewDiv.style.display = "none";
+            }
+          }
+
+          function removeFile(filePath) {
+            if(confirm('Are you sure you want to remove this file?')) {
+              const lessonId = document.getElementById('id').value;
+
+              // Show loading state
+              const deleteButtons = document.querySelectorAll('button[onclick*="' + filePath.replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"]');
+              deleteButtons.forEach(btn => {
+                btn.innerHTML = '⏳';
+                btn.disabled = true;
+              });
+
+              // Make AJAX request to delete file
+              const formData = new FormData();
+              formData.append('token', 'REEMSHWKY');
+              formData.append('lesson_id', lessonId);
+              formData.append('file_path', filePath);
+
+              fetch('api/delete-lesson-file.php', {
+                method: 'POST',
+                body: formData
+              })
+              .then(response => response.json())
+              .then(data => {
+                if(data.message === 'success' || data.message === 'warning') {
+                  // Update the frontend
+                  let oldFilesInput = document.getElementById('old_file');
+                  let currentFiles = oldFilesInput.value;
+
+                  if(currentFiles) {
+                    let filesArray = JSON.parse(currentFiles);
+                    filesArray = filesArray.filter(file => file !== filePath);
+                    oldFilesInput.value = JSON.stringify(filesArray);
+                  }
+
+                  // Show success message
+                  alert(data.data);
+                  // Refresh the page to show updated files
+                  location.reload();
+                } else {
+                  alert('Error: ' + data.data);
+                  // Reset button state
+                  deleteButtons.forEach(btn => {
+                    btn.innerHTML = '❌';
+                    btn.disabled = false;
+                  });
+                }
+              })
+              .catch(error => {
+                alert('Error deleting file: ' + error);
+                // Reset button state
+                deleteButtons.forEach(btn => {
+                  btn.innerHTML = '❌';
+                  btn.disabled = false;
+                });
+              });
+            }
+          }
+        </script>
+
+        <div class="col-md-6">
+          <b> <span class="en">Publish</span> <span class="ar"> حاله النشر</span> </b>
+          <select name="publish" id="publish" >[html_publish]</select>
+          <textarea id="resonse_disagree" name="resonse_disagree" placeholder="اكتب هنا سبب رفضك للفيديو" style="display:none;"></textarea>
+        </div>
+
+        <div class="col-md-6">
+          <b class="label-small">[lessons-edit-12]</b>
+          <label class="switch">
+            <input type="checkbox" id="is_active" name="is_active" value="1" />
+            <span class="slider round"></span>
+          </label>
+        </div>
+        <hr />
+        <div class="row justify-content-md-center">
+          <div class="bar">
+              <div class="progress" style="background-color: blue; width: 1px; height: 2px;"></div>
+          </div>
+
+          <div class="uploadPercentage"></div>
+          
+          <p id="msg">[msg]</p>
+          <div class="col-md-2">
+            <input type="button" onclick="uploadImage();"    value="[lessons-edit-13]"      class="btn btn-primary btn-1" />
+            <input type="submit" id="submit-btn" value="[lessons-edit-7]"  class="btn btn-primary btn-1"    name="save" style="display:none !important;" />
+            
+            <input type="hidden" value="save"     name="saverequest" />
+          </div>
+        </div>
+        </form>
+      </div>
+      </div>
+      </div>
+<script>
+
+  var fileText = document.querySelector(".fileText");
+  var uploadPercentage  = document.querySelector(".uploadPercentage");
+  var progress = document.querySelector(".progress");
+  var fileItem = "";
+  var fileName = "";
+  var percentVal;
+
+  function getFile(e){
+  fileItem = e.target.files[0];
+  fileName = fileItem.name;
+  fileText.innerHTML = fileName;
+  }
+
+async function uploadImage() {
+    const buttonElement = event.target;
+    const originalText = buttonElement.value;
+    buttonElement.disabled = true;
+
+    if (!fileItem) {
+        $("#submit-btn").click();
+        buttonElement.disabled = false;
+        return false;
+    }
+
+    // Use your proxy endpoint instead
+    const proxyEndpoint = 'https://wafeeq.com/includes/upload-proxy.php';
+
+    const formData = new FormData();
+    formData.append('file', fileItem);
+
+    const xhr = new XMLHttpRequest();
+
+    xhr.upload.onprogress = (event) => {
+        if (event.lengthComputable) {
+            const percentVal = Math.round((event.loaded / event.total) * 100);
+
+            // Update button text and simple progress bar
+            buttonElement.value = `${percentVal}%`;
+            uploadPercentage.innerHTML = percentVal + "%";
+            progress.style.width = percentVal + "%";
+        }
+    };
+
+    xhr.onload = () => {
+        if (xhr.status >= 200 && xhr.status < 300) {
+            const response = JSON.parse(xhr.response);
+            $("#url").val(response.result.uid);
+
+            // Show video preview after successful upload
+            const videoId = response.result.uid;
+            const videoPreview = `<iframe src='https://customer-jmbvcz4fd4ept1s6.cloudflarestream.com/${videoId}/iframe' style='border: none' height='100%' width='100%' allow='accelerometer; gyroscope; encrypted-media; picture-in-picture;' allowfullscreen='true'></iframe>`;
+            document.getElementById("ViewVedio").innerHTML = videoPreview;
+
+            // Don't auto-submit for edit lesson - let user manually save after reviewing
+        } else {
+            // Upload failed
+        }
+
+        // Reset button
+        buttonElement.disabled = false;
+        buttonElement.value = originalText;
+    };
+
+    xhr.onerror = () => {
+        // Upload error occurred
+
+        // Reset button
+        buttonElement.disabled = false;
+        buttonElement.value = originalText;
+    };
+
+    xhr.open("POST", proxyEndpoint, true);
+    xhr.send(formData);
+}
+
+</script>

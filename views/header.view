@@ -1,0 +1,85 @@
+<body class="[page-class-name]">
+<header>
+  <nav id="navbar" class="navbar fixed-top navbar-expand-lg navbar-light bg-light">
+    <a class="navbar-brand" href="[lang]/home"><img src="[logo-image]" class="logo" alt="logo"/></a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"  aria-label="Toggle navigation"
+      data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-expanded="false">
+      <span class="navbar-toggler-icon"></span>
+  </button>
+              
+  <div class="collapse navbar-collapse" id="navbarSupportedContent">
+    <ul class="navbar-nav [auto]">
+      <li class="nav-item">
+        <div class="form-inline my-2 my-lg-0" style="position: relative;">
+          <input class="form-control mr-sm-2" type="search" id="search-input" class="input-search" placeholder="[header-8]">
+          <div id="loading-search"></div>
+          <div id="search-results"></div>
+        </div>
+      </li>
+
+
+      <li class="nav-item active">
+        <a class="nav-link tool" data-position="header" data-file="home-[lang].gif" href="[lang]/home" >[header-1]</a>
+      </li>
+
+ 		<li class="nav-item">
+        <a class="nav-link" 
+          data-position="header" data-file="courses-[lang].gif" href="[lang]/courses" aria-expanded="false">
+          <!-- <img src="img/category.svg"  style="width:20px;"/> --> [header-2]
+        </a>
+        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+          [html_cat]
+        </ul>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link tool" data-position="header" data-file="events-[lang].gif" href="[lang]/events">[header-9]</a>
+      </li>
+                  
+      <li class="nav-item">
+        <a class="nav-link tool" data-position="header" data-file="about-[lang].gif" href="[lang]/about-us">[header-3]</a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link tool" data-position="header" data-file="live-[lang].gif" href="[lang]/zoom" id="join_meeting">[header-15]</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link"  href="https://dictionary.wafeeq.com/" target="_blank">[header-17]</a>
+      </li>
+      
+      <li class="nav-item">
+        <a class="nav-link tool" data-position="header" data-file="language-[lang].gif" href="[url_web][lang_url]/[pagename]">[lang_title]</a>
+      </li>
+      <li class="nav-item" style="[div_notlogin]">
+        <a class="nav-link -register tool" 
+          data-position="header" data-file="login-[lang].gif" href="[lang]/login-choose">[header-7]</a>
+      </li>
+
+      <li class="nav-item dropdown" style="[div_login]">
+        <a class="nav-link dropdown-toggle  -register" href="#" id="profile" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+         <span class="en">Welcome</span> 
+         <span class="ar">مرحبا</span>, [username]
+         <!-- [header-11] -->
+        </a>
+        <div class="dropdown-menu dropdown_last" aria-labelledby="profile" >
+            <a class="dropdown-item" href="[url_web][lang]/profile">[header-12]</a>
+            <a class="dropdown-item" href="[url_web][lang]/profile-personal">[header-13]</a>
+            <hr />
+            <a class="dropdown-item" href="[url_web][lang]/logout">[header-14]</a>
+        </div>
+      </li>
+
+    </ul>
+                  
+  </div>
+  </nav>
+</header>
+</div>
+<style>
+.page-title-bar {
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+    margin-top: 20px !important;
+    margin-bottom: 20px !important;
+}
+</style>

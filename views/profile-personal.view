@@ -1,0 +1,269 @@
+<link href="css/jquerysctipttop.css" rel="stylesheet" type="text/css">
+<link rel="stylesheet" href="css/intlInputPhone.css">
+<style>
+.dropdown-toggle::after{
+    display:none;
+}
+
+.input-group .form-control{
+    background-color: #FFF !important;
+    border-radius: 10px;
+    all: none;
+    margin: auto;
+    display: block;
+    border: none;
+    border: 4px solid #f9f9f9;
+    background-color: #f9f9f9;
+    padding: 12px 20px 12px 20px;
+    outline: none;
+    margin-bottom: 5px;
+    width: 100%;
+    font-weight: normal;
+    font-size: 12px;
+    background-repeat: no-repeat;
+    background-position: 97% center;
+    border-radius: 25px;
+    margin: 0px !important;
+    padding: 21px 16px!important;
+    border-radius :  0px 20px 20px 0px !important;
+}
+.input-group-btn:first-child>.btn, .input-group-btn:first-child>.btn-group {
+    margin-right: -2px;
+    border: 4px solid #f9f9f9;
+    padding:10px;
+    border-radius : 20px 0px 0px 20px;
+}
+.btn{
+    font-size:14px;
+}
+</style>
+<script src="js/jquery-1.12.4.min.js"></script>
+<script src="js/intlInputPhone.js"></script>
+
+<div class="page-title-bar page-title-bar-01">
+	<div class="page-title-bar-inner">
+		
+        <div class="container">
+            <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item tool"   data-file-ar="home-ar.gif" data-file-en="home-en.gif"><a href="[lang]/home">[profile-personal-1]</a></li>
+                <li class="breadcrumb-item active" aria-current="page">[profile-personal-2]</li>
+            </ol>
+            </nav>
+        </div>
+
+		<div class="container">
+			<div class="row row-xs-center">
+				<div class="col-md-12">
+					<div class="page-title-bar-heading">
+				        <h1 class="heading">[profile-personal-3]</h1>			
+                    </div>
+				</div>
+			</div>
+		</div>
+
+	</div>
+</div>
+<section class="container">
+<div class="row profile-head">
+<div class="col-md-3">
+    <img src="[user-profile]" class="ico-profile" />
+</div>
+<div class="col-md-8">
+<img src="img/underline.svg" class="ico-curvey">
+<h2>[profile-personal-4] [user-name]</h2>
+<p> <img src="img/category-white.svg" class="ico" /> <b>  [profile-personal-5] : </b> [user-course-num]</p>
+
+    <div class="row">
+        <div class="col-md-6">
+            <p> <img src="img/certificate-white.svg" class="ico" /> <b>  [profile-personal-6] : </b> [user-transaction-num]</p>
+        </div>
+
+        <div class="col-md-6">
+            <p> <img src="img/date-white.svg" class="ico" /> <b> [profile-personal-7] : </b> [user-last-date]</p>
+        </div>
+    
+        <div class="col-md-4">
+        </div>
+    </div>
+</div>
+</div>
+</div>
+</section>
+
+<br />
+<br />
+<br />
+
+<section class="container">
+<div class="row">
+    <div class="col-md-3 nav-menu">
+    <ul class="nav flex-column">
+        <li class="nav-item">
+            <a class="nav-link " aria-current="page" href="[lang]/profile"><img src="img/category.svg" class="ico-menu"> [profile-personal-8]</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="[lang]/profile-certificates"> <img src="img/certificate.svg" /> [profile-personal-9]</a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" href="[lang]/profile-quizzes"><img src="img/exam.svg" />  [profile-personal-10]</a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" href="[lang]/profile-transaction">
+                <svg width="800px" height="800px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 10H10" stroke="#cb1d4d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M20.8333 11H18.2308C16.4465 11 15 12.3431 15 14C15 15.6569 16.4465 17 18.2308 17H20.8333C20.9167 17 20.9583 17 20.9935 16.9979C21.5328 16.965 21.9623 16.5662 21.9977 16.0654C22 16.0327 22 15.994 22 15.9167V12.0833C22 12.006 22 11.9673 21.9977 11.9346C21.9623 11.4338 21.5328 11.035 20.9935 11.0021C20.9583 11 20.9167 11 20.8333 11Z" stroke="#363853" stroke-width="1.5"/>
+                    <path d="M20.965 11C20.8873 9.1277 20.6366 7.97975 19.8284 7.17157C18.6569 6 16.7712 6 13 6H10C6.22876 6 4.34315 6 3.17157 7.17157C2 8.34315 2 10.2288 2 14C2 17.7712 2 19.6569 3.17157 20.8284C4.34315 22 6.22876 22 10 22H13C16.7712 22 18.6569 22 19.8284 20.8284C20.6366 20.0203 20.8873 18.8723 20.965 17" stroke="#363853" stroke-width="1.5"/>
+                    <path d="M6 6L9.73549 3.52313C10.7874 2.82562 12.2126 2.82562 13.2645 3.52313L17 6" stroke="#cb1d4d" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M17.9912 14H18.0002" stroke="#cb1d4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="en">Banking Transactions</span>
+                <span class="ar">المعاملات البنكية</span>
+            </a>
+        </li>
+        
+        <hr />
+        
+        <li class="nav-item">
+            <a class="nav-link active" href="[lang]/profile-personal"><img src="img/user-edit.svg" />  [profile-personal-11]</a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" href="[lang]/profile-change-image"><img src="img/user-edit.svg" /> 
+                <span class="en">Porofile Image</span>
+                <span class="ar">الصوره الشخصية</span>
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" href="[lang]/profile-change-password"><img src="img/password.svg" /> [profile-personal-12] </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link"  href="[lang]/logout"><img src="img/logout.svg" /> [profile-personal-13]</a>
+        </li>
+    </ul>
+    </div>
+    <div class="col-md-8">
+
+    <form class="form" method="post" action="[lang]/[pagename]">
+        <input type="hidden"    name="user_id" id="user_id" value="[user-id]" />
+         <p style="text-align:right;">
+            <input type="submit" name="save" class="btn btn-primary" value="[profile-personal-21]" style="margin:auto; margin-right: 0px;" /> 
+            <input type="hidden" name="edit-profile" value="save" />
+		</p>
+
+        <div class="form-field">
+            <label for="name"> [profile-personal-14] &nbsp;<span class="required">*</span></label>
+            <input type="text" name="name" id="name"  value="[user-name]" data-require="true" data-send="true" />
+        </div>
+
+        <div class="form-field">
+            <label for="last_name"> [profile-personal-22] &nbsp;<span class="required">*</span></label>
+            <input type="text" name="last_name" id="last_name"  value="[last-name]" data-require="true" data-send="true" />
+        </div>
+
+        <div class="form-field">
+            <label for="ages"> <span class="en">Age</span> <span class="ar">العمر</span> </label>
+            <select name="ages" id="ages">[html_ages]</select>
+        </div>
+
+        <div class="form-field">
+            <label for="email"> [profile-personal-16]  &nbsp;<span class="required">*</span></label>
+            <input type="text" name="email" id="email"  value="[user-email]" data-require="true" data-send="true" />
+        </div>
+
+        <div class="form-field">
+            <label for="address">  [profile-personal-17] &nbsp;<span class="required">*</span></label>
+            <input type="text" name="address" id="address"  value="[user-address]" data-require="true" data-send="true" />
+        </div>
+
+        <input type="hidden" name="country"       id="country"         value="[user-country]" />
+        <input type="hidden" name="country_code"  id="country_code"    value="[user-country-code]" />
+        <input type="hidden" name="mobile"        id="mobile"          value="[user-mobile]"  />
+
+	</form>
+
+    <div class="form-field">
+        <label for="mobile"> [profile-personal-15] &nbsp;<span class="required">*</span></label>
+        <div class="input-phone"></div>
+    </div>
+    <p id="loading">[msg]</p>
+     <br />
+     <hr />
+     <br />
+
+      <form class="form" method="post" action="[lang]/[pagename]">
+        <input type="hidden"    name="user_id" id="user_id" value="[user-id]" />
+         <p style="text-align:right;">
+            <input type="submit" name="save_social" class="btn btn-primary" value="[profile-personal-21]" style="margin:auto; margin-right: 0px;" /> 
+            <input type="hidden" name="edit-profile-social" value="save_social" />
+		</p>
+
+        <div class="form-field">
+            <label for="facebook"> [profile-personal-18] &nbsp;</label>
+            <input type="text" name="facebook" id="facebook"  value="[user-facebook]" data-require="true" data-send="true" />
+        </div>
+
+        <div class="form-field">
+            <label for="twitter"> [profile-personal-19] &nbsp;</label>
+            <input type="text" name="twitter" id="twitter" value="[user-twitter]" data-require="true" data-send="true" />
+        </div>
+
+        <div class="form-field">
+            <label for="instagram"> [profile-personal-20] &nbsp;</label>
+            <input type="text" name="instagram" id="instagram" value="[user-instagram]" data-require="true" data-send="true" />
+        </div>
+
+        <div class="form-field">
+            <label for="whatsapp"> <span class="en">Whatsapp</span> <span class="ar">الواتس اب</span> &nbsp;</label>
+            <input type="text" name="whatsapp" id="whatsapp" value="[user-whatsapp]" data-require="true" data-send="true" />
+        </div>
+        
+        <p id="loading">[msg-social]</p>
+	</form>
+
+    </div>
+</div>
+</section>
+
+<br />
+<br />
+<br />
+<br />
+
+<script>
+function saveData(){
+    alert("Save DATA");
+    $(".form").removeAttr("data-gtm-form-interact-id");
+    return true;
+}
+    $(document).ready(function() {
+        $('.input-phone').intlInputPhone();
+        $("#phoneNumber").val( $("#mobile").val() );
+
+        var country_code = $("#country").val();
+        $("#"+country_code).click();
+        
+
+        $(".country").click(function(){
+            $("#country_code").val( $("#carrierCode").val() );
+            $("#country").val(  $("#defaultCountry").val() );
+            $(".form").removeAttr("data-gtm-form-interact-id");
+        });
+
+        $("#phoneNumber").change(function(){
+            $("#mobile").val( $(this).val() );
+        });
+        
+    })
+</script><style>
+.page-title-bar {
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+    margin-top: 20px !important;
+    margin-bottom: 20px !important;
+}
+</style>

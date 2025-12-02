@@ -1,0 +1,108 @@
+</div>
+</div>
+</div>
+<div id="del_Modal" class="modal modal-adminpro-general FullColor-popup-AlertModal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-close-area modal-close-df">
+                <a class="close" data-dismiss="modal" href="#"><i class="fa fa-close"></i></a>
+            </div>
+            <form method="post" action="[language]/[pagename]" >
+            <div class="modal-body">
+                <span class="adminpro-icon adminpro-warning modal-check-pro information-icon-pro"></span>
+				        <input type="hidden" id="id_delete" name="id_delete"  />
+                <h2>
+                  <span class="en">Delete Message!</span>
+                  <span class="ar">رساله حـذف!</span>
+                </h2>
+                <p>
+                  <span class="en">Are you sure delete this row ?</span>
+                  <span class="ar">هل تيد حـذف هـذا السجل ?</span>
+                </p>
+            </div>
+            <div class="modal-footer modal-area-button">
+                <input type="hidden"   value="savedata" name="deleteing" />
+                <input type="hidden"   value="save"     name="deletenow" />
+                <button  type="submit" name="save" class="default" tabindex="1" value="1">
+                  <span class="en">Confirm</span>
+                  <span class="ar">تكيد</span>
+                </button>
+				        <a data-dismiss="modal" href="#">
+                  <span class="en">NO</span>
+                  <span class="ar">الغــاء</span>
+                </a>
+            </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+function OpenUploadimage(){
+  document.getElementById("image").click();
+}
+
+function OpenUploadimageEn(){
+  document.getElementById("images_en").click();
+}
+
+function OpenUploadVideo(id_html){
+	document.getElementById(id_html).click();
+}
+  
+var loadVideo = function(event) {
+	$("#video_container").css("display" , "block");
+	var $source = $('#video_here');
+	$source[0].src = URL.createObjectURL(event.target.files[0]);
+	$source.parent()[0].load();  
+};
+  
+function OpenUploadvideo(){
+	document.getElementById("video").click();
+}
+  
+function OnDelete(id_del){
+	$("#id_delete").val(id_del);
+}
+  
+var loadImage = function(event) {
+	  var image = document.getElementById('output-image');
+	  image.innerHTML = '';
+	  for(var i=0;i< event.target.files.length;i++){
+		  image.innerHTML += "<img class='img-output' src='"+ URL.createObjectURL(event.target.files[i])  +"' />";
+	  }
+};
+
+var loadImage_en = function(event) {
+	  var image = document.getElementById('output-image-en');
+	  image.innerHTML = '';
+	  for(var i=0;i< event.target.files.length;i++){
+		  image.innerHTML += "<img class='img-output' src='"+ URL.createObjectURL(event.target.files[i])  +"' />";
+	  }
+};
+</script>
+
+<a href="#" class="arrow_up" style="display:none;"><img src="img/ic_arrow_up.png" /></a>
+<script src="js/vendor/jquery-1.11.3.min.js"></script>
+<script src="js/bootstrap.min.js"></script>
+<script src="js/jquery.meanmenu.js"></script>
+<script src="js/jquery.mCustomScrollbar.concat.min.js"></script>
+   <script src="js/jquery.sticky.js"></script>
+   <script src="js/jquery.scrollUp.min.js"></script>
+   <script src="js/counterup/jquery.counterup.min.js"></script>
+   <script src="js/counterup/waypoints.min.js"></script>
+   <script src="js/data-table/bootstrap-table.js"></script>
+   <script src="js/data-table/tableExport.js"></script>
+   <script src="js/data-table/data-table-active.js"></script>
+   <script src="js/data-table/bootstrap-table-editable.js"></script>
+   <script src="js/data-table/bootstrap-editable.js"></script>
+   <script src="js/data-table/bootstrap-table-resizable.js"></script>
+   <script src="js/data-table/colResizable-1.5.source.js"></script>
+   <script src="js/data-table/bootstrap-table-export.js"></script>
+   <script src="js/dropzone.js"></script>
+   <script src="js/summernote.min.js"></script>
+   <script src="js/summernote-active.js"></script>
+   <script src="js/main.js"></script>
+
+</body>
+</html>

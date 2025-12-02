@@ -1,0 +1,287 @@
+<style>
+.navbar-light .navbar-toggler
+{
+    border:none !important;
+}
+.navbar-light .navbar-nav .nav-link{
+    color:#FFF;
+}
+.icon-bar{
+    color: #FFF;
+    background-color: #FFF;
+    height: 2px;
+    display: block;
+    position: relative;
+    width: 25px;
+    margin-bottom:6px;
+}
+</style>
+<body>
+  <header>
+    <nav class="navbar fixed-top navbar-expand-lg navbar-light">
+        <a class="navbar-brand"><img src="img/logo-white.png" class="logo" /></a>
+        <button class="navbar-toggler navbar-light" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"  aria-label="Toggle navigation"
+            data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-expanded="false">
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+        </button>
+              
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+    <ul class="navbar-nav [auto]">
+
+      <li class="nav-item">
+        <a class="nav-link" href="javascript:void(0);" id="join_meeting">Live Stream</a>
+      </li>
+
+      <li class="nav-item" style="[div_notlogin]">
+        <a class="nav-link -register" href="[lang]/login">LOGIN</a>
+      </li>
+
+    </ul>
+                  
+  </div>
+  </nav>
+</header>
+
+<script src="https://source.zoom.us/3.6.0/lib/vendor/react.min.js"></script>
+<script src="https://source.zoom.us/3.6.0/lib/vendor/react-dom.min.js"></script>
+<script src="https://source.zoom.us/3.6.0/lib/vendor/redux.min.js"></script>
+<script src="https://source.zoom.us/3.6.0/lib/vendor/redux-thunk.min.js"></script>
+<script src="https://source.zoom.us/3.6.0/lib/vendor/lodash.min.js"></script>
+<script src="https://source.zoom.us/3.6.0/zoom-meeting-3.6.0.min.js"></script>
+<script src="js/zoom/tool.js"></script>
+<script src="js/zoom/vconsole.min.js"></script>
+<script src="js/zoom/index.js"></script>
+
+
+<div id="" style="display:none;">
+<div class="form-group" style="width:100%;">
+  <input type="hidden" id="url_meeting"       value="[url-meeting]" />
+  <input type="hidden" id="url_meeting_index" value="[url-meeting-index]" />
+  <input type="text" name="display_name" id="display_name" value="[metting_name]" maxLength="100"
+    placeholder="Name" class="form-control" required />
+</div>
+                
+                    <div class="form-group" style="width:100%;">
+                        <input type="text" name="meeting_number" id="meeting_number" value="[metting_id]" maxLength="200"
+                             placeholder="Meeting Number" class="form-control" required />
+                    </div>
+                    <div class="form-group" style="width:100%;">
+                        <input type="text" name="meeting_pwd" id="meeting_pwd" value="[metting_password]"
+                            maxLength="32" placeholder="Meeting Password" class="form-control" />
+                    </div>
+                    <div class="form-group" style="width:100%;">
+                        <input type="text" name="meeting_email" id="meeting_email" value=""
+                            maxLength="32" placeholder="Email option" class="form-control" style=" display:none;">
+                    </div>
+
+                    <div class="form-group" style="display:none; width:100%;">
+                        <select id="meeting_role" class="sdk-select">
+                            <option value=0>Attendee</option>
+                            <option value=1>Host</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="display:none; width:100%;">
+                        <select id="meeting_china" class="sdk-select">
+                            <option value=0>Global</option>
+                            <option value=1>China</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="display:none; ">
+                        <select id="meeting_lang" class="sdk-select">
+                            <option value="en-US">English</option>
+                            <option value="de-DE">German Deutsch</option>
+                            <option value="es-ES">Spanish Español</option>
+                            <option value="fr-FR">French Français</option>
+                            <option value="jp-JP">Japanese 日本語</option>
+                            <option value="pt-PT">Portuguese Portuguese</option>
+                            <option value="ru-RU">Russian Русский</option>
+                            <option value="zh-CN">Chinese 简体中文</option>
+                            <option value="zh-TW">Chinese 繁体中文</option>
+                            <option value="ko-KO">Korean 한국어</option>
+                            <option value="vi-VN">Vietnamese Tiếng Việt</option>
+                            <option value="it-IT">Italian italiano</option>
+                            <option value="tr-TR">Turkey-Türkçe</option>
+	                        <option value="pl-PL">Poland-Polski</option>
+							<option value="id-ID">Indonesian Bahasa Indonesia</option>
+							<option value="nl-NL">Dutch Nederlands</option>
+                        </select>
+                    </div>
+
+    <input type="hidden" value="" id="copy_link_value" />
+    <button type="submit" class="btn btn-primary" id="join_meeting">[zoom-2]</button>
+    <button type="submit" class="btn btn-primary" id="clear_all" style="display:none;">Clear</button>
+    <button type="button" link="" onclick="window.copyJoinLink('#copy_join_link')" class="btn btn-primary" id="copy_join_link">Copy Direct join link</button>
+    </div>
+
+</div>
+<style>
+body, html {
+  height: 100%
+}
+
+.bgimg {
+  background-image: url('img/coming-soon.jpeg');
+  height: 100%;
+  /* Center the background image */
+  background-position: center;
+  /* Scale and zoom in the image */
+  background-size: cover;
+  /* Add position: relative to enable absolutely positioned elements inside the image (place text) */
+  position: relative;
+  /* Add a white text color to all elements inside the .bgimg container */
+  color: white;
+  /* Add a font */
+  font-family: "Courier New", Courier, monospace;
+  /* Set the font-size to 25 pixels */
+  font-size: 25px;
+}
+
+.topleft {
+  position: absolute;
+  top: 0;
+  left: 16px;
+}
+
+.bottomleft {
+  position: absolute;
+  bottom: 0;
+  left: 16px;
+}
+
+.middle {
+  position: absolute;
+  bottom:20px;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  -webkit-transform: translate(-50%, -50%);
+  animation: fadeIn 1000ms ease;
+  -webkit-animation: fadeIn 1000ms ease;
+  text-align: center;
+}
+@keyframes fadeIn {
+  from {top: 20%; opacity: 0;}
+  to {top: 100; opacity: 1;}
+  
+}
+
+@-webkit-keyframes fadeIn {
+  from {top: 20%; opacity: 0;}
+  to {top: 100; opacity: 1;}
+  
+}
+
+hr {
+  margin: auto;
+  width: 40%;
+}
+</style>
+<div class="bgimg">
+  <div class="topleft">
+    <p></p>
+  </div>
+  <div class="middle">
+    <h1 style="display:none;">COMING SOON</h1>
+    <hr>
+  </div>
+</div>
+
+
+
+ <footer style="padding:0px !important; position:absolute; bottom:0; top: 30%;
+    right: 0; background-color:transparent;">
+
+        <div class="footer-down" style="background-color: transparent; padding: 10px 0px;">
+            <div class="container">
+                <div class="row">
+                <div class="social-icons ">
+                    <ul class="ul-coming-soon">
+                        <li><a href="[setting-facebook]"  target="_blank" alt="facebook"><img src="img/facebook.svg" /></a></li>
+                        <li><a href="[setting-twitter]"   target="_blank" alt="twitter"><img src="img/twitter.svg" /></a></li>
+                        <li><a href="[setting-instagram]" target="_blank" alt="instagram"><img src="img/instagram.svg" /></a></li>
+                        <li><a href="[setting-youtube]"   target="_blank" alt="youtube"><img src="img/youtube.svg" /></a></li>
+                        <li><a href="[setting-linkedin]"  target="_blank" alt="linkedin"><img src="img/linkedin.svg" /></a></li>
+                        <li><a href="[setting-tiktok]"    target="_blank" alt="tiktok"><img src="img/tiktok.svg" /></a></li>
+                        <li><a href="[setting-snapchat]"  target="_blank" alt="snapchat"><img src="img/snapchat.svg" /></a></li>
+                        
+                    </ul>
+                </div>
+                </div>
+            </div>
+        </div>
+  </footer>
+</body>
+
+<script src="js/popper.min.js"    crossorigin="anonymous"></script>
+<script src="js/bootstrap.min.js" crossorigin="anonymous"></script>
+
+<script src="js/owl.carousel.js"></script>
+<script>
+    $(document).ready(function() {
+      $('.owl-partners').owlCarousel({
+        rtl: true,
+        margin: 10,
+        nav: true,
+        loop: true,
+        responsive: {
+          0: {
+            items: 1
+          },
+          600: {
+            items: 3
+          },
+          1000: {
+            items: 5
+          }
+        }
+      });
+      $(".owl-teams").owlCarousel({
+        rtl: true,
+        margin: 10,
+        nav: true,
+        loop: true,
+        dots:true,
+        responsive: {
+          0: {
+            items: 1
+          },
+          600: {
+            items: 3
+          },
+          1000: {
+            items: 4
+          }
+        }
+      });
+
+      $(".owl-testimation").owlCarousel({
+        rtl: true,
+        margin: 10,
+        nav: true,
+        loop: true,
+        dots:true,
+        responsive: {
+          0: {
+            items: 1
+          },
+          600: {
+            items: 2
+          },
+          1000: {
+            items: 3
+          }
+        }
+      });
+    });
+  </script>
+
+
+</html><style>
+.page-title-bar {
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+    margin-top: 20px !important;
+    margin-bottom: 20px !important;
+}
+</style>

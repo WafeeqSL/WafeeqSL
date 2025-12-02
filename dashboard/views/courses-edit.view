@@ -1,0 +1,950 @@
+
+<script>
+$( document ).ready(function() {
+  let old_is_active = $("#old_is_active").val();
+  if(old_is_active == "1"){
+    $( "#slider-is-active" ).click();
+    $("#is_active").val("1");
+  }
+  $( "#slider-is-active" ).on( "change", function() {
+    let is_active = $("#is_active").val();
+    if(is_active == "1") { 
+     $("#is_active").prop('checked' , ""); 
+     $("#is_active").val('0'); 
+    }
+    else {
+     $("#is_active").prop('checked' , "checked"); 
+     $("#is_active").val('1'); 
+    }
+  });
+});
+</script>
+
+
+<script type="text/javascript"  src="assets/js/reem.js"></script>
+
+<div class="col-md-12">
+    <div class="card mb-4">
+          <h5 class="card-header row">
+            <div class="col-md-10"> <span> [courses-edit-1] </span><a  class="menu_back" style="display: none;"><i class='bx bx-chevron-left'  class="arrow-back"></i></a></div>
+            <div class="col-md-2 cell-left">
+              <a href="javascript:void(0);" onclick="goBack();" class="btn btn-back btn-sm">العودة</a>
+            </div>
+          </h5>
+    <div class="card-body">
+            <form class="form row" action="[language]/[pagename]" onsubmit="return validate();" method="post" enctype="multipart/form-data">
+            <input type="hidden" id="id" name="id" value="[request_id]" /> 
+            <hr />
+            <div class="col-md-6">
+              <b> [courses-edit-2]  </b>
+              <select name="categories" id="categories">
+                [html_categories]
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <b>    [courses-edit-3] </b>
+              <select name="teams" id="teams">
+                [html_teams]
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <b> [courses-edit-4]  </b>
+              <input type="text"   id="name_en" name="name_en" data-require="true" data-send="true"   value="[name_en]" />
+            </div>
+            
+            <div class="col-md-6">
+              <b> [courses-edit-5]  </b>
+              <input type="text"   id="name_ar" name="name_ar"  data-require="true" data-send="true"   value="[name_ar]" />
+            </div>
+
+            <div class="col-md-6">
+              <b>  [courses-edit-27] </b>
+              <textarea id="short_en" name="short_en">[short_en]</textarea>
+            </div>
+
+            <div class="col-md-6">
+              <b>  [courses-edit-26] </b>
+              <textarea id="short_ar" name="short_ar">[short_ar]</textarea>
+            </div>
+
+
+            <div class="col-md-6">
+              <b>  [courses-edit-7] </b>
+              <textarea id="desc_en" name="desc_en" data-require="true" data-send="true"  >[desc_en]</textarea>
+            </div>
+
+            <div class="col-md-6">
+              <b>  [courses-edit-6] </b>
+              <textarea id="desc_ar" name="desc_ar" data-require="true" data-send="true"  placeholder="الاسم بالعربي">[desc_ar]</textarea>
+            </div>
+
+            <div class="col-md-6">
+              <b>  [courses-edit-8] </b>
+              <textarea id="condition_ar" name="condition_ar" data-require="true" data-send="true"  placeholder="متطلبات الدوره بالعربي">[condition_ar]</textarea>
+            </div>
+
+            <div class="col-md-6">
+              <b>  [courses-edit-9] </b>
+              <textarea id="condition_en" name="condition_en" data-require="true" data-send="true"  placeholder="متطلبات الدوره بالانجليزي ">[condition_en]</textarea>
+            </div>
+
+
+            <div class="col-md-6">
+              <b> [courses-edit-10] </b>
+              <textarea id="includes_ar" name="includes_ar" data-require="true" data-send="true"  >[includes_ar]</textarea>
+            </div>
+
+            <div class="col-md-6">
+              <b>  [courses-edit-11]   </b>
+              <textarea id="includes_en" name="includes_en" data-require="true" data-send="true"  >[includes_en]</textarea>
+            </div>
+
+            <div class="col-md-6">
+              <b> [courses-edit-12] </b>
+              <input type="date"   id="date_start" name="date_start"  data-require="true" data-send="true"  value="[date_start]" placeholder="الموبيل" />
+            </div>
+
+            <div class="col-md-6" style="display:none;">
+              <b> [courses-edit-13] </b>
+              <input type="date"   id="date_end" name="date_end"  data-require="true" data-send="true" value="[date_end]"  placeholder="نهايه الكورس" />
+            </div>
+
+            <div class="col-md-6">
+              <b>  [courses-edit-14] </b>
+              <input type="number"   id="price" name="price"  min="0" step="0.01"  data-require="true" data-send="true" value="[price]"
+              pattern="^\d+(?:\.\d{1,2})?$" onblur="this.parentNode.parentNode.style.backgroundColor=/^\d+(?:\.\d{1,2})?$/.test(this.value)?'inherit':'red'"
+              />
+            </div>
+    <div class="col-md-6">
+  <b> 
+    <span class="en">Duration of course</span>
+    <span class="ar">مده الدوره التدربية</span>
+  </b>
+  <input type="text"   id="duration" name="duration"  placeholder="00:00:00" value="[duration]" />
+    </div>
+
+        <div class="col-md-6">
+          <b>  [courses-edit-15] </b>
+          <input type="text"   id="keywords" name="keywords"  data-require="true" data-send="true" value="[keywords]" placeholder="اكتب هنا الكلمات المفتاحية" />
+        </div>
+
+        <div class="col-md-6">
+          <b>[courses-edit-16]</b>
+          <select name="status" id="status">
+            <option value="waiting">[courses-edit-28]</option>
+            <option value="inprogress">[courses-edit-31]</option>
+            <option value="finished">[courses-edit-29]</option>
+            <option value="cancel">[courses-edit-30]</option>
+          </select>
+        </div>
+
+<div class="col-md-6">
+    <b> <span class="en">Language Course</span> <span class="ar">لغه الدوره التدربية</span></b>
+    <select name="language_course" id="language_course">[html_language] </select>
+</div>
+
+<div class="col-md-6">
+    <b> <span class="en">Level Course</span> <span class="ar"> مستوي الدوره التدربية </span></b>
+    <select name="level_course" id="level_course">[html_level_course] </select>
+</div>
+
+<div class="col-md-6">
+  <b>  
+    <span class="en">Number Students to Attend </span>
+    <span class="ar">عدد الطلاب لحضور الكروس</span>
+  </b>
+  <input type="number"   id="max_num_student" name="max_num_student"    placeholder="0" value="[max_num_student]" />
+</div>
+
+        <div class="col-md-6"> 
+          <b>  [courses-edit-21]  </b>
+          <a  href="javascript:void(0);" class="btn-upload" onclick="OpenUploadimage();"> [courses-edit-23] </a>
+          <input type="file" id="image" name="image[]" onchange="loadImage(event);"  multiple class="hidden" />
+          <div id="output-image"></div>
+          <div>[html_old_images]</div>
+          <input type="text"   id="old_imgcourses"  name="old_imgcourses"  value='[old_imgcourses]' style="display: none;"/>
+        </div>
+
+
+        <div class="col-md-6"> 
+          <b>  [courses-edit-33]  </b>
+          <a  href="javascript:void(0);" class="btn-upload" onclick="OpenUploadimageEn();">     [courses-edit-23] </a>
+          <input type="file" id="images_en" name="images_en[]" onchange="loadImage_en(event);"  multiple class="hidden" />
+          <div id="output-image-en"></div>
+          <div>[html_old_images_en]</div>
+          <input type="text"   id="old_image_en" name="old_imgcourses_en" data-send="true" value='[old_image_en]' style="display: none;"/>
+        </div>
+
+        <div class="col-md-6"> 
+         <b>  [courses-edit-22] </b>
+          <a  href="javascript:void(0);" class="btn-upload" onclick="OpenUploadVideo('video');"> [courses-edit-24] </a>
+          <input type="file" id="video" name="video" onchange="loadVideo(event);"  class="hidden" />
+          <div id="output-video"></div>
+          <video width="400" controls id="video_container">
+            <source src="../[old_video]" id="video_here">
+            Your browser does not support HTML5 video.
+          </video>
+
+          <input type="text" id="old_video" name="old_video" data-send="true"  value="[old_video]" style="display: none;"/>
+        </div>
+
+
+        <div class="col-md-6">
+          <b class="label-small">
+            <span class="en">Is Active</span>
+            <span class="ar">هل مفعل ام لا ؟</span>
+          </b>
+          <input type="hidden"   id="old_is_active" name="old_is_active"  value="[old_is_active]" />
+          <label class="switch" id="slider-is-active">
+            <input type="checkbox" id="is_active" name="is_active" value="0" />
+            <span class="slider round"></span>
+          </label>
+        </div>
+
+        <hr />
+        <div class="row justify-content-md-center">
+          <p id="msg">[msg]</p>
+          <div class="col-md-2">
+            <input type="submit" value="[courses-edit-17]"      class="btn btn-primary btn-1"  name="save" />
+            <input type="hidden" value="save"     name="saverequest" />
+          </div>
+        </div>
+        </form>
+      </div>
+      </div>
+</div>
+
+
+
+<div class="col-md-12">
+    <div class="card mb-4">
+          <h5 class="card-header row">
+            <div class="col-md-8"> 
+              <span class="en">Lessons</span> 
+              <span class="ar">الدروس</span>
+            </div>
+            <div class="col-md-4 cell-left">
+              <a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#modalLessonADD" class="btn btn-back btn-sm" style="min-width:100px !important;">اضافه جديد</a>
+            </div>
+          </h5>
+    <div class="card-body">
+
+    <div class="table-responsive"> 
+      <div id="msg-lessons"></div>
+      <table class="table">
+        <thead>
+          <tr>
+      <th>#</th>
+      <th>
+        <span class="en">Name</span>
+        <span class="ar">الاسم</span>
+      </th>
+      <th>
+        <span class="en">Publish / Not</span>
+        <span class="ar">الحاله</span>
+      </th>
+      <th>
+        <span class="en">Files</span>
+        <span class="ar">الملحقات</span>
+      </th>
+      <th>
+        <span class="en">Date Created</span>
+        <span class="ar">تاريخ الانشاء</span>
+      </th>
+      <th>
+        <span class="en">Actions</span>
+        <span class="ar">الاجراءات</span>
+      </th>
+          </tr>
+        </thead>
+        <tbody class="table-border-bottom-0" id="html_lesson">[html_lesson]</tbody>
+      </table>
+    </div>
+
+    </div>
+    </div>
+</div>
+
+<div class="col-md-12">
+    <div class="card mb-4">
+      <h5 class="card-header row">
+            <div class="col-md-8"> 
+              <span class="en">Questions</span> 
+              <span class="ar">الاسئله</span>
+            </div>
+            <div class="col-md-4 cell-left">
+              <a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#modalQuestionADD" class="btn btn-back btn-sm" style="min-width:100px !important;">اضافه جديد</a>
+            </div>
+      </h5>
+    <div class="card-body">
+    <div id="msg-questions"></div>
+    <div class="table-responsive"> 
+      
+      <table class="table">
+        <thead>
+          <tr>
+            <th>#</th>
+      <th>
+        <span class="en">Video Or Image</span>
+        <span class="ar">الفيديو او الصوره </span>
+      </th>
+      <th>
+        <span class="en">Question</span>
+        <span class="ar">السؤال</span>
+      </th>
+      <th>
+        <span class="en">Lesson</span>
+        <span class="ar">الدرس</span>
+      </th>
+      <th>
+        <span class="en">Status</span>
+        <span class="ar">الحاله</span>
+      </th>
+      <th>
+        <span class="en">Date Created</span>
+        <span class="ar">تاريخ الانشاء</span>
+      </th>
+      <th>
+        <span class="en">Actions</span>
+        <span class="ar">الاجراءات</span>
+      </th>
+      </tr>
+      </thead>
+      <tbody class="table-border-bottom-0" id="html_questions">[html_questions]</tbody>
+      </table>
+    </div>
+
+    </div>
+    </div>
+</div>
+
+<div class="col-md-12">
+    <div class="card mb-4">
+      <h5 class="card-header row">
+            <div class="col-md-8"> 
+              <span class="en">Students</span> 
+              <span class="ar">الطلاب</span>
+            </div>
+            <div class="col-md-4 cell-left">
+              <a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#modalStudentADD" class="btn btn-back btn-sm" style="min-width:100px !important;">اضافه جديد</a>
+            </div>
+      </h5>
+    <div class="card-body">
+    <div id="msg-students"></div>
+    <div class="table-responsive"> 
+      
+      <table class="table">
+      <thead>
+      <tr>
+      <th>#</th>
+      <th><span class="en">Image</span><span class="ar">الصوره</span></th>
+      <th><span class="en">Student</span><span class="ar">الطالب</span></th>
+      <th><span class="en">Email</span><span class="ar">البريد الالكتروني</span></th>
+      <th><span class="en">Mobile</span><span class="ar">الهاتف</span></th>
+      <th><span class="en">Date Created</span><span class="ar">تاريخ الانشاء</span></th>
+      <th><span class="en">Actions</span><span class="ar">الاجراءات</span></th>
+      </tr>
+      </thead>
+      <tbody class="table-border-bottom-0" id="html_students">[html_users]</tbody>
+      </table>
+    </div>
+
+    </div>
+    </div>
+</div>
+
+<div class="col-md-12">
+    <div class="card mb-4">
+      <h5 class="card-header row">
+            <div class="col-md-8"> 
+              <span class="en">Zoom Metting</span> 
+              <span class="ar">اجتماعات Zoom</span>
+            </div>
+            <div class="col-md-4 cell-left">
+              <a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#modalZoomADD" class="btn btn-back btn-sm" style="min-width:100px !important;">اضافه جديد</a>
+            </div>
+      </h5>
+    <div class="card-body">
+<div id="msg-zoom"></div>
+    <div class="table-responsive"> 
+      
+      <table class="table">
+      <thead>
+      <tr>
+      <th>#</th>
+            <th>
+              <span class="ar">الاجتماع</span>
+              <span class="en">Zoom Name</span>
+            </th>
+            <th>
+              <span class="en">Active</span>
+              <span class="ar">هل مفعل</span>
+            </th>
+            <th>
+              <span class="en">Date Created</span>
+              <span class="ar">تاريخ الانشاء</span>
+            </th>
+            <th>
+              <span class="en">Actions</span>
+              <span class="ar">الاجراءات</span>
+            </th>
+      </tr>
+      </thead>
+      <tbody class="table-border-bottom-0" id="html_zoom">[html_zoom]</tbody>
+      </table>
+    </div>
+
+    </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalLessonADD" tabindex="-1" style="display: none;" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalCenterTitle"><span class="en">ADD New Lesson</span><span class="ar">اضافه درس جديد</span></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="margin: -0.125rem -0.125rem auto;"></button>
+        </div>
+      <div class="modal-body" style="padding:0px 1.5rem 15px !important; ">
+      <input type="hidden"   id="course_lesson_id" name="course_lesson_id" value="[request_id]" data-require="true" data-send="true" />
+      <form class="form row" method="post" enctype="multipart/form-data">
+      <hr />
+      <div class="form row">
+        <div class="col-md-6">
+          <b>  [lessons-add-2] </b>
+          <input type="text"   id="lesson_add_name_en" name="lesson_add_name_en" data-require="true" data-send="true"  placeholder="" />
+        </div>
+        <div class="col-md-6">
+          <b>  [lessons-add-3] </b>
+          <input type="text"   id="lesson_add_name_ar" name="lesson_add_name_ar"  data-require="true" data-send="true"  placeholder="" />
+        </div>
+        
+        <div class="col-md-6"> 
+          <b>  [lessons-add-5]  </b>
+        
+          <input type="file" class="fileInp" id="fileInp" onchange="getFile(event)" />
+          <input type="text" id="lesson_add_url" name="lesson_add_url" value="" data-send="true" />
+          <div id="ViewVedio"></div>
+          <span class="fileText" id="file_lesson_add"></span>
+          <div id="files"></div>
+      
+        </div>
+
+        <div class="col-md-6">
+          <b> [lessons-add-6] </b>
+          <input type="text"   id="lesson_add_duration" name="lesson_add_duration"  data-require="true" data-send="true"  placeholder="يكتب هنا مده الفيديو مثال 02:00" />
+        </div>
+
+        <div class="col-md-6">
+          <b>  [lessons-add-8] </b>
+          <button type="button" class="btn btn-primary btn-sm" onclick="OpenUploadFile();">
+            <i class="fa fa-upload"></i> [lessons-add-9]
+          </button>
+          <input type="file" id="lesson_add_file" name="lesson_add_file[]" multiple style="display: none;" data-send="true" onchange="showLessonFiles(event)" accept=".pdf,.doc,.docx,.txt,.zip,.rar,.jpg,.png" />
+          <input type="text" id="old_file" style="display: none;"/>
+          <div id="lessonFilePreview" style="margin-top: 10px; padding: 10px; background: #f8f9fa; border-radius: 4px; display: none;"></div>
+        </div>
+
+        <hr />
+        <div class="row justify-content-md-center">
+          <div class="bar"><div class="progress" style="background-color: blue; width: 1px; height: 2px;"></div></div>
+
+          <div class="uploadPercentage" id="uploadPercentage"></div>
+          
+          <p id="msg_lesson_add">[msg]</p>
+          <div class="col-md-12">
+            <input type="button" onclick="uploadLessonADD();" value="[lessons-add-12]"        class="btn btn-primary btn-1" style="display:inline-block !important; font-size: 12px;"/>
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" style="float:left; padding: 10px;"> <span class="en"> Cancel </span><span class="ar">الغاء</span></button>
+          </div>
+        </div>
+        
+        </div>
+        </form>
+      </div>               
+      </div>
+    </div>
+  </div>
+</div>
+
+<input type="hidden"   id="course_id" name="course_id" value="[request_id]" data-require="true" data-send="true" />
+<input type="hidden"   id="lang"      name="lang"      value="[lang]" data-require="true" data-send="true" />
+<div class="modal fade" id="modalQuestionADD" tabindex="-1" style="display: none;" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalCenterTitle"><span class="en">ADD New Question</span><span class="ar">اضافه سؤال جديد</span></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" id="closeOneQuestion" onclick="resetQuestionModal();" style="margin: -0.125rem -0.125rem auto;"></button>
+      </div>
+      <div class="modal-body" style="padding: 20px;">
+        <form class="form" method="post" enctype="multipart/form-data">
+
+          <!-- Question Title Section -->
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <label class="form-label fw-bold">[questions-add-3]</label>
+              <input type="text" class="form-control" id="question_title_en" name="question_title_en" data-require="true" data-send="true" placeholder="English title..." />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-bold">[questions-add-4]</label>
+              <input type="text" class="form-control" id="question_title_ar" name="question_title_ar" data-require="true" data-send="true" placeholder="العنوان بالعربية..." />
+            </div>
+          </div>
+
+          <!-- Lesson & Status Section -->
+          <div class="row mb-3">
+            <div class="col-md-8">
+              <label class="form-label fw-bold">الدرس (اختياري)</label>
+              <select class="form-select" id="question_lessons" name="question_lessons" data-send="true">
+                [html_lessons]
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-bold">Active Status</label>
+              <div class="d-flex align-items-center mt-2">
+                <label class="switch me-2">
+                  <input type="checkbox" id="question_is_active_checkbox" checked />
+                  <span class="slider round"></span>
+                </label>
+                <small class="text-muted">Question is active</small>
+                <input type="hidden" id="question_is_active" name="question_is_active" value="1" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Media Upload Section -->
+          <div class="row mb-4">
+            <div class="col-md-6">
+              <label class="form-label fw-bold">[questions-add-6]</label>
+              <div class="upload-section">
+                <button type="button" class="btn btn-outline-primary btn-sm mb-2" onclick="OpenUploadimageQuestion();">
+                  <i class="fas fa-image me-1"></i> [questions-add-7]
+                </button>
+                <input type="file" id="question_add_file" name="question_add_file" onchange="loadImageQuestion(event);" accept="image/*" class="hidden" data-require="true" data-send="true" />
+                <div id="output-image-question" class="preview-container">
+                  <span class="preview-placeholder">Image preview will appear here</span>
+                </div>
+                <input type="text" id="old_image" data-send="true" style="display: none;"/>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label fw-bold">[questions-add-8]</label>
+              <div class="upload-section">
+                <button type="button" class="btn btn-outline-success btn-sm mb-2" onclick="document.getElementById('fileInp').click();">
+                  <i class="fas fa-video me-1"></i> Select Video
+                </button>
+                <input type="file" class="fileInp" id="fileInp" onchange="getFileQuestion(event)" style="display: none;" />
+                <input type="text" id="question_add_url" name="question_add_url" data-require="true" data-send="true" style="display:none;"/>
+
+                <div id="ViewVedioQuestion" class="preview-container video-preview">
+                  <span class="preview-placeholder">Video preview will appear here</span>
+                </div>
+
+                <div class="upload-info">
+                  <span class="fileText" id="question_fileText"></span>
+                  <div class="progress-wrapper">
+                    <div class="progress" style="height: 4px; display: none;">
+                      <div id="question_progress" class="progress-bar bg-success" style="width: 0%;"></div>
+                    </div>
+                    <small class="uploadPercentage text-muted" id="question_uploadPercentage"></small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Message and Actions -->
+          <div class="alert-container mb-3">
+            <div id="msg_question_add"></div>
+          </div>
+
+        </form>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" id="closeModalQuestionADD" onclick="resetQuestionModal();">
+          <span class="en">Cancel</span><span class="ar">الغاء</span>
+        </button>
+        <button type="button" class="btn btn-primary" onclick="uploadVideoQuestion();">
+          <i class="fas fa-plus me-1"></i> [questions-add-13]
+        </button>
+    </div>
+  </div>
+</div>
+
+<style>
+/* Question Modal Styling */
+#modalQuestionADD .upload-section {
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  padding: 15px;
+}
+
+#modalQuestionADD .preview-container {
+  margin-top: 10px;
+  border: 2px dashed #dee2e6;
+  border-radius: 8px;
+  padding: 15px;
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  transition: all 0.3s ease;
+}
+
+#modalQuestionADD .preview-container.video-preview {
+  min-height: 180px;
+}
+
+#modalQuestionADD .preview-container:hover {
+  border-color: #ccc;
+}
+
+#modalQuestionADD .preview-placeholder {
+  color: #6c757d;
+  font-style: italic;
+  text-align: center;
+}
+
+#modalQuestionADD .upload-info {
+  margin-top: 10px;
+}
+
+#modalQuestionADD .progress-wrapper {
+  margin-top: 8px;
+}
+
+#modalQuestionADD .switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 24px;
+}
+
+#modalQuestionADD .switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+#modalQuestionADD .slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: .4s;
+  border-radius: 24px;
+}
+
+#modalQuestionADD .slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: .4s;
+  border-radius: 50%;
+}
+
+#modalQuestionADD input:checked + .slider {
+  background-color: #007bff;
+}
+
+#modalQuestionADD input:checked + .slider:before {
+  transform: translateX(26px);
+}
+
+#modalQuestionADD .alert-container {
+  min-height: 20px;
+}
+
+#modalQuestionADD .form-label {
+  margin-bottom: 8px;
+}
+</style>
+
+<div class="modal fade" id="modalStudentADD" tabindex="-1" style="display: none;" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+               <h5 class="modal-title" id="modalCenterTitle">
+                <span class="en">ADD New Student</span>
+                <span class="ar">اضافه طالب جديد</span>
+              </h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="margin: -0.125rem -0.125rem auto;"></button>
+            </div>
+            <div class="modal-body" style="padding:0px 1.5rem 15px !important; ">
+      
+      <form class="form row">
+        <hr />
+      <div class="form row">
+        <div class="col-md-6">
+          <b> 
+            <span class="en">Choose Student</span>
+            <span class="ar">اختار الطالب</span>
+          </b>
+          <select id="student_add_id" name="student_add_id" data-require="true">[html_student_select]</select>
+        </div>
+
+        <hr />
+        <div class="row justify-content-md-center">
+          
+          <p id="msg_student_add"></p>
+          <div class="col-md-12">
+          <button type="button" class="btn btn-danger" onclick="saveStudentADD();"> <span class="en"> SAVE </span><span class="ar">حفـــظ</span></button>
+          <button type="button" class="btn btn-outline-secondary" id="closeModalStudentADD" data-bs-dismiss="modal" style="float:left; padding: 10px;"> <span class="en"> Cancel </span><span class="ar">الغاء</span></button>
+          </div>
+        </div>
+        
+        </div>
+        </form>
+      </div>
+                              
+      </div>
+        </div>
+      </div>
+</div>
+
+<div class="modal fade" id="modalZoomADD" tabindex="-1" style="display: none;" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+               <h5 class="modal-title" id="modalCenterTitle">
+                <span class="en">ADD New Zoom</span>
+                <span class="ar">اضافه اجتماع جديد</span>
+              </h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="margin: -0.125rem -0.125rem auto;"></button>
+            </div>
+            <div class="modal-body" style="padding:0px 1.5rem 15px !important; ">
+      
+      <form class="form row" method="post" enctype="multipart/form-data">
+        <hr />
+      <div class="form row">
+        <div class="col-md-6">
+          <b> 
+            <span class="en">Choose Zoom</span>
+            <span class="ar">اختار الاجتماع</span>
+          </b>
+          <select id="zoom_add_id" name="zoom_add_id" data-require="true">[html_zoom_select]</select>
+        </div>
+
+        <hr />
+        <div class="row justify-content-md-center">
+          
+          <p id="msg_zoom_add"></p>
+          <div class="col-md-12">
+          <button type="button" class="btn btn-danger" onclick="saveZoomADD();"> <span class="en"> SAVE </span><span class="ar">حفـــظ</span></button>
+          <button type="button" class="btn btn-outline-secondary" id="closeModalZoomADD" data-bs-dismiss="modal" style="float:left; padding: 10px;"> <span class="en"> Cancel </span><span class="ar">الغاء</span></button>
+          </div>
+        </div>
+        
+        </div>
+        </form>
+      </div>
+                              
+      </div>
+        </div>
+      </div>
+</div>
+
+<div class="modal fade" id="modalDeleteLesson" tabindex="-1" style="display: none;" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+        <form>
+            <div class="modal-header"><h5 class="modal-title" id="modalCenterTitle"><span class="en">Warning Delete Message</span><span class="ar">رساله تحذريه</span></h5>
+             
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body row">
+                <input type="hidden"   id="id_delete_lesson"  name="id_delete_lesson"  />
+                <div class="text-center"><p class="btn-del" style="margin:auto;"><i class="bx bx-trash-alt"></i></p></div>
+                <br />
+                <p class="text-center"><span class="en">Are you sure you want to delete this record?</span><span class="ar"> هل متاكد من حـذف هذا السجل ؟ </span></p>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" id="closeModalDeleteLesson"> <span class="en"> Cancel </span><span class="ar">الغاء</span></button>
+              <button type="button" class="btn btn-danger" onclick="deleteLesson();"> <span class="en"> Confirm </span><span class="ar">تاكيــد</span></button>
+            </div>
+        </form>
+        </div>
+      </div>
+</div>
+
+<div class="modal fade" id="modalDeleteQuestion" tabindex="-1" style="display: none;" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+        <form>
+            <div class="modal-header"><h5 class="modal-title" id="modalCenterTitle"><span class="en">Warning Delete Message</span><span class="ar">رساله تحذريه</span></h5>
+             
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body row">
+                <input type="hidden"   id="id_delete_question"  name="id_delete_question"  />
+                <div class="text-center"><p class="btn-del" style="margin:auto;"><i class="bx bx-trash-alt"></i></p></div>
+                <br />
+                <p class="text-center"><span class="en">Are you sure you want to delete this record?</span><span class="ar"> هل متاكد من حـذف هذا السجل ؟ </span></p>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" id="closeModalDeleteQuestion"> <span class="en"> Cancel </span><span class="ar">الغاء</span></button>
+              <button type="button" class="btn btn-danger" onclick="deleteQuestion();"> <span class="en"> Confirm </span><span class="ar">تاكيــد</span></button>
+            </div>
+        </form>
+        </div>
+      </div>
+</div>
+
+<div class="modal fade" id="modalDeleteUser" tabindex="-1" style="display: none;" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+        <form>
+            <div class="modal-header"><h5 class="modal-title" id="modalCenterTitle"><span class="en">Warning Delete Message</span><span class="ar">رساله تحذريه</span></h5>
+             
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body row">
+                <input type="hidden"   id="id_delete_user"  name="id_delete_user"  />
+                <div class="text-center"><p class="btn-del" style="margin:auto;"><i class="bx bx-trash-alt"></i></p></div>
+                <br />
+                <p class="text-center"><span class="en">Are you sure you want to delete this record?</span><span class="ar"> هل متاكد من حـذف هذا السجل ؟ </span></p>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" id="closeModalDeleteStudent"> <span class="en"> Cancel </span><span class="ar">الغاء</span></button>
+              <button type="button" class="btn btn-danger" onclick="deleteStudent();"> <span class="en"> Confirm </span><span class="ar">تاكيــد</span></button>
+            </div>
+        </form>
+        </div>
+      </div>
+</div>
+
+<div class="modal fade" id="modalDeleteZoom" tabindex="-1" style="display: none;" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+        <form>
+            <div class="modal-header"><h5 class="modal-title" id="modalCenterTitle"><span class="en">Warning Delete Message</span><span class="ar">رساله تحذريه</span></h5>
+             
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body row">
+                <input type="hidden"   id="id_delete_zoom"  name="id_delete_zoom"  />
+                <div class="text-center"><p class="btn-del" style="margin:auto;"><i class="bx bx-trash-alt"></i></p></div>
+                <br />
+                <p class="text-center"><span class="en">Are you sure you want to delete this record?</span><span class="ar"> هل متاكد من حـذف هذا السجل ؟ </span></p>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" id="closeModalDeleteZoom"> <span class="en"> Cancel </span><span class="ar">الغاء</span></button>
+              <button type="button" class="btn btn-danger" onclick="deleteZoom();"> <span class="en"> Confirm </span><span class="ar">تاكيــد</span></button>
+            </div>
+        </form>
+        </div>
+      </div>
+</div>
+
+
+<script>
+
+// File preview function for lesson files
+function showLessonFiles(event) {
+  var files = event.target.files;
+  var previewDiv = document.getElementById("lessonFilePreview");
+
+  if(!previewDiv) return;
+
+  if(files.length > 0) {
+    var fileList = "<strong>Selected Files (" + files.length + "):</strong><br>";
+    for(var i = 0; i < files.length; i++) {
+      var size = (files[i].size / 1024).toFixed(1);
+      fileList += "📎 " + files[i].name + " (" + size + " KB)<br>";
+    }
+    previewDiv.innerHTML = fileList;
+    previewDiv.style.display = "block";
+  } else {
+    previewDiv.style.display = "none";
+  }
+}
+
+ /*
+let key_start = "course_add";
+
+$("input[type='submit']").click(function(){
+ 
+  if( $("#name_en").val() == "" ){
+    $("#msg").html("<p class='error'>[courses-add-35]</p>");
+    return false;
+  }
+  else if( $("#name_ar").val() == "" ){
+    $("#msg").html("<p class='error'>[courses-add-36]</p>");
+    return false;
+  }
+
+  else if( $("#desc_ar").val() == "" ){
+    $("#msg").html("<p class='error'>[courses-edit-39]</p>");
+    return false;
+  }
+
+  else if(document.getElementById('image').files.length == 0 ){
+    $("#msg").html("<p class='error'>[courses-edit-37]</p>");
+    return false;
+  }
+
+  else if(document.getElementById('images_en').files.length == 0 ){
+    $("#msg").html("<p class='error'>[courses-edit-41]</p>");
+    return false;
+  }
+
+
+  else{
+    $("#msg").html('<img src="../img/loading-1.gif" style="width: 50px; margin-left: 10px; margin-right: 10px;"/> [courses-edit-40]');
+  }
+
+  var inputs_text = $("input,text,select,textarea");
+  inputs_text.each(function() {
+      data_k  = $(this).attr("id");
+      let key_local = key_start + "_" + data_k;
+      localStorage.setItem( key_local , "" );
+  });
+
+});
+  */
+/*
+var inputs_text = $("input,text,select,textarea");
+inputs_text.each(function() {
+    data_k        = $(this).attr("id");
+    let key_local = key_start + "_" + data_k;
+    console.log( localStorage.getItem( key_local ) );
+
+    if( localStorage.getItem( key_local ) != "" ){
+      $("#"+data_k).val( JSON.parse( localStorage.getItem( key_local ) ) );
+    }
+    
+});
+
+
+
+$("input[type='text'],textarea").change( function() {
+  
+  data_k  = $(this).attr("id");
+  var val = $(this).val();
+
+  let key_local = key_start + "_" + data_k;
+  localStorage.setItem( key_local , JSON.stringify(val) );
+});
+
+$("input[type='text'],textarea").keyup(function(e) {
+  data_k  = $(this).attr("id");
+  var val = $(this).val();
+
+  let key_local = key_start + "_" + data_k;
+  localStorage.setItem( key_local , JSON.stringify(val) );
+});
+*/
+
+</script>

@@ -1,0 +1,550 @@
+<body>
+  <div class="layout-wrapper layout-content-navbar">
+
+    <div class="layout-container">
+     <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+      <div class="app-brand demo" style="height: 20px;"></div>
+
+      <div class="menu-inner-shadow"></div>
+      <ul class="menu-inner py-1">
+        <li class="menu-item active">
+          <a href="[lang]/home" class="menu-link">
+            <i class="menu-icon tf-icons bx bx-home-circle"></i>
+            <div data-i18n="Dashboard">[header-2]</div>
+          </a>
+        </li>
+        <li class="menu-header small text-uppercase">
+          <span class="menu-header-text"><!-- Pages --></span>
+        </li>
+        <li class="menu-item">
+          <a href="javascript:void(0);" class="menu-link menu-toggle">
+            <i class='menu-icon tf-icons bx bx-customize'></i>
+            <div> [header-3] </div>
+          </a>
+          <ul class="menu-sub">
+            <li class="menu-item">
+              <a href="[lang]/courses" class="menu-link">
+                <div> [header-4]</div>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a href="[lang]/courses-add" class="menu-link">
+                <div> [header-5]</div>
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <li class="menu-item">
+          <a href="javascript:void(0);" class="menu-link menu-toggle">
+            <i class='menu-icon tf-icons bx bx-customize'></i>
+            <div> 
+              <span class="en">Related Course & Zoom</span> 
+              <span class="ar">ربط الدوره مع الاجتماع</span> 
+            </div>
+          </a>
+          <ul class="menu-sub">
+            <li class="menu-item">
+              <a href="[lang]/course-zoom" class="menu-link">
+                <div>
+                  <span class="en">View</span>
+                  <span class="ar">عرض الكل</span>
+                </div>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a href="[lang]/course-zoom" class="menu-link">
+                <div>
+                  <span class="en">New ADD</span>
+                  <span class="ar">اضافه ربط</span>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </li>
+      
+     <li class="menu-item">
+          <a href="javascript:void(0);" class="menu-link menu-toggle">
+            <i class="menu-icon tf-icons bx bxs-component"></i>
+            <div>
+              <span class="en">Lessons</span>
+              <span class="ar">الدروس</span>
+            </div>
+          </a>
+          <ul class="menu-sub">
+            <li class="menu-item">
+              <a href="[lang]/lessons" class="menu-link">
+                <div> 
+                  <span class="en">View All</span>
+                  <span class="ar">عرض جميع الدروس</span>
+                </div>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a href="[lang]/lessons-add" class="menu-link">
+                <div> [header-17] </div>
+              </a>
+            </li>
+
+          </ul>
+      </li>
+
+<li class="menu-item">
+          <a href="javascript:void(0);" class="menu-link menu-toggle">
+            <i class="menu-icon tf-icons bx bx-file"></i>
+            <i class='bx bx-'></i>
+            <div>
+              <span class="en">Questions</span>
+              <span class="ar">بنك الاسئله</span>
+            </div>
+          </a>
+          <ul class="menu-sub">
+            <li class="menu-item">
+              <a href="[lang]/questions" class="menu-link">
+                <div> 
+                  <span class="en">View All</span>
+                  <span class="ar">عرض جميع الاسئله</span>
+                </div>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a href="[lang]/questions-add" class="menu-link">
+                <div> [header-17] </div>
+              </a>
+            </li>
+
+          </ul>
+</li>
+
+        <li class="menu-item">
+          <a href="javascript:void(0);" class="menu-link menu-toggle">
+            <i class="menu-icon tf-icons bx bx-calendar"></i>
+            <div>[header-6]</div>
+          </a>
+          <ul class="menu-sub">
+            <li class="menu-item">
+              <a href="[lang]/events" class="menu-link">
+                <div>[header-7]</div>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a href="[lang]/events-add" class="menu-link">
+                <div> [header-8] </div>
+              </a>
+            </li>
+          </ul>
+        </li>
+        <li class="menu-item">
+          <a href="javascript:void(0);" class="menu-link menu-toggle">
+            <i class="menu-icon tf-icons bx bx bxs-grid-alt"></i>
+            <div>[header-9]</div>
+          </a>
+          <ul class="menu-sub">
+            <li class="menu-item">
+              <a href="[lang]/categories" class="menu-link">
+                <div> [header-10] </div>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a href="[lang]/categories-add" class="menu-link">
+                <div > [header-11] </div>
+              </a>
+            </li>
+          </ul>
+        </li>
+        <li class="menu-item">
+          <a href="javascript:void(0);" class="menu-link menu-toggle">
+            <i class='menu-icon tf-icons bx bx-group'></i>
+            <div>[header-12]</div>
+          </a>
+          <ul class="menu-sub">
+            <li class="menu-item">
+              <a href="[lang]/teams" class="menu-link">
+                <div>[header-13]</div>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a href="[lang]/teams-add" class="menu-link">
+                <div> [header-14] </div>
+              </a>
+            </li>
+          </ul>
+        </li>
+        <li class="menu-item">
+          <a href="javascript:void(0);" class="menu-link menu-toggle">
+            <i class="menu-icon tf-icons bx bxs-group"></i>
+            <div>[header-15]</div>
+          </a>
+          <ul class="menu-sub">
+            <li class="menu-item">
+              <a href="[lang]/users" class="menu-link">
+                <div> [header-16] </div>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a href="[lang]/users-add" class="menu-link">
+                <div> [header-17] </div>
+              </a>
+            </li>
+          </ul>
+        </li>
+      
+     
+
+        <li class="menu-item">
+          <a href="javascript:void(0);" class="menu-link menu-toggle">
+            <i class="menu-icon tf-icons bx bxs-wallet-alt"></i>
+            <div>
+              <span class="en">Transaction</span>
+              <span class="ar">عمليات الدفع</span>
+            </div>
+          </a>
+          <ul class="menu-sub">
+            <li class="menu-item">
+              <a href="[lang]/transaction" class="menu-link">
+                <div> 
+                  <span class="en">View All</span>
+                  <span class="ar">عرض جميع العمليات</span>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <li class="menu-item">
+          <a href="javascript:void(0);" class="menu-link menu-toggle">
+            <i class="menu-icon tf-icons bx bx-gift"></i>
+            <div>
+              <span class="en">Coupons</span>
+              <span class="ar">كوبونات الخصم</span>
+            </div>
+          </a>
+          <ul class="menu-sub">
+            <li class="menu-item">
+              <a href="[lang]/coupons" class="menu-link">
+                <div> 
+                  <span class="en">View All Coupons</span>
+                  <span class="ar">عرض جميع الكوبونات</span>
+                </div>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a href="[lang]/coupons-add" class="menu-link">
+                <div> 
+                  <span class="en">Add New Coupon</span>
+                  <span class="ar">إضافة كوبون جديد</span>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <li class="menu-item">
+          <a href="javascript:void(0);" class="menu-link menu-toggle">
+            <i class="menu-icon tf-icons bx bx-envelope"></i>
+            <div>
+              <span class="en">Send Mails</span>
+              <span class="ar">ارسال الرسائل</span>
+            </div>
+          </a>
+          <ul class="menu-sub">
+            <li class="menu-item">
+              <a href="[lang]/send-mail" class="menu-link">
+                <div> 
+                  <span class="en">View Message</span>
+                  <span class="ar">عرض الرسائل</span>
+                </div>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a href="[lang]/send-mail-add" class="menu-link">
+                <div>
+                  <span class="en">ADD New Message</span>
+                  <span class="ar">اضافه رساله جديده</span>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <li class="menu-item">
+          <a href="javascript:void(0);" class="menu-link menu-toggle">
+            <i class="menu-icon tf-icons bx bx-copy"></i>
+            <div>[header-18]</div>
+          </a>
+          <ul class="menu-sub">
+            <li class="menu-item">
+              <a href="[lang]/articles" class="menu-link">
+                <div> [header-19] </div>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a href="[lang]/articles-add" class="menu-link">
+                <div> [header-20] </div>
+              </a>
+            </li>
+          </ul>
+        </li>
+
+      <li class="menu-item">
+          <a href="javascript:void(0);" class="menu-link menu-toggle">
+            <i class="menu-icon tf-icons bx bx-question-mark"></i>
+            <div> [header-21] </div>
+          </a>
+          <ul class="menu-sub">
+            <li class="menu-item">
+              <a href="[lang]/faqs" class="menu-link">
+                <div> [header-22] </div>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a href="[lang]/faqs-add" class="menu-link">
+                <div> [header-23] </div>
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <li class="menu-item">
+          <a href="javascript:void(0);" class="menu-link menu-toggle">
+            <i class="menu-icon tf-icons bx bx-library"></i>
+            <div>[header-24]</div>
+          </a>
+          <ul class="menu-sub">
+            <li class="menu-item">
+              <a href="[lang]/partners" class="menu-link">
+                <div> [header-25] </div>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a href="[lang]/partners-add" class="menu-link">
+                <div> [header-26] </div>
+              </a>
+            </li>
+          </ul>
+        </li>
+        
+        <li class="menu-item">
+          <a href="javascript:void(0);" class="menu-link menu-toggle">
+            <i class='menu-icon tf-icons bx bx-group'></i>
+            <div>[header-33]</div>
+          </a>
+          <ul class="menu-sub">
+            <li class="menu-item">
+              <a href="[lang]/home-banner-add" class="menu-link">
+                <div>[header-34]</div>
+              </a>
+            </li>
+          </ul>
+        </li>
+<!--
+        <li class="menu-item">
+          <a href="javascript:void(0);" class="menu-link menu-toggle">
+            <i class="menu-icon tf-icons bx bx-briefcase"></i>
+            <div> [header-27] </div>
+          </a>
+          <ul class="menu-sub">
+            <li class="menu-item">
+              <a href="[lang]/works" class="menu-link">
+                <div> [header-28] </div>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a href="[lang]/works-add" class="menu-link">
+                <div> [header-29] </div>
+              </a>
+            </li>
+          </ul>
+        </li>
+
+
+        <li class="menu-item">
+          <a href="javascript:void(0);" class="menu-link menu-toggle">
+            <i class="menu-icon tf-icons bx bx-group"></i>
+            <div data-i18n="Qusetion">المستخدمين</div>
+          </a>
+          <ul class="menu-sub">
+            <li class="menu-item">
+              <a href="[lang]/users" class="menu-link">
+                <div data-i18n="جميع المستخدمين"></div>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a href="[lang]/user-add" class="menu-link">
+                <div data-i18n="اضافه مستخدم جديد">اضافه مستخدم جديد</div>
+              </a>
+            </li>
+
+            <li class="menu-item">
+              <a href="[lang]/user-point" class="menu-link">
+                <div data-i18n="نقاط المستخدمين">نقاط المستخدمين</div>
+              </a>
+            </li>
+
+            <li class="menu-item">
+              <a href="[lang]/user-point-add" class="menu-link">
+                <div data-i18n=" اضافه نقاط المستخدمين">اضافه نقاط المستخدمين</div>
+              </a>
+            </li>
+          </ul>
+        </li>
+        
+
+        <li class="menu-item">
+          <a href="rating-answer.html" class="menu-link">
+            <i class="menu-icon tf-icons bx bx-trophy"></i>
+            <div data-i18n="View Survey Users">التقيم</div>
+          </a>
+        </li>
+
+        <li class="menu-item">
+          <a href="reports.html" class="menu-link">
+            <i class="menu-icon tf-icons bx bx-bar-chart-alt-2"></i>
+            <div data-i18n="التقارير">التقارير</div>
+          </a>
+        </li>
+  -->
+      </ul>
+    </aside>
+    <!-- / Menu -->
+
+          <div class="layout-page">
+     <!-- Navbar -->
+    
+      <nav
+      class="layout-navbar container-xxl navbar navbar-expand-xl navbar-detached align-items-center bg-navbar-theme"
+      id="layout-navbar"
+      >
+      <div class="layout-menu-toggle navbar-nav align-items-xl-center me-3 me-xl-0 d-xl-none">
+        <a class="nav-item nav-link px-0 me-xl-4" href="javascript:void(0)">
+          <i class="bx bx-menu bx-sm"></i>
+        </a>
+      </div>
+    
+      <div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
+        <!-- Search -->
+        <div class="navbar-nav align-items-center">
+          <div class="nav-item d-flex align-items-center">
+    
+          </div>
+        </div>
+        <!-- /Search -->
+    
+        <ul class="navbar-nav flex-row align-items-center [margin_auto]">
+          <li class="nav-item navbar-dropdown dropdown-user dropdown">
+            <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);" data-bs-toggle="dropdown">
+              <div class="avatar avatar-online">
+                <img src="img/notification.svg" alt class="w-px-40 h-auto rounded-circle" />
+              </div>
+            </a>
+            <ul class="dropdown-menu" style="max-height: 400px; overflow-x: auto;">
+              <li>
+                <a class="dropdown-item" href="#">
+                  <div class="d-flex">
+                    <div class="flex-grow-1" >
+                      <span class="fw-semibold d-block" id="name_profile" style="text-align:center;">[header-32]</span>
+                    </div>
+                  </div>
+                </a>
+              </li>
+              <li>
+                <div class="dropdown-divider"></div>
+              </li>
+              [html_notification]
+              <li>
+                <a class="dropdown-item item-notification" href="[lang]/profile-edit">
+                  <img src="img/users.svg" class="ico-header" />
+                  <span class="align-middle">لديك 4 مستخدمين جدد في النظام</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item item-notification" href="[lang]/profile-edit">
+                  <img src="img/blackboard.svg" class="ico-header" />
+                  <span class="align-middle">لديك 4 مستخدمين جدد في النظام</span>
+                </a>
+              </li>
+
+            </ul>
+          </li>
+
+           <li class="nav-item navbar-dropdown dropdown-user dropdown">
+            <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);" data-bs-toggle="dropdown">
+              <div class="avatar avatar-online">
+                <img src="../[user-profile]" alt class="w-px-40 h-auto rounded-circle" />
+              </div>
+            </a>
+            <ul class="dropdown-menu">
+              <li>
+                <a class="dropdown-item" href="#">
+                  <div class="d-flex">
+                  <!--
+                    <div class="flex-shrink-0 ms-3">
+                      <div class="avatar avatar-online">
+                        <img src="[admin-image]" alt class="w-px-40 h-auto rounded-circle" />
+                      </div>
+                    </div>
+                    -->
+                    <div class="flex-grow-1" >
+                      <span class="fw-semibold d-block" id="name_profile">[admin-name]</span>
+                      <small class="text-muted">الادمن</small>
+                    </div>
+                  </div>
+                </a>
+              </li>
+              <li>
+                <div class="dropdown-divider"></div>
+              </li>
+              <li>
+                <a class="dropdown-item" href="[lang]/profile-edit">
+                  <i class="bx bx-user me-2"></i>
+                  <span class="align-middle">[header-30]</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="[url_web]en/[pagename]">
+                  <i class="bx bx-cog me-2"></i>
+                  <span class="align-middle">Language English</span>
+                </a>
+              </li>
+
+              <li>
+                <a class="dropdown-item" href="[url_web]ar/[pagename]">
+                  <i class="bx bx-cog me-2"></i>
+                  <span class="align-middle">اللغه العربية</span>
+                </a>
+              </li>
+              <!--
+              <li>
+                <a class="dropdown-item" href="#">
+                  <span class="d-flex align-items-center align-middle">
+                    <i class="flex-shrink-0 bx bx-credit-card me-2"></i>
+                    <span class="flex-grow-1 align-middle">Billing</span>
+                    <span class="flex-shrink-0 badge badge-center rounded-pill bg-danger w-px-20 h-px-20">4</span>
+                  </span>
+                </a>
+              </li>
+              -->
+              <li>
+                <div class="dropdown-divider"></div>
+              </li>
+              <li>
+                <a class="dropdown-item" href="[lang]/logout" onclick="goLogout_Profile();">
+                  <i class="bx bx-power-off ms-2"></i>
+                  <span class="align-middle">[header-31]</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+
+        
+
+
+      </div>
+      </nav>
+    
+      <!-- / Navbar -->
+    
+    <div class="content-wrapper">
+      <!-- Content -->
+    <div class="container-xxl flex-grow-1 container-p-y">

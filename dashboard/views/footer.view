@@ -1,0 +1,57 @@
+
+<br/>  <br/><br/>
+</div>
+</div>
+</div>
+
+
+
+<div class="modal fade" id="modalCenter" tabindex="-1" style="display: none;" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+        <form method="post" action="[language]/[page_name]">
+            <div class="modal-header">
+            <h5 class="modal-title" id="modalCenterTitle">رساله تحذريه</h5>
+             
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                                  <input type="hidden"   id="ids_delete"  name="ids_delete"  />
+                                  <input type="hidden"   id="id_delete"  name="id_delete"  />
+                                 <div class="text-center">
+                                 <p class="btn-del" style="margin:auto;"><i class="bx bx-trash-alt"></i></p>
+                                 </div>
+                                 <br/>
+                                 <p class="text-center"><span class="en">Are you sure you want to delete this record?</span><span class="ar"> هل متاكد من حـذف هذا السجل ؟ </span></p>
+                </div>
+            </div>
+                              <div class="modal-footer">
+                             <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal"> <span class="en"> Cancel </span><span class="ar">الغاء</span></button>
+                              <input type="hidden"  value="savedata" name="deleteing" />
+                            <input type="submit" name="save" class="btn btn-danger" tabindex="1" value="تاكيــد" />
+            </div>
+        </form>
+        </div>
+      </div>
+</div>
+
+
+<script src="assets/js/bootstrap.min.js"></script>
+<div class="layout-overlay layout-menu-toggle"></div>
+</div>
+
+
+
+<script src="assets/vendor/libs/jquery/jquery.js"></script>
+<script src="assets/vendor/libs/popper/popper.js"></script>
+<script src="assets/vendor/js/bootstrap.js"></script>
+<script src="assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
+
+<script src="assets/vendor/js/menu.js"></script>
+<script src="assets/vendor/libs/apex-charts/apexcharts.js"></script>
+
+<script src="assets/js/main.js"></script>
+<script src="assets/js/dashboards-analytics.js"></script>
+</body>
+</html>

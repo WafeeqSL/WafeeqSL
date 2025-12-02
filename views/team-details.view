@@ -1,0 +1,153 @@
+<div class="page-title-bar page-title-bar-01">
+	<div class="page-title-bar-inner">
+		
+        <div class="container">
+            <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item tool"   data-file-ar="home-ar.gif"  data-file-en="home-en.gif"><a href="[lang]/home">[team-details-1]</a></li>
+                <li class="breadcrumb-item tool"   data-file-ar="teams-ar.gif" data-file-ar="teams-en.gif"><a href="[lang]/teams">[team-details-2]</a></li>
+                <li class="breadcrumb-item active" aria-current="page">[team-name]</li>
+            </ol>
+            </nav>
+        </div>
+
+		<div class="container">
+			<div class="row row-xs-center">
+				<div class="col-md-12">
+					<div class="page-title-bar-heading">
+				        <h1 class="heading"> [team-name] </h1>			
+                    </div>
+				</div>
+			</div>
+		</div>
+
+	</div>
+</div>
+
+
+<link href="js/lightgallery/lightgallery-bundle.css" rel="stylesheet" />
+<link href="js/lightgallery/lg-thumbnail.css"   rel="stylesheet" />
+<link href="js/lightgallery/lg-transitions.css" rel="stylesheet">
+<link href="js/lightgallery/lg-zoom.css"        rel="stylesheet">
+<link href="js/lightgallery/lg-video.css"       rel="stylesheet">
+<link   href="js/lightgallery/video-js.css" rel="stylesheet">
+<script src="js/lightgallery/video.js"></script>
+
+<section class="container">
+<div class="container">
+    <div class="row row-xs-center">
+            <div class="col-md-8 event-details">
+
+            <div class="row">
+                <div class="col-md-4"><img src="[team-image]" class="img-cover" /></div>
+                <div class="col-md-8">
+                    <br />
+                    <br />
+                    <div class="team-date"><img src="img/date-2.svg" style=""/> [team-datecreated]</div>
+                    <h2>[team-name]</h2>
+                    <p><b>[team-job]</b></p>
+                </div>
+            </div>
+            <br />
+            <hr />
+
+            <p class="desc">[team-brief]</p>
+           
+            </div>
+
+            <div class="col-md-4">
+                <div class="widget">
+                    <h3 class="widget-title">[team-details-3]</h3>
+                    <div class=" ">
+                        <div class="row item">
+                            <div class="col-md-5">[team-details-4]</div>
+                            <div class="col-md-7">[team-count-courses]</div>
+                        </div>
+                        <hr />
+
+                        <div class="row item">
+                            <div class="col-md-5">[team-details-5]</div>
+                            <div class="col-md-7">[team-count-lessons]</div>
+                        </div>
+                        <hr />
+
+                        <div class="row item">
+                            <div class="col-md-5">[team-details-6]</div>
+                            <div class="col-md-7">[team-views]</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    
+    <hr />
+    <div class=" container partners">
+    <div class="row">
+        <div class="col-md-9">
+            <img src="img/underline.svg" class="ico-curvey">
+            <h2> [team-details-8] </h2>
+            <p> [team-details-9] </p>
+        </div>
+    </div>
+    </div>
+    <div class="row">
+        <div id="gallery-about" class="row">[team-certification]</div>
+    </div>
+    <hr />
+
+    <div class=" container partners">
+        <div class="row">
+            <div class="col-md-9">
+                <img src="img/underline.svg" class="ico-curvey">
+                <h2> [team-details-4] </h2>
+                <p> [team-details-10] </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row row-xs-center">
+    <div class="row qual-height-row d-flex flex-wrap courses">
+        [team-courses] 
+    </div>
+    </div>
+</section>
+
+<br />
+<br />
+<br />
+<br />
+
+
+<style>
+#gallery-about img{
+    border:1px solid rgba(0, 0, 0, 0.1);
+}
+</style>
+
+
+<script src="js/lightgallery/lightgallery.min.js"></script>
+<script src="js/lightgallery/lg-pager.min.js"></script>
+<script src="js/lightgallery/lg-autoplay.min.js"></script>
+<script src="js/lightgallery/lg-fullscreen.min.js"></script>
+<script src="js/lightgallery/lg-zoom.min.js"></script>
+<script src="js/lightgallery/lg-hash.min.js"></script>
+<script src="js/lightgallery/lg-share.min.js"></script>
+<script src="js/lightgallery/lg-video.min.js"></script>
+<script src="js/lightgallery/lg-thumbnail.min.js"></script>
+<script src="js/lightgallery/lg-rotate.min.js"></script>
+<script>
+    lightGallery(document.getElementById('gallery-about'), {
+        selector    : '.lg-item',
+        plugins     : [lgZoom,   lgThumbnail],
+    });
+</script>
+<style>
+.page-title-bar {
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+    margin-top: 20px !important;
+    margin-bottom: 20px !important;
+}
+</style>

@@ -1,0 +1,76 @@
+<section id="sec2" class="hidden-section scroll-con-sec bot-element">
+
+
+  <div class="container">
+    <div class="row">
+      <div class="section-title fl-wrap">
+        <h3> [rating-3] </h3>
+        <p>  [rating-4] </p>
+      </div>
+    </div>
+    <div class="margin-bottom-40">
+      <div class="col-md-8 col-sm-8">
+        <div class="button-style-four">
+          <div class="button-drop-style-one btn-default-bg">
+              <button type="button" class="btn btn-custon-four btn-default dropdown-toggle1" data-toggle="dropdown" aria-expanded="false">
+               <i class='fa fa-sort' ></i> 
+              [rating-5]
+              <i class="fa fa-angle-down"></i>
+              </button>
+              <ul class="dropdown-menu btn-dropdown-menu another-drop-pro-two dropdown-toggle1" role="menu">
+                  <li><a href="javascript:void(0);" onclick="Sort('asc');">من الاحدث الي الاقدم</a></a></li>
+                  <li><a href="javascript:void(0);" onclick="Sort('desc');">من الاقدم الي الاحدث</a></li>
+              </ul>
+          </div>
+
+
+          <div class="button-drop-style-one btn-default-bg">
+              <button type="button" class="btn btn-custon-four btn-default dropdown-toggle2" data-toggle="dropdown" aria-expanded="false">
+               <i class='fa fa-filter' ></i> 
+              [rating-6]
+              <i class="fa fa-angle-down"></i>
+              </button>
+              <ul class="dropdown-menu btn-dropdown-menu another-drop-pro-two dropdown-toggle2" role="menu">
+                  <li><a href="javascript:void(0);" href="javascript:void(0);" onclick="ViewAll();">الكل</a></li>
+                  <li><a href="javascript:void(0);" href="javascript:void(0);" onclick="FilterBy('active')">الدورات التدربيه مفعله</a></li>
+                  <li><a href="javascript:void(0);" href="javascript:void(0);" onclick="FilterBy('not-active')">الدورات التدربيه غير مفعله</a></li>
+              </ul>
+          </div>
+
+        </div>
+      </div>
+      <div class="col-md-4 col-sm-4">
+        <div class="forms-search">
+          <input type="text" placeholder="[rating-7]" />
+          <a href="#" class="btn-search"><img src="img/ic_search.png" /></a>
+        </div>
+      </div>
+      <div class="col-md-10" style="font-size: 12px;margin: auto;text-align: center;">[msg_delete]</div>
+    </div>
+    <div class="shadow-reset bg-card col-md-12 col-sm-11">
+        <div class="main-about-text-area">
+          <table class="table"  id="tableOne">
+            <thead class="thead-dark">
+                <tr>
+                  <th scope="col" style="width:40px;">#</th>
+                  <th scope="col">[rating-8]</th>
+                  <th scope="col">[rating-9]</th>
+                  <th scope="col">[rating-10]</th>
+                  <th scope="col">[rating-11]</th>
+                  <th scope="col">[rating-12]</th>
+                </tr>
+            </thead>
+            <tbody>[html_data]</tbody>
+          </table>
+        </div>
+    </div>
+  </div>
+</section>
+
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<div class="clear"></div>

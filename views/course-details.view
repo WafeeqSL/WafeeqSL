@@ -1,0 +1,684 @@
+<style>
+.price-container {
+    text-align: right;
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+}
+
+.original-price {
+    color: #888; /* muted grey */
+    font-size: 14px;
+    /* Removed text-decoration: line-through */
+}
+
+.discounted-price {
+    color: #d32f2f; /* bold red */
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.discount-badge {
+    background-color: #d32f2f;
+    color: #fff;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+</style>
+<script src="ajax/certification-add.js" ></script>
+<script src="ajax/course-rating-add.js" ></script>
+<script src="ajax/course-add.js" ></script>
+<script src="ajax/course-check.js" ></script>
+<script src="ajax/lesson-viwed-add.js" ></script>
+<div class="[class_notfound]" >
+<div class="page-title-bar page-title-bar-01">
+	<div class="page-title-bar-inner">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item tool"   data-file-ar="home-ar.gif" data-file-en="home-en.gif"><a href="[lang]/home">[course-details-1]</a></li>
+                <li class="breadcrumb-item tool"   data-file-ar="courses-ar.gif" data-file-en="courses-en.gif"><a href="[lang]/courses">[course-details-2]</a></li>
+            </ol>
+            </nav>
+        </div>
+
+		<div class="container">
+			<div class="row row-xs-center">
+				<div class="col-md-12">
+					<div class="page-title-bar-heading">
+				        <h1 class="heading"> [course-details-25]  </h1>			
+                    </div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="container">
+    <div class="not-found-result">
+        <img src="img/not-found.svg" />
+        <p>[course-details-26]</p>
+    </div>
+</div>
+
+</div>
+
+
+<div class="[class_found]" >
+<div class="page-title-bar page-title-bar-01">
+	<div class="page-title-bar-inner">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item tool"   data-file-ar="home-ar.gif" data-file-en="home-en.gif"><a href="[lang]/home">[course-details-1]</a></li>
+                <li class="breadcrumb-item tool"   data-file-ar="courses-ar.gif" data-file-en="courses-en.gif"><a href="[lang]/courses">[course-details-2]</a></li>
+                <li class="breadcrumb-item active" aria-current="page">[course-name]</li>
+            </ol>
+            </nav>
+        </div>
+
+		<div class="container">
+			<div class="row row-xs-center">
+				<div class="col-md-12">
+					<div class="page-title-bar-heading">
+				        <h1 class="heading"> [course-name] </h1>	
+                        <!-- AVERAGE RATING (uses your star images) -->
+                        <div class="course-average-rating" style="margin-top:8px; display:flex; align-items:center; gap:8px; font-size:1.1rem;">
+                            [course_rating]
+                        </div>		
+
+                    </div>
+				</div>
+			</div>
+		</div>
+        <div id="course-payment-buttons">
+
+        <a class="btn btn-out-thrid"  onclick="gocheck();" style="[class-start]"> [course-details-24] </a>
+        <a class="btn btn-out-four" href="[lang]/pay-sadad/[course-id]" style="[class-not-paid]">
+            <span class="en">Complete Pay Now</span>
+            <span class="ar">استكمال عمليه الدفع الان</span>
+        </a>
+        </div>
+
+	</div>
+</div>
+
+
+<section class="container">
+
+<div class="row row-xs-center">
+<div class="col-md-8 course-details">
+<div class="[course_not_login]">
+    <img src="[course-image]" class="img-course" />
+    <br />
+</div>
+
+<div class="[course_login]">
+<video id="my-video-start" class="video-js" controls="true" preload ="auto" style="width:100% !important;height: auto !important;" width= "100%" height= "auto" autoPlay={true}  data-setup="{}">
+    <source src="[video_embed]" type="video/mp4" /> 
+    <p class="vjs-no-js">
+    To view this video please enable JavaScript, and consider upgrading to a web browser that
+    <a href="https://videojs.com/html5-video-support/" target="_blank">supports HTML5 video</a>
+   </p>
+</video>
+</div>
+
+<h5 class="cat">[course-details-3] <a href="[category-link]">[category-name]</a></h5>
+<h3> [course-details-4]  </h3>
+<p> [course-includes] </p>
+
+<hr />
+
+<h3>[course-details-5] </h3>
+<p><img src="img/timer.svg"         class="icon" /><b> [course-details-6]  </b> : [minutes] </p>
+<p><img src="img/date-2.svg"        class="icon" /><b> [course-details-7]  </b> : [course-datecreated]</p>
+<p><img src="img/certificate.svg"   class="icon" /><b> [course-details-10] </b> : [course-certification] </p>
+
+<hr />
+<h3> [course-details-16] </h3>
+
+<div class="lessons-details">
+    <ul> [html_lessons] </ul>
+</div>
+
+<div style="[html_zoom_style]">
+<hr />
+<h3> 
+    <span class="en">Zoom Metting</span> 
+    <span class="ar">اجتماع Zoom</span> 
+</h3>
+
+
+<div class="lessons-details">
+
+    <ul> [html_zoom] </ul>
+</div>
+</div>
+<div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" style="width: 100%;height: 100%;min-width: 60vw;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="staticBackdropLabel">Modal title</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body"></div>
+    </div>
+  </div>
+</div>
+
+
+<input type="hidden" id="lesson_id" value="0"       />
+<input type="hidden" id="lang_val"  value="[lang]"  />
+<div id="loading-lesson-viwed"></div>
+
+
+    <hr />
+    <h3> [course-details-8]     </h3>
+    <p>  [course-desscription]  </p>
+    <hr />
+
+    <h3> [course-details-9] </h3>
+    <p>  [course-condition]  </p>
+                
+    <div id="loading-msg"></div>
+
+<input type="hidden" id="user_id"           value="[user-id]"       data-require="true" data-send="true"   /> 
+<input type="hidden" id="course_id"         value="[course-id]"     data-require="true" data-send="true"   />
+<input type="hidden" id="web_url"           value="[web-url]"       data-require="true" data-send="true"   />
+<input type="hidden" id="amount"            value="[course-price]"  data-require="true" data-send="true"   />
+<div class="[course_login]">
+    
+    <a class="btn btn-out-four" href="[lang]/pay-sadad/[course-id]" style="[class-not-paid]">
+        <span class="en">Complete Pay Now</span>
+        <span class="ar">استكمال عمليه الدفع الان</span>
+    </a>
+
+    <a class="btn btn-out-thrid"            onclick="gocheck();"  style="display: inline-block; padding: 10px 40px; [class-start]">[course-details-14]</a>
+    
+</div>
+<div>[message_not_subscribe]</div>
+<div id="loading-certification">[get_certification]</div>
+
+<div class="row rating-course">
+    <div class="col-md-12">
+        <h3>[comment-number]  [course-details-23]</h3>
+        <div class="comments" id="comment_txt">
+            [comment-course]
+            
+        </div>
+
+        <div class="comx-form">
+            <h4 class="head-2">[course-details-21]</h4>
+            <form class="form">
+                <input type="hidden"  id="course_rating_id" name="course_rating_id"    value="[course-id]"  data-require="true" data-send="true"   />
+                <input type="hidden"  id="user_rating_id"   name="user_rating_id"      value="[user-id]"    data-require="true" data-send="true" />
+              
+                <textarea name="comment" id="comment"   placeholder="[course-details-20]" data-require="true" data-send="true"></textarea>
+
+                <label name="name">[course-details-19]</label>
+                <div id="divRating" class="rating_comm">
+                    <span id="spanRatingAwful"     title="5" >☆</span>
+                    <span id="spanRatingPoor"      title="4" >☆</span>
+                    <span id="spanRatingFair"      title="3" >☆</span>
+                    <span id="spanRatingGood"      title="2" >☆</span>
+                    <span id="spanRatingExcellent" title="1" >☆</span>
+                </div>
+
+                <button type="button" class="btn btn-primary" onclick="ADDRatingCourse();">[course-details-18]</button>
+                
+                <div id="loading-comment"></div>
+                <div id="msg_result"></div>
+            </form>
+    </div>
+    </div>
+</div>
+</div>
+
+<div class="col-md-4">
+    <div class="row course-owner">
+            <div class="col-md-12">
+                <div class="d-flex align-items-center mb-2" style="gap:10px;">
+                     <img  class="team-img" src="[team-image]" />
+                    <div>
+                        <div class="rating">
+                            <img src="img/star.svg" class="img-rat" />
+                            <img src="img/star.svg" class="img-rat" />
+                            <img src="img/star.svg" class="img-rat" />
+                            <img src="img/star.svg" class="img-rat" />
+                            <img src="img/star.svg" class="img-rat" />
+                        </div>
+                        <a href="#"><h3>[profile-link]<h3></a>
+                    </div>
+                </div>
+                <p class="team-desc">[team-about]</p>
+            </div>
+        <hr />
+
+            <div class="course-widget">
+
+                    <div class="row item">
+                        <div class="col-md-5">
+                            <span class="en">Course Level</span>
+                            <span class="ar">مستوي الدوره التدربية</span>
+                        </div>
+                        <div class="col-md-7">[course-level]</div>
+                    </div>
+                    <hr />
+                
+                    <div class="row item">
+                        <div class="col-md-5">
+                            <span class="en">Course Language</span>
+                            <span class="ar">اللغة الدوره التدربية</span>
+                        </div>
+                        <div class="col-md-7">[course-language]</div>
+                    </div>
+                    <hr />
+
+
+                            <div class="row item">
+                                <div class="col-md-5">[course-details-11]</div>
+                                <div class="col-md-7">[team-jobname]</div>
+                            </div>
+                            <hr />
+
+                            <div class="row item">
+                                <div class="col-md-5">[course-details-13]</div>
+                                <div class="col-md-7">[team-num-courses]</div>
+                            </div>
+                           
+                            <hr />
+
+                            <div class="row item">
+                                <div class="col-md-5">[course-details-12]</div>
+                                <div class="col-md-7">[team-datecreated]</div>
+                            </div>
+                    </div>
+
+
+
+    </div>
+</div>
+
+</div>
+</section>
+</div>
+
+
+<br />
+<br />
+<!-- <hr /> -->
+
+
+ <section class="tp-course-details-2-related-area pb-80">
+    <div class="container">
+        <div class="tp-course-details-2-related-border"></div>
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="tp-course-details-2-related-heading pt-80">
+                <br />
+                <h3 class="tp-course-details-2-related-title">[course-details-35]</h3>
+                <p>[course-num]+ [course-details-17]</p>
+                </div>
+            </div>
+        </div>
+        <div class="row qual-height-row d-flex flex-wrap courses">[html_courses]</div>
+    </div>
+</section>
+
+
+
+<button data-bs-toggle="modal" data-bs-target="#payModal" data-bs-paid="1" id="openPayModal" class="openPayModal hide">Open Pay</button>
+<div class="modal fade" id="payModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="payModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width:550px !important;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="payModalLabel"> [course-details-27] </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+    <!-- Coupon Section -->
+    <div class="coupon-section" style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+        <h6 style="margin-bottom: 10px; color: #6c757d;">
+            <i class="bx bx-gift"></i> 
+            <span class="en">Have a coupon code?</span>
+            <span class="ar">هل لديك كود خصم؟</span>
+        </h6>
+        <div class="input-group">
+            <input type="text" id="coupon_code" class="form-control" placeholder="Enter coupon code" style="text-transform: uppercase;">
+            <button class="btn btn-outline-primary" type="button" onclick="applyCoupon()">
+                <span class="en">Apply</span>
+                <span class="ar">تطبيق</span>
+            </button>
+        </div>
+        <div id="coupon_message" style="margin-top: 10px; font-size: 14px;"></div>
+    </div>
+
+    <!-- Price Summary -->
+    <div class="price-summary" style="background: #fff; border: 1px solid #dee2e6; border-radius: 8px; padding: 15px; margin-bottom: 20px;">
+        <div class="row" style="margin-bottom: 10px;">
+            <div class="col-6">
+                <span class="en">Course Price:</span>
+                <span class="ar">سعر الدورة:</span>
+            </div>
+            <div class="col-6 text-end">
+                <span class="original-price" id="original_price">[course-price] $</span>
+            </div>
+        </div>
+        <div class="row" id="discount_row" style="margin-bottom: 10px; display: none;">
+            <div class="col-6">
+                <span class="en">Discount:</span>
+                <span class="ar">الخصم:</span>
+                <small id="coupon_details" style="color: #d32f2f;"></small>
+            </div>
+            <div class="col-6 text-end">
+                <span class="discounted-price" id="discount_amount">0 $</span>
+                <span class="discount-badge" id="discount_badge" style="margin-left: 8px;"></span>
+            </div>
+        </div>
+        <hr>
+        <div class="row" style="font-weight: bold; font-size: 18px;">
+            <div class="col-6">
+                <span class="en">Total:</span>
+                <span class="ar">المجموع:</span>
+            </div>
+            <div class="col-6 text-end">
+                <span class="discounted-price" id="final_price">[course-price] $</span>
+            </div>
+        </div>
+    </div>
+
+    <p><span> [course-details-33] </span> 
+        <ul class="list-pay">
+            <li><img src="img/Mada-knet.svg" /></li>
+            <li><img src="img/NAPS.svg" class="small" /></li>
+            <li><img src="img/google-pay.svg" class="small-2" /></li>
+            <li><img src="img/visa-card.svg" /></li>
+        </ul>
+    </p>
+    
+    <!-- Hidden fields for form data -->
+    <input type="hidden" id="applied_coupon_code" value="">
+    <input type="hidden" id="applied_coupon_id" value="">
+    <input type="hidden" id="calculated_discount" value="0">
+</div>
+<div class="modal-footer">
+    <p id="loading-pay"></p>
+    <button type="button" class="btn btn-pay" onclick="goPay();"> [course-details-34] <span id="price_pay"> [course-price] </span> [course-details-29] </button>
+</div>
+        </div>
+    </div>
+</div>
+<script>
+$( document ).ready(function() {
+  $(".list-price li").click(function(){
+    $(".list-price li").removeClass("active");
+    var price = $(this).attr("data-price");
+    $(this).addClass("active");
+
+    $("#price_pay").html( price );
+    $("#amount").val( price );
+  });
+});
+
+function openPay(){
+    if($("#user_id").val() == "0" ){
+        location.href = "[lang]/login";
+    }
+    else {
+        // Ensure original price has no strikethrough when modal opens
+        document.getElementById('original_price').style.textDecoration = 'none';
+        document.getElementById('discount_row').style.display = 'none';
+        document.getElementById('final_price').textContent = '[course-price] $';
+        document.getElementById('price_pay').textContent = '[course-price]';
+        document.getElementById('amount').value = '[course-price]';
+        document.getElementById('coupon_code').value = '';
+        document.getElementById('coupon_code').disabled = false;
+        document.getElementById('coupon_message').innerHTML = '';
+        resetCoupon();
+        $("#openPayModal").click();
+    }
+}
+
+function goPay(){
+   $(".btn-pay").css("display","none");
+   courseADD();
+}
+
+function gocheck(){
+    if($("#user_id").val() == "0" ){
+        location.href = "[lang]/login";
+    }else{
+        courseCheck();
+    }
+}
+
+function scrollToDiv() {
+    var targetOffset = $('#course-payment-buttons').offset().top; // Get div's top position
+    var windowHeight = $(window).height(); // Get window height
+    var elementHeight = $('#course-payment-buttons').outerHeight(); // Get element height
+    var scrollToPosition = targetOffset - (windowHeight / 2) + (elementHeight / 2); 
+
+    $('html, body').animate({ scrollTop: scrollToPosition }, 500); // Smooth scroll
+}
+
+function applyCoupon() {
+    const couponCode = document.getElementById('coupon_code').value.trim().toUpperCase();
+    const messageDiv = document.getElementById('coupon_message');
+    const coursePrice = parseFloat(document.getElementById('original_price').textContent);
+    const courseId = document.getElementById('course_id').value;
+    const userId = document.getElementById('user_id').value;
+    
+    if (!couponCode) {
+        showCouponMessage('Please enter a coupon code', 'error');
+        return;
+    }
+    
+    // Show loading
+    showCouponMessage('Validating coupon...', 'info');
+    
+    // Make AJAX request to validate coupon
+    $.ajax({
+        url: 'api/coupon-validate.php',
+        type: 'POST',
+        data: {
+            token: 'REEMSHWKY',
+            coupon_code: couponCode,
+            course_id: courseId,
+            user_id: userId,
+            amount: coursePrice
+        },
+        dataType: 'json',
+        success: function(response) {
+            if (response.success) {
+                // Apply coupon
+                applyCouponSuccess(response);
+                showCouponMessage('✅ ' + response.message, 'success');
+            } else {
+                showCouponMessage('❌ ' + response.message, 'error');
+                resetCoupon();
+            }
+        },
+        error: function() {
+            showCouponMessage('❌ Error validating coupon. Please try again.', 'error');
+            resetCoupon();
+        }
+    });
+}
+
+function showCouponMessage(message, type) {
+    const messageDiv = document.getElementById('coupon_message');
+    let className = '';
+    
+    switch(type) {
+        case 'success':
+            className = 'text-success';
+            break;
+        case 'error':
+            className = 'text-danger';
+            break;
+        case 'info':
+            className = 'text-info';
+            break;
+    }
+    
+    messageDiv.innerHTML = '<div class="' + className + '">' + message + '</div>';
+}
+
+function applyCouponSuccess(response) {
+    // Update hidden fields
+    document.getElementById('applied_coupon_code').value = response.coupon_data.code;
+    document.getElementById('applied_coupon_id').value = response.coupon_data.id;
+    document.getElementById('calculated_discount').value = response.discount_amount;
+    
+    // Show discount row
+    document.getElementById('discount_row').style.display = 'block';
+    
+    // Add strikethrough to original price
+    document.getElementById('original_price').style.textDecoration = 'line-through';
+    
+    // Update discount details
+    const discountText = response.discount_type === 'percentage' 
+        ? `(${response.discount}%)` 
+        : `(Fixed Amount)`;
+    document.getElementById('coupon_details').textContent = discountText;
+    
+    // Update discount amount and badge
+    document.getElementById('discount_amount').textContent = `-${response.discount_amount} $`;
+    const discountBadgeText = response.discount_type === 'percentage' 
+        ? `${response.discount}% OFF` 
+        : `$${response.discount_amount} OFF`;
+    document.getElementById('discount_badge').textContent = discountBadgeText;
+    
+    // Update final price
+    document.getElementById('final_price').textContent = `${response.final_amount} $`;
+    
+    // Update price in payment button
+    document.getElementById('price_pay').textContent = response.final_amount;
+    
+    // Update hidden amount field for payment
+    document.getElementById('amount').value = response.final_amount;
+    
+    // Disable coupon input
+    document.getElementById('coupon_code').disabled = true;
+    
+    // Add remove button
+    const messageDiv = document.getElementById('coupon_message');
+    messageDiv.innerHTML += '<button type="button" class="btn btn-sm btn-outline-secondary mt-2" onclick="removeCoupon()">Remove Coupon</button>';
+}
+
+function removeCoupon() {
+    // Reset all coupon-related fields
+    resetCoupon();
+    
+    // Hide discount row
+    document.getElementById('discount_row').style.display = 'none';
+    
+    // Remove strikethrough from original price
+    document.getElementById('original_price').style.textDecoration = 'none';
+    
+    // Reset prices
+    const originalPrice = '[course-price]'; // Replace with actual course price variable if dynamic
+    document.getElementById('original_price').textContent = `${originalPrice} $`;
+    document.getElementById('final_price').textContent = `${originalPrice} $`;
+    document.getElementById('price_pay').textContent = originalPrice;
+    
+    // Reset hidden amount field to original price
+    document.getElementById('amount').value = originalPrice;
+    
+    // Enable coupon input
+    document.getElementById('coupon_code').disabled = false;
+    document.getElementById('coupon_code').value = '';
+    
+    // Clear message
+    document.getElementById('coupon_message').innerHTML = '';
+}
+
+function resetCoupon() {
+    document.getElementById('applied_coupon_code').value = '';
+    document.getElementById('applied_coupon_id').value = '';
+    document.getElementById('calculated_discount').value = '0';
+}
+</script>
+
+<script>
+  var videoPlayer = null;
+  var staticBackdrop = document.getElementById('staticBackdrop');
+
+  staticBackdrop.addEventListener('show.bs.modal', function(event) {
+    // Dispose any previous instance
+    if(videoPlayer) {
+      videoPlayer.dispose();
+      videoPlayer = null;
+    }
+
+    var button      = event.relatedTarget;
+    var lessonName  = button.getAttribute('data-lesson-name');
+    var lessonVideo = button.getAttribute('data-bs-video'); // Now this must be the proper Cloudflare endpoint URL
+    var lessonPaid  = button.getAttribute('data-bs-paid');
+    var lessonId    = button.getAttribute('data-bs-lesson-id');
+    document.getElementById("lesson_id").value = lessonId;
+
+    var modalTitle = staticBackdrop.querySelector('.modal-title');
+    var modalBody  = staticBackdrop.querySelector('.modal-body');
+
+    modalTitle.textContent = lessonName;
+//width="500" 
+//height="275"
+    if (lessonPaid === "0") {
+      // Create the Video.js player HTML using <video-js>
+      let htmlVideo = `
+        <video-js
+          id="vid1"
+          controls
+          preload="auto"
+          data-setup='{"fluid": true}'
+          crossorigin="anonymous">
+          <source src="${lessonVideo}" type="application/x-mpegURL">
+        </video-js>
+      `;
+      modalBody.innerHTML = htmlVideo;
+
+      // Initialize Video.js
+      videoPlayer = videojs('vid1');
+      
+      // Optional: Add an event listener on video end
+      videoPlayer.on('ended', function() {
+          finishedVideo();
+      });
+    } else {
+      modalBody.innerHTML = '<p class="not-allow"><img src="img/warning.svg" /> [course-details-17]</p>';
+    }
+  });
+
+  staticBackdrop.addEventListener('hidden.bs.modal', function () {
+    if(videoPlayer) {
+      videoPlayer.dispose();
+      videoPlayer = null;
+    }
+  });
+
+  function finishedVideo() {
+    // Your code to handle finished video playback
+    lessonADD();
+  }
+</script>
+
+
+
+
+ <br />
+ <br />
+ <br />
+ <br />
+ <br /><style>
+.page-title-bar {
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+    margin-top: 20px !important;
+    margin-bottom: 20px !important;
+}
+</style>

@@ -1,0 +1,85 @@
+
+<script>
+$( document ).ready(function() {
+
+  let old_is_agree = $("#old_is_agree").val();
+  if(old_is_agree == "1"){
+    $( ".switch" ).click();
+    $("#is_agree").val("1");
+  }
+  $( ".switch" ).on( "change", function() {
+    let is_agree = $("#is_agree").val();
+    if(is_agree == "1") { 
+     $("#is_agree").prop('checked' , ""); 
+     $("#is_agree").val('0'); 
+    }
+    else {
+     $("#is_agree").prop('checked' , "checked"); 
+     $("#is_agree").val('1'); 
+    }
+  });
+
+});
+</script>
+<div class="col-md-12">
+      <div class="card mb-4">
+          <h5 class="card-header row">
+            <div class="col-md-10"> <span>  [rating-edit-1]</span><a  class="menu_back" style="display: none;"><i class='bx bx-chevron-left'  class="arrow-back"></i></a></div>
+            <div class="col-md-2 cell-left">
+              <a href="javascript:void(0);" onclick="goBack();" class="btn btn-back btn-sm">[rating-edit-2]</a>
+            </div>
+          </h5>
+      <div class="card-body">
+        <form class="form row" action="[language]/[pagename]" onsubmit="return validate();" method="post" enctype="multipart/form-data">
+        <input type="hidden" id="id" name="id" value="[request_id]" /> 
+        <hr />
+
+        <div class="col-md-8">
+          <div>
+            <b> [rating-edit-3] </b>
+            <select name="users">[html_users]</select>
+          </div>
+        </div>
+
+        <div class="col-md-8">
+          <div >
+            <b> [rating-edit-4] </b>
+            <select name="courses">[html_courses]</select>
+          </div>
+        </div>
+
+        <div class="col-md-8">
+          <b>  [rating-edit-5] </b>
+          <select id="rating" name="rating">
+          [html_rating]
+          </select>
+        </div>
+        
+        
+        <div class="col-md-8">
+          <b>  [rating-edit-6] </b>
+          <textarea id="commnet" name="comment"> [comment] </textarea>
+        </div>
+
+
+        <div class="col-md-6">
+          <input type="hidden"   id="old_is_agree" name="old_is_agree"  value="[old_is_agree]" />
+          <b class="label-small" style="width: 50% !important; margin-bottom: 0px !important;     margin-left: 20px;">[rating-edit-12] </b>  
+          <label class="switch" style="float:left !important; top:20px; margin-bottom: 52px;"> 
+            <input type="checkbox" id="is_agree" name="is_agree" value="0" />
+            <span class="slider round"></span>
+          </label>
+        </div>
+        
+        <hr />
+        <div class="row justify-content-md-center">
+          <p id="msg">[msg]</p>
+          <div class="col-md-2">
+            <input type="submit" value="[rating-edit-7]"    class="btn btn-primary btn-1"  name="save" />
+            <input type="hidden" value="save"     name="saverequest" />
+          </div>
+        </div>
+        </form>
+      </div>
+      </div>
+      </div>

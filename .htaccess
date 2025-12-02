@@ -1,0 +1,35 @@
+RewriteEngine On
+# Redirect HTTP to HTTPS and www to non-www
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\.wafeeq\.com [NC]
+RewriteRule ^(.*)$ https://wafeeq.com/$1 [L,R=301]
+<IfModule mod_rewrite.c>
+php_value post_max_size 2000M
+php_value upload_max_filesize 2500M
+php_value max_execution_time 6000000
+php_value max_input_time 6000000
+php_value memory_limit 2500M
+php_flag display_startup_errors on
+php_flag display_errors on
+php_flag html_errors on
+php_flag log_errors on
+php_value error_log "error_log.txt"
+php_value log_errors_max_len 0
+php_flag ignore_repeated_errors off
+php_flag ignore_repeated_source off
+php_flag report_memleaks on
+php_flag track_errors on
+php_value docref_root 0
+php_value docref_ext 0
+RewriteEngine On
+	RewriteBase /
+	RewriteCond %{REQUEST_FILENAME} !-f
+	RewriteCond %{REQUEST_FILENAME} !-d
+	#RewriteCond %{REQUEST_URI} !^/[0-9]+\..+\.cpaneldcv$
+	#RewriteCond %{REQUEST_URI} !^/\.well-known/pki-validation/[A-F0-9]{32}\.txt(?:\ Comodo\ DCV)?$
+	RewriteRule ^/?(.*)$ index.php?url=$1 [L,QSA]
+	RewriteCond %{HTTP_USER_AGENT} libwww-perl.* 
+    RewriteRule .* ? [F,L]
+    # Set XSS Protection header
+    Header set X-XSS-Protection "1; mode=block"	
+</IfModule>

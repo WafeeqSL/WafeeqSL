@@ -1,0 +1,70 @@
+<div class="col-md-12">
+      <div class="card mb-4">
+          <h5 class="card-header row">
+            <div class="col-md-10"> <span> [home-banner-add-1] </span><a  class="menu_back" style="display: none;"><i class='bx bx-chevron-left'  class="arrow-back"></i></a></div>
+        
+          </h5>
+      <div class="card-body">
+        <form class="form row" action="[language]/[pagename]" onsubmit="return validate();" method="post" enctype="multipart/form-data">
+        <hr />
+
+        <div class="col-md-6">
+          <b>  [home-banner-add-2] [required_class]</b>  
+          <input type="text"   id="heading" name="heading_en" data-require="true" data-send="true" value="[heading_en]" />
+        </div>
+
+        <div class="col-md-6">
+          <b>  [home-banner-add-6]  [required_class]</b>  
+          <input type="text"   id="heading_ar" name="heading_ar"  data-require="true" data-send="true" value="[heading_ar]" />
+        </div>
+
+        <div class="col-md-6">
+          <b> [home-banner-add-3] [required_class]</b>  
+          <input type="text"   id="sub_heading_en" name="sub_heading_en" data-require="true" data-send="true" value="[sub_heading_en]"  />
+        </div>
+
+        <div class="col-md-6">
+          <b>  [home-banner-add-7]  [required_class]</b>  
+          <input type="text"   id="sub_heading_ar" name="sub_heading_ar"  data-require="true" data-send="true" value="[sub_heading_ar]" />
+        </div>
+
+        <div class="col-md-6">
+          <b>  [home-banner-add-4]  [required_class]</b>  
+          <textarea id="description_en" name="description_en" data-require="true" data-send="true" >[description_en]</textarea>
+        </div>
+
+        <div class="col-md-6">
+          <b>  [home-banner-add-8]  [required_class]</b>  
+          <textarea id="description_ar" name="description_ar" data-require="true" data-send="true" >[description_ar]</textarea>
+        </div>
+
+        <div class="col-md-6">
+          <b>  [home-banner-add-5]  </b>  
+          <input type="file"   id="image_en" name="image_en"  data-require="true" data-send="true"  placeholder="الموبيل" />
+          
+          <img src="[image_en]" width="200px" class="mt-3"/>
+        </div>
+
+        <div class="col-md-6">
+          <b>   [home-banner-add-9]  [required_class]</b>  
+          <input type="file"   id="image_ar" name="image_ar"  data-require="true" data-send="true"  placeholder="البريد الالكتروني" />
+          <img src="[image_ar]" width="200px" class="mt-3"/>
+        </div>
+
+   
+
+        <hr />
+
+
+        <div class="row justify-content-md-center">
+        <p id="msg">[msg]</p>
+          <div class="col-md-2">
+          <input type="submit" value="[home-banner-add-10]"    class="btn btn-primary btn-1"    name="save" />
+          <input type="hidden" value="save"   name="saverequest" />
+          </div>
+        </div>
+        </form>
+      </div>
+      </div>
+      </div>
+

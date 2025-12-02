@@ -1,0 +1,60 @@
+<style>
+body{
+    direction:ltr !important;
+}
+#zmmtg-root
+{
+direction: ltr !important;
+}
+.page-footer{
+    width:100% !important;
+}
+.preview-new-flow{
+    margin-top:100px;
+}
+.form-inline{
+    margin-top: 0.5rem !important;
+}
+
+.navbar-collapse {
+  max-height: fit-content !important;
+}
+
+</style>
+<input type="hidden" id="url_meeting"       value="[url-meeting]" />
+<input type="hidden" id="url_meeting_index" value="[url-meeting-index]" />
+
+<script src="https://source.zoom.us/3.6.0/lib/vendor/react.min.js"></script>
+<script src="https://source.zoom.us/3.6.0/lib/vendor/react-dom.min.js"></script>
+<script src="https://source.zoom.us/3.6.0/lib/vendor/redux.min.js"></script>
+<script src="https://source.zoom.us/3.6.0/lib/vendor/redux-thunk.min.js"></script>
+<script src="https://source.zoom.us/3.6.0/lib/vendor/lodash.min.js"></script>
+<script src="https://source.zoom.us/3.6.0/zoom-meeting-3.6.0.min.js"></script>
+<script src="js/zoom/tool.js"></script>
+<script src="js/zoom/vconsole.min.js"></script>
+<script src="js/zoom/meeting.js"></script>
+
+
+
+<script>
+setTimeout(LoadFooter, 4000);
+
+function LoadFooter(){
+    var txt         = $("footer").html();
+    let code_html   = '';
+    code_html       += '<style>footer{background-color:#f8f8f8;padding:40px 0 0}footer .item{text-align:center;margin-top:30px;margin-bottom:50px}footer .item h2{font-size:20px}footer .item img{width:40px;margin-bottom:10px}footer .col-md-2{text-align:right}footer .item p{direction:ltr;color:#888;font-size:12px;margin-top:10px;line-height:22px}footer .footer-down{background-color:#fff;padding:20px 0}footer .footer-down .logo{width:100px}footer .footer-down ul{display:inline-block;margin:0;text-align:center;padding:0}footer .footer-down ul li{display:inline-block;font-size:12px}footer .footer-down ul li a{color:#888;margin-left:10px;margin-right:10px}footer .footer-down ul li:nth-child(2) a,footer .footer-down ul li:nth-child(3) a{color:#515151}footer .footer-down ul li img{width:19px}footer .footer-down .social-icons ul li a{margin:0 4px}</style>';
+    code_html       += '<footer>' + txt + '</footer>';
+    
+    $(".page-footer").html (  code_html);
+//alert("ss");
+}
+   
+</script>
+<style>
+.page-title-bar {
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+    margin-top: 20px !important;
+    margin-bottom: 20px !important;
+}
+</style>

@@ -1,0 +1,10 @@
+[21-Feb-2025 12:39:09 America/Boise] PHP Warning:  Attempt to read property "image" on null in /home1/gcizctmy/public_html/dashboard/api/ajax-student-view-courseid.php on line 27
+[21-Feb-2025 12:39:09 America/Boise] PHP Warning:  Attempt to read property "name" on null in /home1/gcizctmy/public_html/dashboard/api/ajax-student-view-courseid.php on line 28
+[21-Feb-2025 12:39:09 America/Boise] PHP Warning:  Attempt to read property "lastname" on null in /home1/gcizctmy/public_html/dashboard/api/ajax-student-view-courseid.php on line 28
+[21-Feb-2025 12:39:09 America/Boise] PHP Warning:  Attempt to read property "email" on null in /home1/gcizctmy/public_html/dashboard/api/ajax-student-view-courseid.php on line 29
+[21-Feb-2025 12:39:09 America/Boise] PHP Warning:  Attempt to read property "mobile" on null in /home1/gcizctmy/public_html/dashboard/api/ajax-student-view-courseid.php on line 30
+[21-Feb-2025 12:45:43 America/Boise] PHP Warning:  Attempt to read property "image" on null in /home1/gcizctmy/public_html/dashboard/api/ajax-student-view-courseid.php on line 27
+[21-Feb-2025 12:45:43 America/Boise] PHP Warning:  Attempt to read property "name" on null in /home1/gcizctmy/public_html/dashboard/api/ajax-student-view-courseid.php on line 28
+[21-Feb-2025 12:45:43 America/Boise] PHP Warning:  Attempt to read property "lastname" on null in /home1/gcizctmy/public_html/dashboard/api/ajax-student-view-courseid.php on line 28
+[21-Feb-2025 12:45:43 America/Boise] PHP Warning:  Attempt to read property "email" on null in /home1/gcizctmy/public_html/dashboard/api/ajax-student-view-courseid.php on line 29
+[21-Feb-2025 12:45:43 America/Boise] PHP Warning:  Attempt to read property "mobile" on null in /home1/gcizctmy/public_html/dashboard/api/ajax-student-view-courseid.php on line 30

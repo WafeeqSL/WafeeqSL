@@ -1,0 +1,159 @@
+<section class="hidden-section scroll-con-sec bot-element">
+<div class="container">
+
+    <div class="row">
+      <div class="section-title fl-wrap">
+        <h3> [lessons-edit-3] </h3>
+        <p>  [lessons-edit-4] </p>
+      </div>
+    </div>
+
+  <form class="form row" action="[language]/[pagename]" onsubmit="return validate();" method="post" enctype="multipart/form-data">
+    <div class="col-md-11 col-sm-11 shadow-reset bg-card">
+      <div class="main-about fl-wrap Forms">
+      <div class="row">
+        <input type="hidden" id="id" name="id" value="[request_id]" /> 
+
+        <div class="col-md-6">
+           <b>[lessons-edit-5]</b>
+          <input type="text"   id="name_en" name="name_en" data-require="true" data-send="true"  placeholder="[lessons-edit-14]" value="[name_en]" />
+        </div>
+        <div class="col-md-6">
+          <b>[lessons-edit-6]</b>
+          <input type="text"   id="name_ar" name="name_ar"  data-require="true" data-send="true"  placeholder="[lessons-edit-15]" value="[name_ar]" />
+        </div>
+
+        <div class="col-md-6">
+          <b>[lessons-edit-7]</b>
+          <select id="courses" name="courses">[html_courses]</select>
+        </div>
+
+        <div class="col-md-6" style="margin-top:34px;"> 
+          <b>[lessons-edit-16]</b>
+          <a  href="javascript:void(0);" class="btn-upload" onclick="OpenUploadimage();">[lessons-edit-17]</a>
+          <input type="file" id="image" name="image[]" onchange="loadImage(event);"  multiple class="hidden" />
+          <div id="output-image"></div>
+          <input type="text"   id="old_image"  data-send="true"  placeholder="" value="" style="display: none;"/>
+        </div>
+      </div>
+      <div class="row">
+       
+        <div class="col-md-6">
+          <b>[lessons-edit-8]</b>
+          <input type="file"  class="fileInp" id="fileInp"  onchange="getFile(event)"
+          />
+          <input type="text" id="url" name="url" value="[video]" style="display:none;"/>
+          <div id="ViewVedio">[video_view_html]</div>
+          <span class="fileText"></span>
+          <div id="files"></div>
+          
+
+          <div class="bar">
+              <div class="progress" style="background-color: #FFF; width: 1px; height: 2px;"></div>
+          </div>
+          <div class="uploadPercentage"></div>
+        </div>
+
+        <div class="col-md-6">
+          <b>[lessons-edit-9]</b>
+          <input type="text"   id="duration" name="duration"  data-require="true" data-send="true"  value="[duration]" placeholder="يكتب هنا مده الفيديو مثال 02:00" />
+        </div>
+
+        <div class="col-md-6">
+          <b class="label-small">[lessons-edit-18]</b>
+          <label class="switch">
+            <input type="checkbox" id="is_active" name="is_active" value="1" />
+            <span class="slider round"></span>
+          </label>
+        </div>
+        <hr />
+
+        <div class="col-lg-6 justify-content-md-center"><p>[msg]</p></div>
+
+        <div class="col-md-12 justify-content-md-center">
+          <div class="col-md-10">
+            <input type="button" onclick="uploadImage();"     value="[lessons-edit-11]"        class="btn btn-primary btn-1" />
+            <input type="submit" id="submit-btn" value="حفظ"  class="btn btn-primary btn-1"    name="save" style="display:none !important;" />
+            
+            <input type="hidden" value="save"     name="saverequest" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </form>
+<br />
+<br />
+<br />
+
+</div>
+</section>
+
+<script src="https://www.gstatic.com/firebasejs/8.5.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.5.0/firebase-storage.js"></script>
+
+<script>
+
+
+  var fileText  = document.querySelector(".fileText");
+  var uploadPercentage  = document.querySelector(".uploadPercentage");
+  var progress  = document.querySelector(".progress");
+  var fileItem  = "";
+  var fileName  = "";
+  var percentVal;
+
+  function getFile(e){
+  fileItem = e.target.files[0];
+  fileName = fileItem.name;
+  fileText.innerHTML = fileName;
+  }
+
+async function uploadImage() {
+    const buttonElement = event.target;
+    const originalText = buttonElement.value;
+    buttonElement.disabled = true;
+
+    if (!fileItem) {
+        $("#submit-btn").click();
+        buttonElement.disabled = false;
+        return false;
+    }
+
+    // Use your proxy endpoint instead
+    const proxyEndpoint = 'https://wafeeq.com/includes/upload-proxy.php';
+
+    const formData = new FormData();
+    formData.append('file', fileItem);
+
+    const xhr = new XMLHttpRequest();
+    
+    xhr.upload.onprogress = (event) => {
+        if (event.lengthComputable) {
+            const percentVal = Math.round((event.loaded / event.total) * 100);
+            buttonElement.value = `${percentVal}%`;
+        }
+    };
+
+    xhr.onload = () => {
+        if (xhr.status >= 200 && xhr.status < 300) {
+            const response = JSON.parse(xhr.response);
+            $("#url").val(response.result.uid);
+            $("#submit-btn").click();
+        } else {
+            console.error("Upload failed:", xhr.responseText);
+        }
+        buttonElement.disabled = false;
+        buttonElement.value = originalText;
+    };
+
+    xhr.onerror = () => {
+        console.error("Upload failed");
+        buttonElement.disabled = false;
+        buttonElement.value = originalText;
+    };
+
+    xhr.open("POST", proxyEndpoint, true);
+    xhr.send(formData);
+}
+
+</script>

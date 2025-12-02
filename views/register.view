@@ -1,0 +1,285 @@
+
+<br />
+<br />
+<br />
+<br />
+<br />
+
+<script src="https://www.gstatic.com/firebasejs/8.5.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.5.0/firebase-auth.js"></script>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyDqaf0XdsI_DXpELr53WCcgqDzVSRiojVE",
+  authDomain        : "wafeeq-ebab9.firebaseapp.com",
+  projectId         : "wafeeq-ebab9",
+  storageBucket     : "wafeeq-ebab9.appspot.com",
+  messagingSenderId : "901099847507",
+  appId             : "1:901099847507:web:430bfefed87a9133e7eba6",
+  measurementId: "G-58LKY93MKY"
+};
+
+firebase.initializeApp(firebaseConfig);
+var provider = new firebase.auth.TwitterAuthProvider();
+firebase.auth().languageCode = 'it';
+provider.setCustomParameters({
+  'lang': 'en'
+});
+
+function signInWithTwitter() {
+    firebase.auth().signInWithPopup(provider)
+        .then((result) => {
+            // User signed in successfully
+            const user = result.user;
+            console.log('User:', user);
+            document.getElementById("twitter_auth_id").value    = user.uid;
+            document.getElementById("twitter_given_name").value  = user.displayName;
+            document.getElementById("twitter_email").value      = user.email;
+            document.getElementById("twitter_photoURL").value   = user.photoURL;
+            /*
+            alert(user.uid);
+            alert(user.displayName);
+            alert(document.getElementById("twitter_email").value );
+            alert(user.photoURL);
+            alert('Signed in successfully!');
+            */
+            $("#save_twitter").click();
+        })
+        .catch((error) => {
+            // Handle errors here
+            console.error('Error during sign-in:', error.message);
+            alert('Failed to sign in. Please try again.');
+        });
+}
+
+</script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script>
+
+
+   function decodeJwtResponse(token) {
+    var base64Url = token.split(".")[1];
+    var base64 = base64Url.replace(/-/g, "+").replace(/_/g, "/");
+    var jsonPayload = decodeURIComponent(
+      atob(base64)
+        .split("")
+        .map(function (c) {
+          return "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2);
+        })
+        .join("")
+    );
+
+    return JSON.parse(jsonPayload);
+   }
+
+    function handleCredentialResponse(response) {
+     //alert(response.credential);
+     const responsePayload = decodeJwtResponse(response.credential);
+
+     console.log("ID: "             + responsePayload.sub);
+        console.log('Full Name: '      + responsePayload.name);
+        console.log('Given Name: '     + responsePayload.given_name);
+        console.log('Family Name: '    + responsePayload.family_name);
+        console.log("Image URL: "      + responsePayload.picture);
+        console.log("Email: "          + responsePayload.email);
+        
+        const firstName = responsePayload.given_name || responsePayload.name || responsePayload.email.split('@')[0] || 'User';
+    	const cleanName = firstName.trim();
+    
+        document.getElementById("given_name").value     =  responsePayload.cleanName;
+        document.getElementById("auth_id").value        =  responsePayload.sub;
+        document.getElementById("gmail_email").value    =  responsePayload.email;
+        document.getElementById("gmail_profile").value    =  responsePayload.picture;
+        document.getElementById("save_gmail").click();
+
+        /*
+        let profileHTML = '<h3>Welcome '+responsePayload.given_name+'! <a href="javascript:void(0);" onclick="signOut('+responsePayload.sub+');">Sign out</a></h3>';
+        profileHTML += '<img src="' + responsePayload.picture + '"/><p><b>Auth ID: </b>'+responsePayload.sub+'</p><p><b>Name: </b>'+responsePayload.name+'</p><p><b>Email: </b>'+responsePayload.email+'</p>';
+        document.getElementsByClassName("pro-data")[0].innerHTML = profileHTML;
+        //document.querySelector("#btnWrap").classList.add("hidden");
+        document.querySelector(".pro-data").classList.remove("hidden");
+        */
+    }
+    
+function signOut(authID) {
+    document.getElementsByClassName("pro-data")[0].innerHTML = '';
+    document.querySelector("#btnWrap").classList.remove("hidden");
+    document.querySelector(".pro-data").classList.add("hidden");
+}
+        
+</script>
+<form  method="post" action="[lang]/login" style="display:none;">
+    <input type="text"    id="given_name"    name="given_name" />
+    <input type="text"    id="auth_id"       name="auth_id" />
+    <input type="text"    id="gmail_email"   name="gmail_email" />
+    <input type="text"    id="gmail_profile" name="gmail_profile" />
+
+    <input type="submit" name="save_gmail"    id="save_gmail"  class="btn btn-primary" value="SAVE GMAIL" />
+    <input type="hidden" name="login_gmail"   value="save_gmail" />
+</form>
+
+<form  method="post" action="[lang]/login" style="display:none;">
+    <input type="text"      id="twitter_given_name"      name="twitter_given_name"  />
+    <input type="text"      id="twitter_auth_id"         name="twitter_auth_id"     />
+    <input type="text"      id="twitter_email"           name="twitter_email"       />
+    <input type="text"      id="twitter_photoURL"        name="twitter_photoURL" />
+    <input type="submit"    name="save_twitter"          id="save_twitter"  class="btn btn-primary" value="SAVE TWITTER" />
+    <input type="hidden"    name="login_twitter"         value="save_twitter" />
+</form>
+
+<section class="container">
+<div class="row d-flex justify-content-center">
+<div class="col-md-6 align-items-center">
+    <form class="form login" method="post" action="[lang]/[pagename]">
+        <h3>[register-1]</h3>
+        <p>[register-12]</p>
+
+        <div id="buttonDiv"></div>
+
+        <div id="g_id_onload"
+            data-client_id="150273262455-bd45mpqouk0lp5fisjdc1ig6aiie05r3.apps.googleusercontent.com"
+            data-context="signin"
+            data-ux_mode="popup"
+            data-callback="handleCredentialResponse"
+            data-auto_prompt="true">
+        </div>
+
+        <div class="g_id_signin"
+            data-type="standard"
+            data-shape="rectangular"
+            data-theme="outline"
+            data-text="signin_with"
+            data-size="large"
+            data-logo_alignment="left">
+        </div>
+
+        <a onclick="signInWithTwitter()" class="btn-twitter"> <img src="img/twitter-blue.svg" /> [register-25]</a>
+
+        <div class="pro-data hidden"></div>
+
+        <div class="break-line" > <span> [register-22] </span> </div>
+
+        <div class="form-field">
+            <label for="name">[register-2]<span class="required">*</span></label>
+            <input type="text" name="name" id="name" placeholder="[register-3]" autocomplete="name" data-require="true" data-send="true" />
+        </div>
+
+        <div class="form-field">
+            <label for="lastname">[register-23]<span class="required">*</span></label>
+            <input type="text" name="lastname" id="lastname" placeholder="[register-24]" autocomplete="name" data-require="true" data-send="true" />
+        </div>
+
+        <div class="form-field">
+            <label for="email"> [register-4] &nbsp;<span class="required">*</span></label>
+            <input type="email" name="email" id="email" placeholder="[register-5]" autocomplete="email" data-require="true" data-send="true" />
+        </div>
+
+        <div class="form-field">
+            <label for="password"> [register-6] &nbsp;<span class="required">*</span></label>
+            <input type="password" name="password" id="password" placeholder="[register-7]" autocomplete="password" data-require="true" data-send="true" />
+        </div>
+		
+		<p>
+            <input type="submit" name="save" class="btn btn-primary" value="[register-8]" /> <!-- onclick="saveData();" -->
+            <input type="hidden" name="register" value="save" />
+        </p>
+
+        <p id="loading">[msg]</p>
+	</form>
+
+    <br/>
+    <br/>
+    <br/>
+    <p style="text-align: center;">[register-10] <a href="[lang]/login"> <b> [register-11] </b> </a></p>
+</div>
+</div>
+
+</section>
+
+<br />
+<br />
+<br />
+<br />
+
+<script>
+function saveData(){
+    var page_msg        = arr_message.users;
+    var loading_html    = document.getElementById("loading");
+    loading.innerHTML   = drw_LoadingDIV();
+
+    var inputs_text = $("input,text,select");
+    var check_valid  = true;
+    inputs_text.each(function() {
+       data_k = $(this).attr("data-require");
+       if(data_k == "true" && check_valid == true){
+        check_valid = IsNullText( $(this).attr("id") , div_HTMLLoad , page_msg["err_"+$(this).attr("id") ] );
+       }
+    });
+
+    var form_data = new FormData();
+    form_data.append('token', 		    token.getToken());
+    $("input,textarea,select").each(function() {
+        data_k = $(this).attr("data-send");
+        if( data_k == "true" ){
+            console.log ( "'" + $(this).attr("id") + "'", 	    $(this).val() );
+            form_data.append($(this).attr("id"), 	    $(this).val() );
+        }
+    });
+    div_HTMLLoad.innerHTML = fun_LoadingDIV();
+    $.ajax({
+        url: url.setContact(),
+        type: "POST",
+        data: form_data,
+        contentType:false,
+        cache:false,
+        processData:false,
+        success: function (data) {
+
+            var objdata = JSON.parse(data);
+            objmsg  = objdata.message;
+            objdata = objdata.data;
+
+                if (objmsg == "success") {
+                    div_HTMLLoad.innerHTML = "<div class='p_agree'>"+ page_msg.success_add +"</div>";
+                     
+                } else if (objmsg === "ERR00000002") {
+                    div_HTMLLoad.innerHTML = "<p class='p_err'>" + arr_message.token.ERR00000002 + "</p>";
+                } else if (objmsg == 'ERR00000003') {
+                    div_HTMLLoad.innerHTML = "<p class='p_err'>" + arr_message.token.ERR00000003 + "</p>";
+                } else if (objmsg == 'ERR00000009') {
+                    div_HTMLLoad.innerHTML = "<p class='p_err'>" + page.errPhoneExists   + "</p>";
+                } else if (objmsg == 'ERR00000006' || objmsg == 'ERR00000008') {
+                    div_HTMLLoad.innerHTML = "<p class='p_err'>" + page.errAccountNotActive + "</p>";
+                } else if (objmsg == 'ERR00000013') {
+                    div_HTMLLoad.innerHTML = "<p class='p_err'>" + page.errInsertData + "</p>";
+                } else if (objmsg == 'ERR00000007') {
+                    div_HTMLLoad.innerHTML = "<p class='p_err'>" + page.errEmailExists + "</p>";
+                } else if (objmsg == 'ERR00000010') {
+                    div_HTMLLoad.innerHTML = "<p class='p_err'>" + page.errGmailExists + "</p>";
+                   
+                } else if (objmsg == 'ERR00000011') {
+                    div_HTMLLoad.innerHTML = "<p class='p_err'>" + page.errTwitterNotVerify + "</p>";
+                   
+                } else if (objmsg == 'ERR00000012') {
+                    div_HTMLLoad.innerHTML = "<p class='p_err'>" + page.errAppleExists + "</p>";
+                    
+                } else {
+                    div_HTMLLoad.innerHTML = "<p class='p_err'>" + sarr_message.general.err + "</p>";
+                }
+        },
+        error: function (xhr, textStatus, errorMessage) {
+           
+            HTMLLoad.innerHTML = "<p class='p_err'>" + arr_message.general.err + "</p>";
+        }
+    });
+}
+</script><style>
+.page-title-bar {
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+    margin-top: 20px !important;
+    margin-bottom: 20px !important;
+}
+</style>

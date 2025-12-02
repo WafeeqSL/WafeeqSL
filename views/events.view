@@ -1,0 +1,49 @@
+<div class="page-title-bar page-title-bar-01">
+	<div class="page-title-bar-inner">
+		
+        <div class="container">
+            <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item tool"   data-file-ar="home-ar.gif" data-file-en="home-en.gif"><a href="[lang]/home">[events-1]</a></li>
+                <li class="breadcrumb-item active" aria-current="page">[events-2]</li>
+            </ol>
+            </nav>
+        </div>
+
+		<div class="container">
+			<div class="row row-xs-center">
+				<div class="col-md-12">
+					<div class="page-title-bar-heading">
+				        <h1 class="heading"> [events-3] </h1>			
+                    </div>
+				</div>
+			</div>
+		</div>
+
+	</div>
+</div>
+
+
+<section class="container">
+<div class="row">
+    <div class="p-archive">
+        [events-4] <span class="count">[count_event]</span> [events-5]
+    </div>
+</div>
+
+    <div class="row qual-height-row d-flex flex-wrap">
+        [html_]
+    </div>
+</section>
+
+<br />
+<br />
+<br />
+<br /><style>
+.page-title-bar {
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+    margin-top: 20px !important;
+    margin-bottom: 20px !important;
+}
+</style>

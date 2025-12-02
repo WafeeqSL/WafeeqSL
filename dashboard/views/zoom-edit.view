@@ -1,0 +1,42 @@
+<div class="col-md-12">
+      <div class="card mb-4">
+          <h5 class="card-header row">
+            <div class="col-md-10"> <span>[zoom-edit-1] </span><a  class="menu_back" style="display: none;"><i class='bx bx-chevron-left'  class="arrow-back"></i></a></div>
+            <div class="col-md-2 cell-left">
+              <a href="javascript:void(0);" onclick="goBack();" class="btn btn-back btn-sm">[zoom-edit-2]</a>
+            </div>
+          </h5>
+      <div class="card-body">
+        <form class="form row" action="[language]/[pagename]" onsubmit="return validate();" method="post" enctype="multipart/form-data">
+          <hr />
+        <div class="col-md-6">
+          <b>    [zoom-edit-3] </b>
+          <input type="text" id="name_en" name="name_en" data-require="true" data-send="true"  placeholder="الاسم بالانجليزي" value="[name_en]" />
+        </div>
+        <div class="col-md-6">
+         <b>   [zoom-edit-4] </b>
+         <input type="text" id="name_ar" name="name_ar"  data-require="true" data-send="true"  placeholder="الاسم بالعربي" value="[name_ar]"/>
+
+        </div>
+        <div class="col-md-6">
+          <b>   [zoom-edit-5] </b>
+          <input type="text"   id="metting_id" name="metting_id" data-require="true" data-send="true"  placeholder="Metting Number" value="[metting_id]" style="direction:ltr; text-align:right;" />
+        </div>
+        <div class="col-md-6">
+          <b>   [zoom-edit-6] </b>
+         <input type="text"   id="metting_password" name="metting_password" data-require="true" data-send="true"  placeholder="Metting Password" value="[metting_password]" style="direction:ltr; text-align:right;" />
+        </div>
+        
+        <hr />
+        <div class="row justify-content-md-center">
+        <p id="msg">[msg]</p>
+          <div class="col-md-2">
+          
+          <input type="submit" value="[zoom-edit-7]"    class="btn btn-primary btn-1"    name="save" />
+          <input type="hidden" value="save"   name="saverequest" />
+          </div>
+        </div>
+        </form>
+      </div>
+      </div>
+      </div>

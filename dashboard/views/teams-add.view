@@ -1,0 +1,136 @@
+<div class="col-md-12">
+      <div class="card mb-4">
+          <h5 class="card-header row">
+            <div class="col-md-10"> <span> [teams-add-1] </span><a  class="menu_back" style="display: none;"><i class='bx bx-chevron-left'  class="arrow-back"></i></a></div>
+            <div class="col-md-2 cell-left">
+              <a href="javascript:void(0);" onclick="goBack();" class="btn btn-back btn-sm">[teams-add-2]</a>
+            </div>
+          </h5>
+      <div class="card-body">
+        <form class="form row" action="[language]/[pagename]" onsubmit="return validate();" method="post" enctype="multipart/form-data">
+        <hr />
+
+        <div class="col-md-6">
+          <b>  [teams-add-3] [required_class]</b>  
+          <input type="text"   id="name_en" name="name_en" data-require="true" data-send="true"  />
+        </div>
+
+        <div class="col-md-6">
+          <b>  [teams-add-4]  [required_class]</b>  
+          <input type="text"   id="name_ar" name="name_ar"  data-require="true" data-send="true"  />
+        </div>
+
+        <div class="col-md-6">
+          <b> [teams-add-5] [required_class]</b>  
+          <input type="text"   id="job_en" name="job_en" data-require="true" data-send="true"   />
+        </div>
+
+        <div class="col-md-6">
+          <b>  [teams-add-6]  [required_class]</b>  
+          <input type="text"   id="job_ar" name="job_ar"  data-require="true" data-send="true"  />
+        </div>
+
+        <div class="col-md-6">
+          <b>  [teams-add-7]  [required_class]</b>  
+          <textarea id="brief_en" name="brief_en" data-require="true" data-send="true" ></textarea>
+        </div>
+
+        <div class="col-md-6">
+          <b>  [teams-add-8]  [required_class]</b>  
+          <textarea id="brief_ar" name="brief_ar" data-require="true" data-send="true" ></textarea>
+        </div>
+
+        <div class="col-md-6">
+          <b>  [teams-add-9]  </b>  
+          <input type="text"   id="mobile" name="mobile"  data-require="true" data-send="true"  placeholder="الموبيل" />
+        </div>
+
+        <div class="col-md-6">
+          <b>   [teams-add-12]  [required_class]</b>  
+          <input type="text"   id="email" name="email"  data-require="true" data-send="true"  placeholder="البريد الالكتروني" />
+        </div>
+
+        <div class="col-md-6">
+          <b><span class="en">Password</span><span class="ar">كلمة المرور</span> [required_class]</b>  
+          <input type="password" id="password" name="password" data-require="true" data-send="true" placeholder="كلمة المرور" minlength="6" />
+        </div>
+
+        <div class="col-md-6">
+          <b><span class="en">Confirm Password</span><span class="ar">تأكيد كلمة المرور</span> [required_class]</b>  
+          <input type="password" id="confirm_password" name="confirm_password" data-require="true" data-send="true" placeholder="تأكيد كلمة المرور" minlength="6" />
+        </div>
+
+        <div class="col-md-6">
+          <b>   [teams-add-13]   </b>  
+          <input type="text"   id="certification" name="certification"  data-require="true" data-send="true"  placeholder="الشهادات" />
+        </div>
+
+        <div class="col-md-6">
+          <b>   [teams-add-14]  </b>  
+          <input type="text"   id="skills" name="skills"  data-require="true" data-send="true"  placeholder="المهارات الشخصيه" />
+        </div>
+
+        <div class="col-md-6"> 
+          <b>  [teams-add-15]  [required_class]</b>  
+          <a  href="javascript:void(0);" class="btn-upload" onclick="OpenUploadimage();">[teams-add-16] </a>
+          <input type="file" id="image" name="image" onchange="loadImage(event);"  multiple class="hidden"/>
+          <div id="output-image"></div>
+          <input type="text"   id="old_image"  data-send="true"  placeholder="" value="" style="display: none;"/>
+        </div>
+
+        <hr />
+
+        <div class="col-md-6">
+          <b>  [teams-add-17] </b>  
+          <input type="text"   id="facebook" name="facebook"  data-require="true" data-send="true"  placeholder="الفيس بوك" />
+        </div>
+
+        <div class="col-md-6">
+          <b>  [teams-add-18]  </b>  
+          <input type="text"   id="twitter" name="twitter"  data-require="true" data-send="true"  placeholder="تويتر" />
+        </div>
+
+        <div class="col-md-6">
+          <b>  [teams-add-19] </b>  
+          <input type="text"   id="whatsapp" name="whatsapp"  data-require="true" data-send="true"  placeholder="واتس اب" />
+        </div>
+
+        <div class="col-md-6">
+          <b>  [teams-add-20]  </b>  
+          <input type="text"   id="instagram" name="instagram"  data-require="true" data-send="true"  placeholder="انستغرام" />
+        </div>
+
+        <hr />
+
+
+        <div class="row justify-content-md-center">
+        <p id="msg">[msg]</p>
+          <div class="col-md-2">
+          
+          <input type="submit" value="[teams-add-21]"    class="btn btn-primary btn-1"    name="save" />
+          <input type="hidden" value="save"   name="saverequest" />
+          </div>
+        </div>
+        </form>
+      </div>
+      </div>
+      </div>
+
+<script>
+function validate() {
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirm_password').value;
+    
+    if(password.length < 6) {
+        alert('Password must be at least 6 characters long');
+        return false;
+    }
+    
+    if(password !== confirmPassword) {
+        alert('Password and confirm password do not match');
+        return false;
+    }
+    
+    return true;
+}
+</script>

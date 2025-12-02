@@ -1,0 +1,90 @@
+<div class="col-md-12">
+      <div class="card mb-4">
+          <h5 class="card-header row">
+            <div class="col-md-10"> <span> [contact-data-1] </span><a  class="menu_back" style="display: none;"><i class='bx bx-chevron-left'  class="arrow-back"></i></a></div>
+            <div class="col-md-2 cell-left">
+              <a href="javascript:void(0);" onclick="goBack();" class="btn btn-back btn-sm">العودة</a>
+            </div>
+          </h5>
+      <div class="card-body">
+        <form class="form row" action="[language]/[pagename]" onsubmit="return validate();" method="post" enctype="multipart/form-data">
+        <hr />
+        <div class="col-md-6">
+          <b>  [contact-data-2] </b>
+          <input type="text"   id="address_ar" name="address_ar"   placeholder="" value="[address_ar]" />
+        </div>
+
+        <div class="col-md-6">
+          <b>   [contact-data-3]</b>
+          <input type="text"   id="address_en" name="address_en"   placeholder="" value="[address_en]" />
+        </div>
+
+        <div class="col-md-6">
+          <b>   [contact-data-4]</b>
+          <input type="text"   id="phone_1" name="phone_1"    placeholder="[contact-data-20]"  value="[phone_1]" />
+        </div>
+
+        <div class="col-md-6">
+          <b>  [contact-data-5]</b>
+          <input type="text"   id="phone_2" name="phone_2"    placeholder="[contact-data-21]" value="[phone_2]" />
+        </div>
+
+        <div class="col-md-6">
+          <b>     [contact-data-6]</b>
+          <input type="text"   id="email" name="email"    placeholder="[contact-data-22]" value="[email]"/>
+        </div>
+        
+        <hr />
+        <b>   [contact-data-7]</b>
+        <div class="col-md-6">
+          <b>   [contact-data-8] </b>
+          <input type="text"   id="facebook" name="facebook"   placeholder="" value="[facebook]" />
+        </div>
+
+        <div class="col-md-6">
+          <b>    [contact-data-9]</b>
+          <input type="text"   id="whatsapp" name="whatsapp"   placeholder="" value="[whatsapp]"/>
+        </div>
+
+        <div class="col-md-6">
+          <b>      [contact-data-10]</b>
+          <input type="text"   id="twitter" name="twitter"   placeholder="" value="[twitter]"/>
+        </div>
+
+        <div class="col-md-6">
+          <b>     [contact-data-11] </b>
+          <input type="text"   id="instagram" name="instagram"   placeholder="" value="[instagram]"/>
+        </div>
+
+        <div class="col-md-6">
+          <b>    [contact-data-12] </b>
+          <input type="text"   id="linkedin" name="linkedin"   placeholder="" value="[linkedin]" />
+        </div>
+
+        <div class="col-md-6">
+          <b>     [contact-data-13] </b>
+          <input type="text"   id="youtube" name="youtube"   placeholder="" value="[youtube]" />
+        </div>
+
+        <div class="col-md-6">
+          <b>    [contact-data-14] </b>
+          <input type="text"   id="snapchat" name="snapchat"   placeholder="" value="[snapchat]"/>
+        </div>
+
+        <div class="col-md-6">
+          <b>     [contact-data-15] </b>
+          <input type="text"   id="tiktok" name="tiktok"   placeholder="" value="[tiktok]"/>
+        </div>
+
+        <div class="row justify-content-md-center">
+        <p id="msg">[msg]</p>
+          <div class="col-md-2">
+          
+          <input type="submit" value=" [contact-data-16]"    class="btn btn-primary btn-1"    name="save" />
+          <input type="hidden" value="save"   name="saverequest" />
+          </div>
+        </div>
+        </form>
+      </div>
+      </div>
+      </div>

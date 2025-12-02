@@ -1,0 +1,74 @@
+<script>
+function OpenUploadimage(){
+  document.getElementById("image").click();
+}
+
+function OpenUploadimageApp(){
+  document.getElementById("image-app").click();
+}
+
+
+$( document ).ready(function() {
+    $('input[name="parent"]').on('change', '', function (e) {
+        $('input[name="parent"]:checked').each(function () {
+            let value = $(this).val();
+            if(value == "2"){
+                $("#div_parent_id").css("display" , "block");
+            }
+        });
+    });
+});
+</script>
+<div class="col-md-12">
+      <div class="card mb-4">
+          <h5 class="card-header row">
+            <div class="col-md-10"> 
+              <span class="en"> Related Course with zoom </span>
+              <span class="ar"> اضافه الربط بين الكروس و ZOOM </span>
+              <a  class="menu_back" style="display: none;">
+              <i class='bx bx-chevron-left'  class="arrow-back"></i>
+              </a>
+            </div>
+            <div class="col-md-2 cell-left">
+              <a href="javascript:void(0);" onclick="goBack();" class="btn btn-back btn-sm">
+                <span class="en">Back</span>
+                <span class="ar">العودة</span>
+              </a>
+            </div>
+          </h5>
+      <div class="card-body">
+        <form class="form" action="[language]/[pagename]" onsubmit="return validate();" method="post" enctype="multipart/form-data">
+          <hr />
+
+      <div class="row">
+        <div class="col-md-6">
+          <b> 
+            <span class="en">Choose Course</span>
+            <span class="ar">اختار الدوره التدريبة</span>
+          </b>
+          <select id="course_id" name="courses" data-require="true">[html_courses]</select>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-6">
+          <b> 
+            <span class="en">Choose Zoom</span>
+            <span class="ar">اختار الاجتماع</span>
+          </b>
+          <select id="zoom_id" name="zoom" data-require="true">[html_zoom]</select>
+        </div>
+       </div>
+       
+        <hr />
+        <div class="row justify-content-md-center">
+        <p id="msg">[msg]</p>
+          <div class="col-md-2">
+          
+          <input type="submit" value="[course-zoom-add-1]"    class="btn btn-primary btn-1"    name="save" />
+          <input type="hidden" value="save"   name="saverequest" />
+          </div>
+        </div>
+        </form>
+      </div>
+      </div>
+      </div>

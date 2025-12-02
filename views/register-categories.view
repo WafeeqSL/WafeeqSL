@@ -1,0 +1,125 @@
+
+<br />
+<br />
+<br />
+<br />
+<br />
+
+<section class="container">
+<div class="row d-flex justify-content-center">
+<div class="col-md-6 align-items-center">
+    <form class="form login" method="post" action="[lang]/[pagename]">
+        <a href="[lang]/register-categories" class="btn-next">  
+            <img src="img/arrow-left-o.svg" />
+            <span class="en">Skip</span> 
+            <span class="ar">تخطي</span>
+        </a>
+        <h3>[register-categories-1]</h3>
+
+
+        <div class="form-field">
+            <label for="name">[register-categories-2] <span class="required">*</span> </label>
+            <div style="text-align:center;">[html_categories]</div>
+        </div>
+
+		<p>
+            <input type="submit" name="save" class="btn btn-primary" value="[register-categories-7]" /> <!-- onclick="saveData();" -->
+            <input type="hidden" name="register" value="save" />
+        </p>
+
+        <p id="loading">[msg]</p>
+	</form>
+
+    <br/>
+    <br/>
+    <br/>
+</div>
+</div>
+
+</section>
+
+<br />
+<br />
+<br />
+<br />
+
+<script>
+function saveData(){
+    var page_msg        = arr_message.users;
+    var loading_html    = document.getElementById("loading");
+    loading.innerHTML   = drw_LoadingDIV();
+
+    var inputs_text = $("input,text,select");
+    var check_valid  = true;
+    inputs_text.each(function() {
+       data_k = $(this).attr("data-require");
+       if(data_k == "true" && check_valid == true){
+        check_valid = IsNullText( $(this).attr("id") , div_HTMLLoad , page_msg["err_"+$(this).attr("id") ] );
+       }
+    });
+
+    var form_data = new FormData();
+    form_data.append('token', 		    token.getToken());
+    $("input,textarea,select").each(function() {
+        data_k = $(this).attr("data-send");
+        if( data_k == "true" ){
+            console.log ( "'" + $(this).attr("id") + "'", 	    $(this).val() );
+            form_data.append($(this).attr("id"), 	    $(this).val() );
+        }
+    });
+    div_HTMLLoad.innerHTML = fun_LoadingDIV();
+    $.ajax({
+        url: url.setContact(),
+        type: "POST",
+        data: form_data,
+        contentType:false,
+        cache:false,
+        processData:false,
+        success: function (data) {
+
+            var objdata = JSON.parse(data);
+            objmsg  = objdata.message;
+            objdata = objdata.data;
+
+                if (objmsg == "success") {
+                    div_HTMLLoad.innerHTML = "<div class='p_agree'>"+ page_msg.success_add +"</div>";
+                     
+                } else if (objmsg === "ERR00000002") {
+                    div_HTMLLoad.innerHTML = "<p class='p_err'>" + arr_message.token.ERR00000002 + "</p>";
+                } else if (objmsg == 'ERR00000003') {
+                    div_HTMLLoad.innerHTML = "<p class='p_err'>" + arr_message.token.ERR00000003 + "</p>";
+                } else if (objmsg == 'ERR00000009') {
+                    div_HTMLLoad.innerHTML = "<p class='p_err'>" + page.errPhoneExists   + "</p>";
+                } else if (objmsg == 'ERR00000006' || objmsg == 'ERR00000008') {
+                    div_HTMLLoad.innerHTML = "<p class='p_err'>" + page.errAccountNotActive + "</p>";
+                } else if (objmsg == 'ERR00000013') {
+                    div_HTMLLoad.innerHTML = "<p class='p_err'>" + page.errInsertData + "</p>";
+                } else if (objmsg == 'ERR00000007') {
+                    div_HTMLLoad.innerHTML = "<p class='p_err'>" + page.errEmailExists + "</p>";
+                } else if (objmsg == 'ERR00000010') {
+                    div_HTMLLoad.innerHTML = "<p class='p_err'>" + page.errGmailExists + "</p>";
+                   
+                } else if (objmsg == 'ERR00000011') {
+                    div_HTMLLoad.innerHTML = "<p class='p_err'>" + page.errTwitterNotVerify + "</p>";
+                   
+                } else if (objmsg == 'ERR00000012') {
+                    div_HTMLLoad.innerHTML = "<p class='p_err'>" + page.errAppleExists + "</p>";
+                    
+                } else {
+                    div_HTMLLoad.innerHTML = "<p class='p_err'>" + sarr_message.general.err + "</p>";
+                }
+        },
+        error: function (xhr, textStatus, errorMessage) {
+           
+            HTMLLoad.innerHTML = "<p class='p_err'>" + arr_message.general.err + "</p>";
+        }
+    });
+}
+</script><style>
+.page-title-bar {
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+    margin-top: 20px !important;
+    margin-bottom: 20px !important;
+}
+</style>

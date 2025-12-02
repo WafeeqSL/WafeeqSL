@@ -1,0 +1,25 @@
+<div class="col-wc_dec"></div>
+
+<section id="sec2">
+  <div class="container">
+    <div class="row">
+    <div class="section-title fl-wrap">
+      <h3> [page-title] </h3>
+    </div>
+    </div>
+    <div class="main-about fl-wrap Forms">
+      <div class="justify-content-md-center">
+        <div class="col-lg-10 " style="margin:auto;">
+          <div class="row Forms">
+              
+
+              [html_more_details]
+
+            </div>
+        </div>
+      </div>
+    </div>
+  <hr class="hr" />
+</div>
+</section>
+<div class="clear"></div>

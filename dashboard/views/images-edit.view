@@ -1,0 +1,34 @@
+
+<div class="col-md-12">
+      <div class="card mb-4">
+          <h5 class="card-header row">
+            <div class="col-md-10"> <span> [images-edit-1] </span><a  class="menu_back" style="display: none;"><i class='bx bx-chevron-left'  class="arrow-back"></i></a></div>
+            <div class="col-md-2 cell-left">
+              <a href="javascript:void(0);" onclick="goBack();" class="btn btn-back btn-sm">[images-edit-2]</a>
+            </div>
+          </h5>
+    <div class="card-body">
+      <form class="form row" action="[language]/[pagename]/[request_id]" onsubmit="return validate();" method="post" enctype="multipart/form-data">
+        <hr />
+        <div class="col-md-6"> 
+          <b>[images-edit-3]</b>
+          <img src="../[old_image]" class="large-img" />
+          <a  href="javascript:void(0);" class="btn-upload" onclick="OpenUploadimage();">[images-edit-4]</a>
+          <input type="file" id="image" name="image" onchange="loadImage(event);"  multiple class="hidden"/>
+          <div id="output-image"></div>
+          <input type="text"   id="old_image" name="old_image" value="[old_image]" style="display: none;"/>
+          
+        </div>
+        <hr />
+        <div class="row justify-content-md-center">
+        <p id="msg">[msg]</p>
+          <div class="col-md-2">
+          
+          <input type="submit" value="[image-edit-5]"    class="btn btn-primary btn-1"    name="save" />
+          <input type="hidden" value="save"   name="saverequest" />
+          </div>
+        </div>
+        </form>
+      </div>
+      </div>
+      </div>

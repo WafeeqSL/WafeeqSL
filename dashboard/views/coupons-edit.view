@@ -1,0 +1,284 @@
+<div class="row">
+  <div class="col-md-12">
+    <h4 class="fw-bold py-3 mb-4">🎫 <span class="en">Edit Coupon</span><span class="ar">تعديل الكوبون</span></h4>
+  </div>
+</div>
+
+[message]
+
+<div class="row">
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-header d-flex align-items-center justify-content-between">
+        <h5 class="mb-0"><span class="en">Coupon Details</span><span class="ar">تفاصيل الكوبون</span></h5>
+        <small class="text-muted float-end">
+          <a href="[lang]/coupons" class="btn btn-outline-secondary btn-sm">
+            <i class="bx bx-arrow-back"></i> <span class="en">Back to Coupons</span><span class="ar">العودة للكوبونات</span>
+          </a>
+        </small>
+      </div>
+      <div class="card-body">
+        <form method="POST" action="">
+          <div class="row">
+            <!-- Basic Information -->
+            <div class="col-md-6">
+              <h6 class="text-primary">Basic Information</h6>
+              
+              <div class="mb-3">
+                <label class="form-label" for="code">Coupon Code *</label>
+                <input type="text" class="form-control" id="code" name="code" value="[code]" placeholder="e.g., SAVE20" required style="text-transform: uppercase;">
+                <small class="text-muted">Unique code that customers will enter</small>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label" for="name_en">Name (English) *</label>
+                <input type="text" class="form-control" id="name_en" name="name_en" value="[name_en]" placeholder="Summer Sale 20%" required>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label" for="name_ar">Name (Arabic) *</label>
+                <input type="text" class="form-control" id="name_ar" name="name_ar" value="[name_ar]" placeholder="تخفيض الصيف 20%" required>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label" for="description_en">Description (English)</label>
+                <textarea class="form-control" id="description_en" name="description_en" rows="3" placeholder="Special summer discount for all courses">[description_en]</textarea>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label" for="description_ar">Description (Arabic)</label>
+                <textarea class="form-control" id="description_ar" name="description_ar" rows="3" placeholder="خصم خاص للصيف على جميع الدورات">[description_ar]</textarea>
+              </div>
+            </div>
+
+            <!-- Discount Settings -->
+            <div class="col-md-6">
+              <h6 class="text-primary">Discount Settings</h6>
+              
+              <div class="mb-3">
+                <label class="form-label" for="discount_type">Discount Type *</label>
+                <select class="form-control" id="discount_type" name="discount_type" required onchange="toggleDiscountFields()">
+                  <option value="percentage" <?php echo ($discount_type == 'percentage') ? 'selected' : ''; ?>>Percentage (%)</option>
+                  <option value="fixed" <?php echo ($discount_type == 'fixed') ? 'selected' : ''; ?>>Fixed Amount (SAR)</option>
+                </select>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label" for="discount_value">Discount Value *</label>
+                <div class="input-group">
+                  <input type="number" class="form-control" id="discount_value" name="discount_value" value="[discount_value]" step="0.01" min="0" required>
+                  <span class="input-group-text" id="discount_unit">%</span>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label" for="min_amount">Minimum Order Amount (SAR)</label>
+                <input type="number" class="form-control" id="min_amount" name="min_amount" value="[min_amount]" step="0.01" min="0" placeholder="0 = No minimum">
+                <small class="text-muted">Minimum amount required to use this coupon</small>
+              </div>
+
+              <div class="mb-3" id="max_discount_field">
+                <label class="form-label" for="max_discount">Maximum Discount (SAR)</label>
+                <input type="number" class="form-control" id="max_discount" name="max_discount" value="[max_discount]" step="0.01" min="0" placeholder="0 = No limit">
+                <small class="text-muted">Maximum discount amount for percentage coupons</small>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label" for="usage_limit">Usage Limit</label>
+                <input type="number" class="form-control" id="usage_limit" name="usage_limit" value="[usage_limit]" min="1" placeholder="Leave empty for unlimited">
+                <small class="text-muted">Total number of times this coupon can be used</small>
+              </div>
+            </div>
+          </div>
+
+          <hr>
+
+          <div class="row">
+            <!-- Validity Period -->
+            <div class="col-md-6">
+              <h6 class="text-primary">Validity Period</h6>
+              
+              <div class="mb-3">
+                <label class="form-label" for="valid_from">Valid From *</label>
+                <input type="date" class="form-control" id="valid_from" name="valid_from" value="[valid_from]" required>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label" for="valid_until">Valid Until *</label>
+                <input type="date" class="form-control" id="valid_until" name="valid_until" value="[valid_until]" required>
+              </div>
+            </div>
+
+            <!-- Applicable Items -->
+            <div class="col-md-6">
+              <h6 class="text-primary">Applicable To</h6>
+              
+              <div class="mb-3">
+                <label class="form-label" for="applicable_to">Apply To *</label>
+                <select class="form-control" id="applicable_to" name="applicable_to" required onchange="toggleApplicableItems()">
+                  <option value="all" <?php echo ($applicable_to == 'all') ? 'selected' : ''; ?>>All Courses</option>
+                  <option value="specific_courses" <?php echo ($applicable_to == 'specific_courses') ? 'selected' : ''; ?>>Specific Courses</option>
+                  <option value="specific_categories" <?php echo ($applicable_to == 'specific_categories') ? 'selected' : ''; ?>>Specific Categories</option>
+                </select>
+              </div>
+
+              <div class="mb-3" id="courses_field" style="display: none;">
+                <label class="form-label" for="applicable_courses">Select Courses</label>
+                <select class="form-control" id="applicable_courses" name="applicable_items" multiple size="5">
+                  [html_courses]
+                </select>
+                <small class="text-muted">Hold Ctrl/Cmd to select multiple courses</small>
+              </div>
+
+              <div class="mb-3" id="categories_field" style="display: none;">
+                <label class="form-label" for="applicable_categories">Select Categories</label>
+                <select class="form-control" id="applicable_categories" name="applicable_items" multiple size="5">
+                  [html_categories]
+                </select>
+                <small class="text-muted">Hold Ctrl/Cmd to select multiple categories</small>
+              </div>
+
+              <div class="mb-3">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="is_active" name="is_active" <?php echo ($is_active == 1) ? 'checked' : ''; ?>>
+                  <label class="form-check-label" for="is_active">
+                    <strong>Active Coupon</strong>
+                  </label>
+                </div>
+                <small class="text-muted">Uncheck to deactivate this coupon</small>
+              </div>
+            </div>
+          </div>
+
+          <hr>
+
+          <div class="row">
+            <div class="col-md-12 text-end">
+              <button type="submit" name="save" class="btn btn-primary">
+                <i class="bx bx-save"></i> Update Coupon
+              </button>
+              <a href="[lang]/coupons" class="btn btn-outline-secondary ms-2">Cancel</a>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Usage Statistics -->
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0">📊 Usage Statistics</h5>
+      </div>
+      <div class="card-body">
+        <div class="mb-3">
+          <label class="form-label">Total Usage</label>
+          <div class="h4 text-primary">[total_usage]</div>
+          <small class="text-muted">Times this coupon has been used</small>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Total Discount Given</label>
+          <div class="h4 text-success">[total_discount_given] SAR</div>
+          <small class="text-muted">Total amount discounted</small>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Status</label>
+          <div>
+            <?php
+            $now = date('Y-m-d H:i:s');
+            $is_expired = $now > $valid_until . ' 23:59:59';
+            $is_limit_reached = $usage_limit && $total_usage >= $usage_limit;
+            
+            if($is_active == 1 && !$is_expired && !$is_limit_reached) {
+              echo '<span class="badge bg-success">Active</span>';
+            } elseif($is_expired) {
+              echo '<span class="badge bg-warning">Expired</span>';
+            } elseif($is_limit_reached) {
+              echo '<span class="badge bg-warning">Limit Reached</span>';
+            } else {
+              echo '<span class="badge bg-secondary">Inactive</span>';
+            }
+            ?>
+          </div>
+        </div>
+
+        <hr>
+
+        <div class="mb-3">
+          <h6>Quick Actions</h6>
+          <a href="[lang]/coupons-details/[coupon_id]" class="btn btn-outline-info btn-sm mb-2 w-100">
+            <i class="bx bx-info-circle"></i> View Details
+          </a>
+          <button type="button" class="btn btn-outline-danger btn-sm w-100" data-bs-toggle="modal" data-bs-target="#deleteModal">
+            <i class="bx bx-trash"></i> Delete Coupon
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Confirm Delete</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p>Are you sure you want to delete this coupon?</p>
+        <p class="text-danger"><small>This action cannot be undone and will affect any pending transactions using this coupon.</small></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+        <a href="[lang]/coupons-edit/[coupon_id]?action=delete" class="btn btn-danger">Delete</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function toggleDiscountFields() {
+  const discountType = document.getElementById('discount_type').value;
+  const discountUnit = document.getElementById('discount_unit');
+  const maxDiscountField = document.getElementById('max_discount_field');
+  
+  if (discountType === 'percentage') {
+    discountUnit.textContent = '%';
+    maxDiscountField.style.display = 'block';
+  } else {
+    discountUnit.textContent = 'SAR';
+    maxDiscountField.style.display = 'none';
+  }
+}
+
+function toggleApplicableItems() {
+  const applicableTo = document.getElementById('applicable_to').value;
+  const coursesField = document.getElementById('courses_field');
+  const categoriesField = document.getElementById('categories_field');
+  
+  coursesField.style.display = 'none';
+  categoriesField.style.display = 'none';
+  
+  if (applicableTo === 'specific_courses') {
+    coursesField.style.display = 'block';
+  } else if (applicableTo === 'specific_categories') {
+    categoriesField.style.display = 'block';
+  }
+}
+
+// Auto-generate coupon code
+document.getElementById('code').addEventListener('input', function() {
+  this.value = this.value.toUpperCase();
+});
+
+// Initialize form
+document.addEventListener('DOMContentLoaded', function() {
+  toggleDiscountFields();
+  toggleApplicableItems();
+});
+</script>

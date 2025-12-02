@@ -1,0 +1,31 @@
+[11-Jun-2024 22:12:24 America/Boise] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'gcizctmy_wafeeq.user_certification' doesn't exist in /home1/gcizctmy/public_html/includes/DB.php:48
+Stack trace:
+#0 /home1/gcizctmy/public_html/includes/DB.php(48): PDOStatement->execute()
+#1 /home1/gcizctmy/public_html/includes/DB.php(70): DB->query('SELECT * FROM u...', Array)
+#2 /home1/gcizctmy/public_html/includes/DB.php(80): DB->action('SELECT *', 'user_certificat...', Array)
+#3 /home1/gcizctmy/public_html/control/certification-user-add.php(21): DB->get('user_certificat...', '*', Array)
+#4 {main}
+  thrown in /home1/gcizctmy/public_html/includes/DB.php on line 48
+[18-Jun-2024 12:35:58 America/Boise] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'gcizctmy_wafeeq.user_certification' doesn't exist in /home1/gcizctmy/public_html/includes/DB.php:48
+Stack trace:
+#0 /home1/gcizctmy/public_html/includes/DB.php(48): PDOStatement->execute()
+#1 /home1/gcizctmy/public_html/includes/DB.php(70): DB->query('SELECT * FROM u...', Array)
+#2 /home1/gcizctmy/public_html/includes/DB.php(80): DB->action('SELECT *', 'user_certificat...', Array)
+#3 /home1/gcizctmy/public_html/control/certification-user-add.php(21): DB->get('user_certificat...', '*', Array)
+#4 {main}
+  thrown in /home1/gcizctmy/public_html/includes/DB.php on line 48
+[28-Jun-2024 06:10:12 America/Boise] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'gcizctmy_wafeeq.user_certification' doesn't exist in /home1/gcizctmy/public_html/includes/DB.php:48
+Stack trace:
+#0 /home1/gcizctmy/public_html/includes/DB.php(48): PDOStatement->execute()
+#1 /home1/gcizctmy/public_html/includes/DB.php(70): DB->query('SELECT * FROM u...', Array)
+#2 /home1/gcizctmy/public_html/includes/DB.php(80): DB->action('SELECT *', 'user_certificat...', Array)
+#3 /home1/gcizctmy/public_html/control/certification-user-add.php(21): DB->get('user_certificat...', '*', Array)
+#4 {main}
+  thrown in /home1/gcizctmy/public_html/includes/DB.php on line 48
+[22-Sep-2024 14:22:19 America/Boise] PHP Warning:  Undefined property: stdClass::$mobile in /home1/gcizctmy/public_html/control/course-add.php on line 30
+[22-Sep-2024 14:22:35 America/Boise] PHP Warning:  Undefined property: stdClass::$mobile in /home1/gcizctmy/public_html/control/course-add.php on line 30
+[22-Sep-2024 14:22:52 America/Boise] PHP Warning:  Undefined property: stdClass::$mobile in /home1/gcizctmy/public_html/control/course-add.php on line 30
+[22-Sep-2024 14:26:48 America/Boise] PHP Warning:  Undefined property: stdClass::$mobile in /home1/gcizctmy/public_html/control/course-add.php on line 30
+[22-Sep-2024 14:32:47 America/Boise] PHP Warning:  Undefined property: stdClass::$mobile in /home1/gcizctmy/public_html/control/course-add.php on line 30
+[22-Sep-2024 14:34:40 America/Boise] PHP Warning:  Undefined property: stdClass::$mobile in /home1/gcizctmy/public_html/control/course-add.php on line 30
+[22-Sep-2024 14:34:56 America/Boise] PHP Warning:  Undefined property: stdClass::$mobile in /home1/gcizctmy/public_html/control/course-add.php on line 30

@@ -1,0 +1,460 @@
+<link rel="stylesheet" href="css/nice-select.css">
+<input type="text" id="langVal" name="langVal" value="[lang]" />
+
+<script src="js/nice-select.js"></script>
+<script src="js/fastclick.js"></script>
+<!-- CSS -->
+<style>
+
+
+.offer-badge {
+  left: 15px;
+  top: 25%;
+  transform: translateY(-50%);
+  background: #ffc107;
+  color: #000;
+  font-weight: bold;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  letter-spacing: 0.5px;
+  transform: rotate(-28deg);
+}
+.popup-body h2 span{
+font-weight: 500;
+  font-size: 50px !important;
+  color: #b95f13;
+  display: block;
+}
+
+.popup-close {
+  right: 15px;
+  top: 50%;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+}
+  .popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1050;
+  }
+
+  .popup-box {
+    background: #fff;
+    border-radius: 10px;
+    width: 500px;
+    max-width: 90%;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    overflow: hidden;
+    animation: popupFadeIn 0.4s ease;
+  }
+
+  .popup-header {
+   background: linear-gradient(135deg, #b95f13, #420083);
+    color: #fff;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position:relative;
+  }
+
+  .popup-header h4 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    margin-right: 20px;
+  }
+
+  .popup-close {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 22px;
+    cursor: pointer;
+  }
+
+  .popup-body {
+    padding: 20px;
+    text-align: center;
+    font-size: 16px;
+    color: #333;
+  }
+
+  
+
+  @keyframes popupFadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+<script src="ajax/courses-view.js"></script>
+
+<div class="page-title-bar page-title-bar-01">
+	<div class="page-title-bar-inner">
+		
+        <div class="container">
+            <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item tool"   data-file-ar="home-ar.gif" data-file-en="home-en.gif"><a href="[lang]/home">[courses-1]</a></li>
+                <li class="breadcrumb-item active tool" data-file-ar="دورات تدريبية.gif" aria-current="page">[courses-2]</li>
+            </ol>
+            </nav>
+        </div>
+
+		<div class="container">
+			<div class="row row-xs-center">
+				<div class="col-md-12">
+					<div class="page-title-bar-heading">
+				        <h1 class="heading tool" data-file-ar="دورات تدريبية.gif"> [courses-3] </h1>			
+                    </div>
+				</div>
+			</div>
+		</div>
+
+	</div>
+</div>
+
+
+<section class="container">
+
+<div class="tp-grid-area pt-80 pb-40">
+   <div class="container">
+   <div class="tp-course-grid-sidebar p-relative">
+         <div class="row">
+            <div class="col-lg-8">
+               <div class="tp-course-grid-sidebar-left d-flex align-items-center">
+                  <div class="tp-course-grid-sidebar-search p-relative mr-30 d-none d-lg-block">
+                     <div>
+                        <input type="text" id="search-keyword" placeholder="[courses-6]">
+                           <button class="tp-sidebar-search-btn">
+                                    <span>
+                                       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                          <path d="M11.8496 11.85L14.9996 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                          <path d="M13.6 7.29998C13.6 3.8206 10.7794 1 7.29998 1C3.8206 1 1 3.8206 1 7.29998C1 10.7794 3.8206 13.6 7.29998 13.6C10.7794 13.6 13.6 10.7794 13.6 7.29998Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
+                                        </svg>
+                                    </span>
+                           </button>
+                     </div>
+                  </div>
+                  <div class="tp-course-grid-sidebar-tab tp-tab">
+                  <ul class="nav nav-tabs" id="myTab" role="tablist">
+                     <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home-tab-pane" type="button" role="tab" aria-controls="home-tab-pane" aria-selected="true">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M5.66667 1H1V5.66667H5.66667V1Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path>
+                              <path d="M12.9997 1H8.33301V5.66667H12.9997V1Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path>
+                              <path d="M12.9997 8.33337H8.33301V13H12.9997V8.33337Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path>
+                              <path d="M5.66667 8.33337H1V13H5.66667V8.33337Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path>
+                           </svg>
+                        </button>
+                     </li>
+                     <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile-tab-pane" type="button" role="tab" aria-controls="profile-tab-pane" aria-selected="false">
+                           <svg width="14" height="14" viewBox="0 0 16 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M15 7.11108H1" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
+                              <path d="M15 1H1" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
+                              <path d="M15 13.2222H1" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
+                           </svg>
+                        </button>
+                     </li>
+                  </ul>
+   </div>
+                  <div class="tp-course-filter-top-result">
+                     <p>
+                        <span class="en">Showing</span>
+                        <span class="ar">عرض</span>   1–10 of [count_course] 
+                        <span class="en">results</span>
+                        <span class="ar">النتائج</span>
+                     </p>
+                  </div>
+               </div>
+            </div>
+            <div class="col-lg-4">
+               <div class="tp-course-grid-sidebar-right d-flex justify-content-start justify-content-lg-end">
+                  <div class="tp-course-grid-select tp-course-grid-sidebar-select">
+                        <select class="wide" style="display: none;">
+                           <option>[courses-7]</option>
+                           <option value="Cleaning">[courses-8]</option>
+                           <option value="Iron">[courses-9]</option>
+                           <option value="Service">[courses-10]</option>
+                           <option value="Carpet">[courses-11]</option>
+                        </select>
+                        <div class="nice-select wide" tabindex="0">
+                           <span class="current">[courses-12]</span>
+                           <ul class="list">
+                              <li data-value="Short by: Latest" class="option selected focus">[courses-7]</li>
+                              <li data-value="Cleaning" class="option">[courses-8]</li>
+                              <li data-value="Iron" class="option">[courses-9]</li>
+                              <li data-value="Service" class="option">[courses-10]</li>
+                              <li data-value="Carpet" class="option">[courses-11]</li>
+                           </ul>
+                        </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+</div>
+
+<section class="tp-grid-sidebar-area pb-100">
+   <div class="container">
+      <div class="row">
+         <div class="col-lg-3">
+            <div class="tp-grid-sidebar-left">
+               <div class="tp-grid-widget-box">
+                           <div class="tp-grid-widget-item">
+                              <h4 class="tp-grid-widget-title">
+                                 <span class="en">All categories</span>
+                                 <span class="ar">الاقسام</span>
+                              </h4>
+                              <div class="tp-grid-widget-content">
+                                 <div class="tp-grid-widget-checkbox">
+                                    <ul>[html_categories_filter]</ul>
+                                 </div>
+                              </div>
+                           </div>
+                           <div class="tp-grid-widget-item">
+                              <h4 class="tp-grid-widget-title">
+                                 <span class="en">Instructors</span>
+                                 <span class="ar">المدربين</span>
+                              </h4>
+                              <div class="tp-grid-widget-content">
+                                 <div class="tp-grid-widget-checkbox">
+                                    <ul>[html_teams_filter]</ul>
+                                 </div>
+                              </div>
+                           </div>
+                           <div class="tp-grid-widget-item">
+                              <h4 class="tp-grid-widget-title">
+                                 <span class="en">Price</span>
+                                 <span class="ar">السعر</span>
+                              </h4>
+                              <div class="tp-filter-widget-radio">
+                                 <ul>
+                                    <li>
+                                       <div class="form-check">
+                                          <input class="form-check-input price" type="radio" value="all" name="price" id="priceAll">
+                                          <label class="form-check-label" for="priceAll">
+                                             <span class="en">All</span>
+                                             <span class="ar">الكل</span>
+                                          </label>
+                                        </div>
+                                    </li>
+                                    <li>
+                                       <div class="form-check">
+                                          <input class="form-check-input price" type="radio" value="free" name="price" id="priceFree">
+                                          <label class="form-check-label" for="priceFree">
+                                             <span class="en">Free</span>
+                                             <span class="ar">مجاني</span>
+                                          </label>
+                                        </div>
+                                    </li>
+                                    <li>
+                                       <div class="form-check">
+                                          <input class="form-check-input price" type="radio" value="paid" name="price" id="pricePaid">
+                                          <label class="form-check-label" for="pricePaid">
+                                             <span class="en">Paid</span>
+                                             <span class="ar">مدفوعه</span>
+                                          </label>
+                                        </div>
+                                    </li>
+                                 </ul>
+                              </div>
+                           </div>
+                           <div class="tp-grid-widget-item" style="display:none">
+                              <h4 class="tp-grid-widget-title">Skill level</h4>
+                              <div class="tp-grid-widget-content">
+                                 <div class="tp-grid-widget-checkbox">
+                                    <ul>
+                                       <li>
+                                          <div class="from-checkbox">
+                                             <input id="Levels" type="checkbox">
+                                             <label for="Levels">All Levels (52)</label>
+                                          </div>
+                                       </li>
+                                       <li>
+                                          <div class="from-checkbox">
+                                             <input id="Beginner" type="checkbox">
+                                             <label for="Beginner">Beginner (35)</label>
+                                          </div>
+                                       </li>
+                                       <li>
+                                          <div class="from-checkbox">
+                                             <input id="Intermediate" type="checkbox">
+                                             <label for="Intermediate">Intermediate (21)</label>
+                                          </div>
+                                       </li>
+                                       <li>
+                                          <div class="from-checkbox">
+                                             <input id="Expert" type="checkbox">
+                                             <label for="Expert">Expert (10)</label>
+                                          </div>
+                                       </li>
+                                    </ul>
+                                 </div>
+                              </div>
+                           </div>
+                           <div class="tp-grid-widget-item" style="display:none">
+                              <h4 class="tp-grid-widget-title">Language</h4>
+                              <div class="tp-grid-widget-content">
+                                 <div class="tp-grid-widget-checkbox">
+                                    <ul>
+                                       <li>
+                                          <div class="from-checkbox">
+                                             <input id="English" type="checkbox">
+                                             <label for="English">English (1)</label>
+                                          </div>
+                                       </li>
+                                       <li>
+                                          <div class="from-checkbox">
+                                             <input id="Italian" type="checkbox">
+                                             <label for="Italian">Italian (1)</label>
+                                          </div>
+                                       </li>
+                                       <li>
+                                          <div class="from-checkbox">
+                                             <input id="Russian" type="checkbox">
+                                             <label for="Russian">Russian (1)</label>
+                                          </div>
+                                       </li>
+                                    </ul>
+                                 </div>
+                              </div>
+                           </div>
+               </div>
+               <div class="tp-grid-widget-btn mt-15">
+                           <a href="#"> <span>
+                              <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                 <path d="M9 1L1 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                 <path d="M1 1L9 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                               </svg>
+                           </span> Clear all Filters</a>
+               </div>
+            </div>
+         </div>
+         <div class="col-lg-9">
+         <div id="loading-courses"></div>
+         <div class="tab-content" id="myTabContent">
+            <div class="tab-pane fade show active" id="home-tab-pane" role="tabpanel" aria-labelledby="home-tab" tabindex="0">
+            <div class="tp-grid-sidebar-right">
+               <div class="row qual-height-row d-flex flex-wrap courses" id="courseColumnsView">[html_courses] </div>
+            </div>
+            </div>
+            <div class="tab-pane fade" id="profile-tab-pane" role="tabpanel" aria-labelledby="profile-tab" tabindex="0">
+             <div class="tp-list-sidebar-right">
+             <div class="tp-list-sidebar-right">
+                     <div class="row" id="courseColumnsViewFull">[html_courses_full]</div>
+                  </div>
+             </div>
+            </div>
+      </div>
+         </div>
+      </div>
+   </div>
+</section>
+
+
+</section>
+
+<section class="banner-area pb-40">
+   <div class="container">
+      <div class="row">
+         <div class="col-lg-6">
+            <div class="tp-banner-sm-2-wrap mb-60">
+            <h3 class="tp-banner-sm-2-title">
+            <span class="en">Earn a </span>
+            <span class="ar">اكسب</span>
+            <br> 
+               <span>
+                  <span class="en">Certificate</span> 
+                  <span class="ar">شهادة</span> 
+                  <img class="tp-underline-shape-11 wow bounceIn" data-wow-duration="1.5s" data-wow-delay=".4s" src="img/banner-2-svg-1.svg" alt="" style="visibility: visible; animation-duration: 1.5s; animation-delay: 0.4s; animation-name: bounceIn;">
+               </span>
+            </h3>
+            <div class="tp-banner-sm-2-btn">
+                  <span class="en">View Courses</span>
+                  <span class="ar">عرض الدورات</span>
+            </div>
+            <div class="tp-banner-sm-2-shape-1">
+               <img src="img/banner-2-thumb-1.png" alt="">
+            </div>
+            </div>
+         </div>
+         <div class="col-lg-6">
+         <div class="tp-banner-sm-2-wrap tp-banner-sm-2-bg-2 mb-60">
+            <h3 class="tp-banner-sm-2-title">
+            <span class="en">Best <br>Rated</span> 
+            <span class="ar">افضل <br>تقييما</span> 
+               <span>
+                  <span class="en">Courses</span> 
+                  <span class="ar">الدورات التدربيبه</span> 
+                  <img class="tp-underline-shape-11 wow bounceIn" data-wow-duration="1.5s" data-wow-delay=".4s" src="img/banner-2-svg-2.svg" alt="" style="visibility: visible; animation-duration: 1.5s; animation-delay: 0.4s; animation-name: bounceIn;">
+               </span>
+            </h3>
+            <div class="tp-banner-sm-2-btn">
+               <a href="[lang]/courses">
+                  <span class="en">View Courses</span>
+                  <span class="ar">عرض الدورات</span>
+               </a>
+            </div>
+            <div class="tp-banner-sm-2-shape-1">
+               <img src="img/banner-2-thumb-2.png" alt="">
+            </div>
+            </div>
+         </div>
+      </div>
+   </div>
+</section>
+
+<br />
+<br />
+<br />
+<br />
+<div>
+  [discount_popup]
+</div>
+<!-- JS -->
+<script>
+  // Show popup on page load
+  window.addEventListener('load', function() {
+    document.getElementById('discountPopup').style.display = 'flex';
+  });
+
+  // Close popup
+  function closePopup() {
+    document.getElementById('discountPopup').style.display = 'none';
+  }
+
+  // Get Started button action
+  function getStarted() {
+    // Redirect or handle click
+    window.location.href = "your-course-page.html"; // change this link
+  }
+</script>
+
+ <script>
+    $(document).ready(function() {
+      $('select:not(.ignore)').niceSelect();      
+      FastClick.attach(document.body);
+    });    
+</script><style>
+.page-title-bar {
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+    margin-top: 20px !important;
+    margin-bottom: 20px !important;
+}
+</style>

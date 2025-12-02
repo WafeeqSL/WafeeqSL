@@ -1,0 +1,97 @@
+<!-- Section About us -->
+<section id="sec2" class="hidden-section scroll-con-sec bot-element">
+   <div class="container">
+    <div class="row">
+      <div class="section-title fl-wrap">
+        <h3> [certification-2] </h3>
+        <p>  [certification-3] </p>
+      </div>
+    </div>
+    <div class="margin-bottom-40">
+      <div class="col-md-8 col-sm-8">
+        <div class="button-style-four">
+          <div class="btn-group">
+            <button type="button" class="btn btn-custon-four btn-default dropdown-toggle1" data-toggle="dropdown" aria-expanded="false">
+              <i class='fa fa-sort' ></i> 
+              <span class="en">SORT</span><span class="ar">الترتيب</span>
+              <i class="fa fa-angle-down"></i>
+              </button>
+              <ul class="dropdown-menu btn-dropdown-menu another-drop-pro-two dropdown-toggle1" role="menu">
+                <li>
+                <a href="javascript:void(0);" onclick="Sort('asc');">
+                   <span class="en">Sort From newest to oldest</span>
+                    <span class="ar">من الاحدث الي الاقدم</span>
+                  </a>
+                </li>
+                <li>
+                <a href="javascript:void(0);" onclick="Sort('desc');">
+                    <span class="en">Sort From oldest to newest</span>
+                    <span class="ar">من الاقدم الي الاحدث</span>
+                </a>
+                </li>
+              </ul>
+          </div>
+
+
+        <div class="btn-group">
+          <button type="button" class="btn btn-custon-four btn-default dropdown-toggle2" data-toggle="dropdown" aria-expanded="false">
+              <i class='fa fa-filter' ></i> 
+              <span class="en">Filter</span><span class="ar">تصفيه</span>
+              <i class="fa fa-angle-down"></i>
+              </button>
+              <ul class="dropdown-menu btn-dropdown-menu another-drop-pro-two dropdown-toggle2" role="menu">
+                <li>
+                    <a href="javascript:void(0);" href="javascript:void(0);" onclick="ViewAll();">
+                      <span class="en">All</span>
+                      <span class="ar">الكل</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="javascript:void(0);" href="javascript:void(0);" onclick="FilterBy('active')">
+                      <span class="en">Course is active</span>
+                      <span class="ar">الشهادات مفعله</span>
+                    </a>
+                </li>
+                <li>
+                  <a href="javascript:void(0);" href="javascript:void(0);" onclick="FilterBy('not-active')">
+                    <span class="en">Course is not active</span>
+                    <span class="ar">الشهادات غير مفعله</span>
+                  </a>
+                </li>
+              </ul>
+          </div>
+
+        </div>
+      </div>
+      <div class="col-md-4 col-sm-4">
+        <div class="forms-search">
+          <input type="text" placeholder="[certification-5]" />
+          <a href="#" class="btn-search"><img src="img/ic_search.png" /></a>
+        </div>
+      </div>
+      <div class="col-md-10" style="font-size: 12px;margin: auto;text-align: center;">[msg_delete]</div>
+    </div>
+    <div class="shadow-reset bg-card col-md-12 col-sm-11">
+        <div class="main-about-text-area">
+          <table class="table"  id="tableOne">
+            <thead class="thead-dark">
+                       <tr>
+                         <th scope="col" style="width:40px;">#</th>
+                         <th scope="col">[certification-6]</th>
+                         <th scope="col">[certification-7]</th>
+                         <th scope="col">[certification-8]</th>
+                         <th scope="col">[certification-9]</th>
+                         <th scope="col">[certification-10]</th>
+                       </tr>
+            </thead>
+            <tbody>[html_data]</tbody>
+            </table>
+        </div>
+    </div>
+
+
+
+
+  </div>
+</section>
+<div class="clear"></div>

@@ -1,0 +1,38 @@
+<div class="row">
+    <div class="col-md-9">
+      <h4 class="fw-bold py-3 mb-4">  [name] </h4>
+    </div>
+    <div class="col-md-3 cell-left" style="display:none;">
+      <a href="[lang]/transaction-edit/[request_id]" class="btn btn-outline-info"><i class='bx bx-edit'></i> 
+        <span class="en">EDIT</span>
+        <span class="ar">تعديل</span>
+      </a>
+    </div>
+</div>
+<div class="col-md-12">
+<div class="card mb-4">
+
+<h5 class="card-header row">
+    <div class="col-md-10"> 
+      <span class="en">Details</span>
+      <span class="ar">التفاصيل</span>
+      <a  class="menu_back" style="display: none;"><i class='bx bx-chevron-left'  class="arrow-back"></i></a></div>
+    <div class="col-md-2 cell-left">
+    <button type="button" class="btn btn-dark" onclick="Print();">
+        <i class="tf-icons bx bx-printer"></i>&nbsp; <span class="ar">طباعه</span>
+        <span class="en">Print</span>
+      </button>
+      <a href="javascript:void(0);" onclick="goBack();" class="btn btn-back btn-sm">
+          <i class="en">Back</i>
+          <i class="ar">العوده</i>
+      </a>
+    </div>
+</h5>
+<div class="card-body">
+<div class="form row"> 
+[html_more_details]
+</div>
+</div>
+
+</div>
+</div>

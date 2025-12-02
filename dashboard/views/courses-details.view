@@ -1,0 +1,275 @@
+<div class="row">
+    <div class="col-md-9">
+      <h4 class="fw-bold py-3 mb-4">  [name] </h4>
+    </div>
+    <div class="col-md-3 cell-left">
+      <a href="[lang]/courses-edit/[request_id]" class="btn btn-outline-info"><i class='bx bx-edit'></i> 
+        <span class="en">EDIT</span>
+        <span class="ar">تعديل</span>
+      </a>
+    </div>
+</div>
+<div class="col-md-12">
+<div class="card mb-4">
+
+<h5 class="card-header row">
+    <div class="col-md-10"> 
+      <span class="en">Details</span>
+      <span class="ar">التفاصيل</span>
+      <a  class="menu_back" style="display: none;"><i class='bx bx-chevron-left'  class="arrow-back"></i></a></div>
+  <div class="col-md-2 cell-left">
+    <button type="button" class="btn btn-dark" onclick="Print();">
+        <i class="tf-icons bx bx-printer"></i>&nbsp; <span class="ar">طباعه</span>
+        <span class="en">Print</span>
+      </button>
+      <a href="javascript:void(0);" onclick="goBack();" class="btn btn-back btn-sm">
+          <span class="en">Back</span>
+          <span class="ar">العوده</span>
+      </a>
+  </div>
+</h5>
+<div class="card-body">
+<div class="form row"> 
+[html_more_details]
+</div>
+</div>
+
+<hr />
+
+<h5 class="card-header row">
+    <div class="col-md-10"> 
+      <span class="en">Lessons</span>
+      <span class="ar">الدروس</span>
+    </div>
+</h5>
+<div class="card-body">
+<div class="table-responsive"> 
+  <table class="table">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>
+        <span class="en">Name</span>
+        <span class="ar">الاسم</span>
+      </th>
+      <th>
+        <span class="en">Publish / Not</span>
+        <span class="ar">الحاله</span>
+      </th>
+      <th>
+        <span class="en">Date Created</span>
+        <span class="ar">تاريخ الانشاء</span>
+      </th>
+      <th>
+        <span class="en">Actions</span>
+        <span class="ar">الاجراءات</span>
+      </th>
+    </tr>
+  </thead>
+  <tbody class="table-border-bottom-0" id="contain_data">[html_lesson]</tbody>
+  </table>
+</div>
+
+<hr />
+<h5 class="card-header row">
+    <div class="col-md-10"> 
+      <span class="en">Students</span>
+      <span class="ar">الطلاب</span>
+    </div>
+</h5>
+<div class="card-body">
+<div class="table-responsive"> 
+  <table class="table">
+  <thead>
+      <tr>
+      <th>#</th>
+      <th><span class="en">Image</span><span class="ar">الصوره</span></th>
+      <th><span class="en">Student</span><span class="ar">الطالب</span></th>
+      <th><span class="en">Email</span><span class="ar">البريد الالكتروني</span></th>
+      <th><span class="en">Mobile</span><span class="ar">الهاتف</span></th>
+      <th><span class="en">Date Created</span><span class="ar">تاريخ الانشاء</span></th>
+      <th><span class="en">Actions</span><span class="ar">الاجراءات</span></th>
+      </tr>
+      </thead>
+      <tbody class="table-border-bottom-0" id="html_students">[html_users]</tbody>
+  </table>
+</div>
+
+<hr />
+
+<h5 class="card-header row">
+    <div class="col-md-10"> 
+      <span class="en">Rating</span>
+      <span class="ar">التعليقات</span>
+    </div>
+</h5>
+<div class="card-body">
+<div class="table-responsive"> 
+  <table class="table">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>
+        <span class="en">User</span>
+        <span class="ar">المستخدم</span>
+      </th>
+      <th>
+        <span class="en">Rating</span>
+        <span class="ar">التقيم</span>
+      </th>
+      <th>
+        <span class="en">Comment</span>
+        <span class="ar">التعليق</span>
+      </th>
+      <th>
+        <span class="en">Status</span>
+        <span class="ar">الحاله</span>
+      </th>
+      <th>
+        <span class="en">Date Created</span>
+        <span class="ar">تاريخ الانشاء</span>
+      </th>
+      <th style="display:none;">
+        <span class="en">Actions</span>
+        <span class="ar">الاجراءات</span>
+      </th>
+      </tr>
+  </thead>
+  <tbody class="table-border-bottom-0" id="contain_data">
+   [html_rating]
+  </tbody>
+  </table>
+</div>
+
+<hr />
+
+<h5 class="card-header row">
+    <div class="col-md-10"> 
+      <span class="en">Zoom Metting</span>
+      <span class="ar">اجتماعات Zoom</span>
+    </div>
+</h5>
+
+<div class="card-body">
+<div class="table-responsive"> 
+  <table class="table">
+  <thead>
+    <tr>
+      <th>#</th>
+            <th>
+              <span class="ar">الاجتماع</span>
+              <span class="en">Zoom Name</span>
+            </th>
+            <th>
+              <span class="en">Active</span>
+              <span class="ar">هل مفعل</span>
+            </th>
+            <th>
+              <span class="en">Date Created</span>
+              <span class="ar">تاريخ الانشاء</span>
+            </th>
+            <th>
+              <span class="en">Actions</span>
+              <span class="ar">الاجراءات</span>
+            </th>
+      </tr>
+  </thead>
+  <tbody class="table-border-bottom-0">[html_zoom]</tbody>
+  </table>
+</div>
+
+<hr />
+
+<h5 class="card-header row">
+    <div class="col-md-10"> 
+      <span class="en">Questions</span>
+      <span class="ar">الاسئله</span>
+    </div>
+</h5>
+
+<div class="card-body">
+<div class="table-responsive"> 
+  <table class="table">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>
+        <span class="en">Video & Image</span>
+        <span class="ar">الفيديو او الصوره </span>
+      </th>
+      <th>
+        <span class="en">Question</span>
+        <span class="ar">السؤال</span>
+      </th>
+      <th>
+        <span class="en">Course</span>
+        <span class="ar">الدوره التدريبية</span>
+      </th>
+      <th>
+        <span class="en">Status</span>
+        <span class="ar">الحاله</span>
+      </th>
+      <th>
+        <span class="en">Date Created</span>
+        <span class="ar">تاريخ الانشاء</span>
+      </th>
+      <th>
+        <span class="en">Actions</span>
+        <span class="ar">الاجراءات</span>
+      </th>
+      </tr>
+  </thead>
+  <tbody class="table-border-bottom-0" id="contain_data">
+   [html_questions]
+  </tbody>
+  </table>
+</div>
+
+
+<hr />
+
+<h5 class="card-header row">
+    <div class="col-md-10"> 
+      <span class="en">Financial records</span>
+      <span class="ar">السجلات الماليه</span>
+    </div>
+</h5>
+
+<div class="card-body">
+<div class="table-responsive"> 
+  <table class="table">
+  <thead>
+    <tr>
+      <th>#</th>
+            <th></th>
+            <th>
+              <span class="en">User</span>
+              <span class="ar">المستخدم</span>
+            </th>
+            <th>
+              <span class="en">Status</span>
+              <span class="ar">حاله الدفع</span>
+            </th>
+            <th>
+              <span class="ar">المبلغ</span>
+              <span class="en">Amount</span>
+            </th>
+            <th>
+              <span class="en">Date created</span>
+              <span class="ar">تاريخ الانشاء</span>
+            </th>
+            <th>
+              <span class="en">Actions</span>
+              <span class="ar">الاجراءات</span>
+            </th>
+      </tr>
+  </thead>
+  <tbody class="table-border-bottom-0">[html_transcations]</tbody>
+  </table>
+</div>
+
+
+
+</div>
+</div>
+ 

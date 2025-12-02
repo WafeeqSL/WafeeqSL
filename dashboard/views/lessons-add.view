@@ -1,0 +1,236 @@
+
+<div class="col-md-12">
+      <div class="card mb-4">
+          <h5 class="card-header row">
+            <div class="col-md-10"> <span> [lessons-add-1] </span><a  class="menu_back" style="display: none;"><i class='bx bx-chevron-left'  class="arrow-back"></i></a></div>
+            <div class="col-md-2 cell-left">
+              <a href="javascript:void(0);" onclick="goBack();" class="btn btn-back btn-sm">العودة</a>
+            </div>
+          </h5>
+      <div class="card-body">
+        <form class="form row" action="[language]/[pagename]" onsubmit="return validate();" method="post" enctype="multipart/form-data">
+        <input type="hidden" id="lang_val" value="[lang]" />
+        <hr />
+
+        <div class="col-md-6">
+          <b>  [lessons-add-2] </b>
+          <input type="text"   id="name_en" name="name_en" data-require="true" data-send="true"  placeholder="" />
+        </div>
+        <div class="col-md-6">
+          <b>  [lessons-add-3] </b>
+          <input type="text"   id="name_ar" name="name_ar"  data-require="true" data-send="true"  placeholder="" />
+        </div>
+
+        <div class="col-md-6">
+          <b>  [lessons-add-4] </b>
+          <select id="courses" name="courses">[html_courses]</select>
+        </div>
+        
+        <div class="col-md-6"> 
+          <b>  [lessons-add-5]  </b>
+        
+          <input type="file" class="fileInp" id="fileInp" onchange="getFile(event)" />
+          <input type="text" id="url" name="url" value="" data-send="true" style="display:none;"/>
+          <div id="ViewVedio"></div>
+          <span class="fileText"></span>
+          <div id="files"></div>
+      
+        </div>
+
+        <div class="col-md-6">
+          <b> [lessons-add-6] </b>
+          <input type="text"   id="duration" name="duration"  data-require="true" data-send="true"  placeholder="يكتب هنا مده الفيديو مثال 02:00" />
+        </div>
+
+        <div class="col-md-6">
+          <b>[lessons-add-8]</b>
+          <button type="button" class="btn btn-primary btn-sm" onclick="OpenUploadFile();">
+            <i class="fa fa-upload"></i> [lessons-add-9]
+          </button>
+          <input type="file" id="file" name="file[]" multiple style="display: none;" data-send="true" onchange="showLessonFiles(event)" accept=".pdf,.doc,.docx,.txt,.zip,.rar,.jpg,.png" />
+          <input type="text" id="old_file" style="display: none;"/>
+          <div id="lessonFilePreview" style="margin-top: 10px; padding: 10px; background: #f8f9fa; border-radius: 4px; display: none;"></div>
+        </div>
+
+        <script type="text/javascript">
+          function OpenUploadFile(){
+            var fileInput = document.getElementById("file");
+            if(fileInput) {
+              fileInput.click();
+            }
+          }
+
+          function showLessonFiles(event) {
+            var files = event.target.files;
+            var previewDiv = document.getElementById("lessonFilePreview");
+
+            if(!previewDiv) return;
+
+            if(files.length > 0) {
+              var fileList = "<strong>Selected Files (" + files.length + "):</strong><br>";
+              for(var i = 0; i < files.length; i++) {
+                var size = (files[i].size / 1024).toFixed(1);
+                fileList += "📎 " + files[i].name + " (" + size + " KB)<br>";
+              }
+              previewDiv.innerHTML = fileList;
+              previewDiv.style.display = "block";
+            } else {
+              previewDiv.style.display = "none";
+            }
+          }
+        </script>
+        
+        <hr />
+        <div class="row justify-content-md-center">
+          <div class="bar">
+              <div class="progress" style="background-color: blue; width: 1px; height: 2px;"></div>
+          </div>
+
+          <div class="uploadPercentage"></div>
+          
+          <p id="msg">[msg]</p>
+          <div class="col-md-2">
+            <input type="button" onclick="uploadImage();"     value="[lessons-add-12]"        class="btn btn-primary btn-1" />
+            <input type="submit" id="submit-btn" value="[lessons-add-7]"  class="btn btn-primary btn-1"    name="save" style="display:none !important;" />
+            <input type="hidden" value="save"   name="saverequest" />
+          </div>
+        </div>
+        </form>
+    </div>
+  </div>
+</div>
+
+
+<script>
+  var fileItem = "";
+  var fileName = "";
+  var percentVal;
+
+  function getFile(e){
+  fileItem = e.target.files[0];
+  fileName = fileItem.name;
+  const fileText = document.querySelector(".fileText");
+  if (fileText) {
+    fileText.innerHTML = fileName;
+  }
+  }
+
+async function uploadImage() {
+    // Language detection
+    let lang_val = $('#lang_val').val();
+    var page_msg = (lang_val == "en") ? arr_message_en.lessonadd : arr_message.lessonadd;
+
+    const buttonElement = event.target;
+    const originalText = buttonElement.value;
+    buttonElement.disabled = true;
+
+    if (!fileItem) {
+        alert(page_msg.video_required);
+        $("#submit-btn").click();
+        buttonElement.disabled = false;
+        return false;
+    }
+
+    // Show upload starting message
+    const msgDiv = document.getElementById("msg");
+    if (msgDiv) {
+        msgDiv.innerHTML = "<p style='color: blue; font-weight: bold;'>📤 " + page_msg.uploading + "</p>";
+    }
+
+    // Get elements like edit lesson
+    const uploadPercentage = document.querySelector(".uploadPercentage");
+    const progress = document.querySelector(".progress");
+
+    // Use your proxy endpoint instead
+    const proxyEndpoint = 'https://wafeeq.com/includes/upload-proxy.php';
+
+    const formData = new FormData();
+    formData.append('file', fileItem);
+
+    const xhr = new XMLHttpRequest();
+
+    xhr.upload.onprogress = (event) => {
+        if (event.lengthComputable) {
+            const percentVal = Math.round((event.loaded / event.total) * 100);
+
+            // Update button text and simple progress bar like edit lesson
+            buttonElement.value = `${percentVal}%`;
+            uploadPercentage.innerHTML = percentVal + "%";
+            progress.style.width = percentVal + "%";
+        }
+    };
+
+    xhr.onload = () => {
+        if (xhr.status >= 200 && xhr.status < 300) {
+            const response = JSON.parse(xhr.response);
+            $("#url").val(response.result.uid);
+
+            // Show success message for video upload
+            const msgDiv = document.getElementById("msg");
+            if (msgDiv) {
+                msgDiv.innerHTML = "<p style='color: green; font-weight: bold;'>✅ " + page_msg.video_success + "</p>";
+            }
+
+            // Show video preview after successful upload
+            const videoId = response.result.uid;
+            const videoPreview = `<iframe src='https://customer-jmbvcz4fd4ept1s6.cloudflarestream.com/${videoId}/iframe' style='border: none' height='200px' width='100%' allow='accelerometer; gyroscope; encrypted-media; picture-in-picture;' allowfullscreen='true'></iframe>`;
+            document.getElementById("ViewVedio").innerHTML = videoPreview;
+
+            // Add a slight delay before showing lesson creation message and closing modal
+            setTimeout(() => {
+                if (msgDiv) {
+                    msgDiv.innerHTML = "<p style='color: green; font-weight: bold;'>🎉 " + page_msg.complete_success + "</p>";
+                }
+                $("#submit-btn").click();
+
+                // Close modal after successful lesson creation
+                setTimeout(() => {
+                    $('.modal').modal('hide');
+                    $('.modal-backdrop').remove();
+                    $('body').removeClass('modal-open');
+                }, 1500);
+            }, 1000);
+        } else {
+            const msgDiv = document.getElementById("msg");
+            if (msgDiv) {
+                msgDiv.innerHTML = "<p style='color: red; font-weight: bold;'>❌ " + page_msg.upload_failed + "</p>";
+            }
+        }
+
+        // Reset button like edit lesson
+        buttonElement.disabled = false;
+        buttonElement.value = originalText;
+    };
+
+    xhr.onerror = () => {
+        // Show error message
+        const msgDiv = document.getElementById("msg");
+        if (msgDiv) {
+            msgDiv.innerHTML = "<p style='color: red; font-weight: bold;'>❌ " + page_msg.upload_error + "</p>";
+        }
+
+        // Reset button like edit lesson
+        buttonElement.disabled = false;
+        buttonElement.value = originalText;
+    };
+
+    xhr.open("POST", proxyEndpoint, true);
+    xhr.send(formData);
+}
+
+function validate() {
+    // Basic validation for required fields
+    const nameEn = document.getElementById('name_en').value.trim();
+    const nameAr = document.getElementById('name_ar').value.trim();
+    const duration = document.getElementById('duration').value.trim();
+
+    if (!nameEn || !nameAr || !duration) {
+        alert('Please fill in all required fields');
+        return false;
+    }
+
+
+    return true;
+}
+
+</script>

@@ -1,0 +1,39 @@
+<html lang="[language]">
+<head>
+    <base href="[url_host]" target="_self">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="Reem Shwky , I am a developer and desginer website and app ANDROID and app IOS , my email = eng.reem.shwky@gmail.com">
+    <meta name="generator" content="Version 1.0">
+    <title> [title] </title>
+    <meta name="description" content="[description]" />
+    <meta name="keywords"    content="[keywords]">
+    
+    <link rel="shortcut icon" type="image/x-icon" href="img/ico/favicon.ico">
+	<link rel="stylesheet" href="css/bootstrap.min.css"    />
+    <!-- <link rel="stylesheet" href="css/animate.min.css"      /> -->
+    <link rel="stylesheet" href="css/owl.carousel.css"     />
+    <link rel="stylesheet" href="css/owl.theme.css"        />
+  	<link rel="stylesheet" href="css/style-login.css"      />
+    <script src="js/jquery.js"></script>
+    <script src="ajax/general.js"></script>
+</head>
+<body>
+<header class="">
+    <div class="container">
+        <div class="getstarted">
+        <a href="[language]/home">
+            [header-forms-1]
+        </a>
+        </div>
+    </div>
+</header>
+<style>
+.page-title-bar {
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+    margin-top: 20px !important;
+    margin-bottom: 20px !important;
+}
+</style>

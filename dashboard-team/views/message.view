@@ -1,0 +1,49 @@
+<section id="sec2" class="hidden-section scroll-con-sec bot-element">
+  <div class="container">
+    <div class="row">
+      <div class="section-title fl-wrap">
+        <h3> [message-3] </h3>
+        <p>  [message-5] </p>
+      </div>
+    </div>
+
+    <div class='row'><div class="col-md-11 col-sm-11">[msg_delete]</div></div>
+    
+    <div class="margin-bottom-40">
+      <div class="col-md-6 col-sm-6"></div>
+      <div class="col-md-6 col-sm-6">
+        <div class="forms-search">
+          <input type="text" placeholder="[message-7]" />
+          <a href="#" class="btn-search"><img src="img/ic_search.png" /></a>
+        </div>
+      </div>
+    </div>
+    <div class=" col-md-12 col-sm-12">
+        <div class="main-about-text-area">
+
+              <table class="table table-bordered table-striped table-responsive-stack"  id="tableOne">
+                    <thead class="thead-dark">
+                       <tr>
+                         <th scope="col">#</th>
+                         <th scope="col">[message-8]</th>
+                         <th scope="col">[message-9]</th>
+                         <th scope="col">[message-10]</th>
+                         <th scope="col">[message-11]</th>
+                         <th scope="col">[message-12]</th>
+                       </tr>
+                    </thead>
+                    <tbody>[html_message]</tbody>
+                 </table>
+    </div>
+  </div>
+    <div class="sec-number">01.</div>.
+  </div>
+</section>
+<div class="clear"></div>
+
+
+<script>
+function OpenModelDelete(id){
+	document.getElementById("id_delete").value = id;
+}
+</script>

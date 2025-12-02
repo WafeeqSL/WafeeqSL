@@ -1,0 +1,127 @@
+<div class="row">
+    <div class="col-md-10">
+      <h4 class="fw-bold py-3 mb-4"> [contactus-2]
+        <div class="filter-bth">
+          <a href="javascript:void(0);" onclick="ViewAll();" class="btn btn-outline-info">
+             [contactus-6]
+          </a>
+          <a href="javascript:void(0);" onclick="FilterBy('rent')" class="btn btn-outline-warning">
+            [contactus-11]
+          </a>
+          <a href="javascript:void(0);" onclick="FilterBy('not-rent')" class="btn btn-outline-warning">
+            [contactus-17]
+          </a>
+          
+        </div>
+        
+      </h4>
+    </div>
+  </div>
+
+  <br />
+  <div>
+  <div class="card">
+    <h5 class="card-header row">
+      <div class="col-md-3">
+        <div class="navbar-nav ">
+          <div class="nav-item d-flex align-items-center box-search">
+            <i class="bx bx-search fs-4 lh-0"></i>
+            <input type="text" id="s_word" class="form-control border-0 shadow-none" placeholder="[contactus-7]" aria-label="[contactus-7]">
+          </div>
+          <p id="s_result"></p>
+        </div>
+      </div>
+      <div class="col-md-9 cell-left">
+        <div class="btn-group">
+          <button type="button" class="btn btn-outline-info dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class='bx bx-sort-a-z' ></i> [contactus-16]
+          </button>
+          <ul class="dropdown-menu" >
+            <li><a class="dropdown-item" href="javascript:void(0);" onclick="Sort('asc');">من الاحدث الي الاقدم</a></li>
+            <li><a class="dropdown-item" href="[lang]/[pagename]/asc">  [contactus-27] </a></li>
+          </ul>
+        </div>
+        <div class="btn-group" >
+          <button type="button" class="btn btn-outline-info dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class='bx bx-filter-alt'></i>  [contactus-18]
+          </button>
+          <ul class="dropdown-menu" >
+            <li><a class="dropdown-item" href="javascript:void(0);" onclick="ViewAll();">الكل</a></li>
+            <li><a class="dropdown-item" href="javascript:void(0);" onclick="FilterBy('active')">الفئات مفعله</a></li>
+            <li><a class="dropdown-item" href="javascript:void(0);" onclick="FilterBy('not-active')">الفئات غير مفعله</a></li>
+          </ul>
+        </div>
+        <div class="btn-group" >
+          <button type="button" class="btn btn-outline-info dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class='bx bx-border-all'></i> [contactus-19]
+          </button>
+          <ul class="dropdown-menu" >
+            <li><a class="dropdown-item" href="javascript:void(0);" onclick="gridView('table')">جدول</a></li>
+            <li><a class="dropdown-item" href="javascript:void(0);" onclick="gridView('grid')">مربعات</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-md-10" style="font-size: 12px;margin: auto;text-align: center;">[msg_delete]</div>
+    </h5>
+    <div class="table-responsive ">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>[contactus-10]</th>
+            <th>[contactus-20]</th>
+            <th>[contactus-8]</th>
+            <th>[contactus-9]</th>
+            <th>[contactus-21]</th>
+            <th>[contactus-12]</th>
+            <th>[contactus-13]</th>
+          </tr>
+        </thead>
+        <tbody class="table-border-bottom-0" id="contain_data">
+          [html_data]
+        </tbody>
+      </table>
+    </div>
+
+    <div id="loading"></div>
+  </div>
+  </div>
+<br /><br />
+      
+
+<div id="m_details" class="modal">
+  <div class="modal-content-del" style="height: 100%; overflow-x: scroll;">
+    <div class="modal-body">
+      <a onclick="closeModal();"><img src="img/close.svg" style="width: 30px; float: left; left: 20px; top: 5px; position: absolute;" /></a>
+       
+      <h2 class="modal_title"> تفاصيل سريعه </h2>
+      <div class="page-profile-display row" id="details_"></div>
+    </div>
+  </div>
+</div>
+
+<div
+  class="offcanvas offcanvas-start"
+  tabindex="-1"
+  id="offcanvasStart"
+  aria-labelledby="offcanvasStartLabel"
+>
+  <div class="offcanvas-header">
+    <h5 id="offcanvasStartLabel" class="offcanvas-title">المنتجات</h5>
+    <button
+      type="button"
+      class="btn-close text-reset"
+      data-bs-dismiss="offcanvas"
+      aria-label="Close"
+    ></button>
+  </div>
+  <div class="offcanvas-body mx-0 flex-grow-0" id="display_more_data"> <!--  my-auto -->
+    <p class="text-center">
+     ( 0 ) عدد المنتجات التي تخص هـذه الفئه 
+    </p>
+   
+  </div>
+</div>
+
+<div class="layout-overlay layout-menu-toggle"></div>
+</div>

@@ -1,0 +1,422 @@
+
+<script src="ajax/certification-add.js" ></script>
+<script src="ajax/course-rating-add.js" ></script>
+<script src="ajax/course-add.js" ></script>
+<script src="ajax/lesson-viwed-add.js" ></script>
+
+<div class="[class_notfound]" >
+<div class="page-title-bar page-title-bar-01">
+	<div class="page-title-bar-inner">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item tool"   data-file-ar="home-ar.gif" data-file-en="home-en.gif"><a href="[lang]/home">[course-details-1]</a></li>
+                <li class="breadcrumb-item tool"   data-file-ar="courses-ar.gif" data-file-en="courses-en.gif"><a href="[lang]/courses">[course-details-2]</a></li>
+            </ol>
+            </nav>
+        </div>
+
+		<div class="container">
+			<div class="row row-xs-center">
+				<div class="col-md-12">
+					<div class="page-title-bar-heading">
+				        <h1 class="heading"> [course-details-25]  </h1>			
+                    </div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="container">
+    <div class="not-found-result">
+        <img src="img/not-found.svg" />
+        <p>[course-details-26]</p>
+    </div>
+</div>
+
+</div>
+
+
+<div class="[class_found]" >
+<div class="page-title-bar page-title-bar-01">
+	<div class="page-title-bar-inner">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item tool"   data-file-ar="home-ar.gif" data-file-en="home-en.gif"><a href="[lang]/home">[course-details-1]</a></li>
+                <li class="breadcrumb-item tool"   data-file-ar="courses-ar.gif" data-file-en="courses-en.gif"><a href="[lang]/courses">[course-details-2]</a></li>
+                <li class="breadcrumb-item active" aria-current="page">[course-name]</li>
+            </ol>
+            </nav>
+        </div>
+
+		<div class="container">
+			<div class="row row-xs-center">
+				<div class="col-md-12">
+					<div class="page-title-bar-heading">
+				        <h1 class="heading"> [course-name] </h1>			
+                    </div>
+				</div>
+			</div>
+		</div>
+        <div id="course-payment-buttons">
+
+        <a class="btn btn-out-thrid"  onclick="openPay();" style="[class-start]"> [course-details-24] </a>
+        <a class="btn btn-out-four" href="[lang]/pay-sadad/[course-id]" style="[class-not-paid]">
+            <span class="en">Complete Pay Now</span>
+            <span class="ar">استكمال عمليه الدفع الان</span>
+        </a>
+        </div>
+
+	</div>
+</div>
+
+
+<section class="container">
+
+<div class="row row-xs-center">
+<div class="col-md-8 course-details">
+<div class="[course_not_login]">
+    <img src="[course-image]" class="img-course" />
+    <br />
+</div>
+
+<div class="[course_login]">
+<video id="my-video-start" class="video-js" controls="true" preload ="auto" width= "100%" height= "auto" autoPlay={true}  data-setup="{}">
+    <source src="[video_intro]" type="video/mp4" /> 
+    <p class="vjs-no-js">
+    To view this video please enable JavaScript, and consider upgrading to a web browser that
+    <a href="https://videojs.com/html5-video-support/" target="_blank">supports HTML5 video</a>
+   </p>
+</video>
+</div>
+
+<h5 class="cat">[course-details-3] <a href="[category-link]">[category-name]</a></h5>
+<h3> [course-details-4]  </h3>
+<p> [course-includes] </p>
+
+<hr />
+
+<h3>[course-details-5] </h3>
+<p><img src="img/timer.svg"         class="icon" /><b> [course-details-6]  </b> : [minutes] </p>
+<p><img src="img/date-2.svg"        class="icon" /><b> [course-details-7]  </b> : [course-datecreated]</p>
+<p><img src="img/certificate.svg"   class="icon" /><b> [course-details-10] </b> : [course-certification] </p>
+
+<hr />
+<h3> [course-details-16] </h3>
+
+<div class="lessons-details">
+    <ul> [html_lessons] </ul>
+</div>
+
+<div style="[html_zoom_style]">
+<hr />
+<h3> 
+    <span class="en">Zoom Metting</span> 
+    <span class="ar">اجتماع Zoom</span> 
+</h3>
+
+<div class="lessons-details">
+    <ul> [html_zoom] </ul>
+</div>
+</div>
+<div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width:550px !important;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">Modal title</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body"></div>
+        </div>
+    </div>
+</div>
+
+<input type="hidden" id="lesson_id" value="0"       />
+<input type="hidden" id="lang_val"  value="[lang]"  />
+<div id="loading-lesson-viwed"></div>
+<script>
+
+var staticBackdrop = document.getElementById('staticBackdrop')
+staticBackdrop.addEventListener('show.bs.modal', function (event) {
+
+var video_start = document.getElementById("my-video-start");
+video_start.pause();
+video_start.currentTime = 0;
+
+  var button = event.relatedTarget
+  var lesson_name       = button.getAttribute('data-lesson-name');
+  var lesson_video      = button.getAttribute('data-bs-video');
+  var lesson_paid       = button.getAttribute('data-bs-paid');
+  var lesson_id         = button.getAttribute('data-bs-lesson-id');
+  document.getElementById("lesson_id").value = lesson_id;
+
+  var modalTitle        = staticBackdrop.querySelector('.modal-title')
+  var modalBodyInput    = staticBackdrop.querySelector('.modal-body');
+
+  modalTitle.textContent = lesson_name;
+  if(lesson_paid == "0"){
+    let html_video  = '';
+    html_video  = '<center><video id="my-video" class="video-js" controls="true" onended="finishedVideo();" ';
+    html_video += ' preload ="auto" width= "500" height  = "264" autoPlay={true} //poster  ="img/loading.gif" ';
+    html_video += 'data-setup="{}">';
+    html_video += '<source src="https://customer-jmbvcz4fd4ept1s6.cloudflarestream.com/'+ lesson_video + '/manifest/video.m3u8" type="application/x-mpegURL" /> ';
+    html_video += '<p class="vjs-no-js">';
+    html_video += 'To view this video please enable JavaScript, and consider upgrading to a web browser that';
+    html_video += '<a href="https://videojs.com/html5-video-support/" target="_blank">supports HTML5 video</a>';
+    html_video += '</p>';
+    html_video += '</video></center>';
+    modalBodyInput.innerHTML = html_video;
+    setTimeout(function(){initVid('my-video');},500);
+  }else{
+    modalBodyInput.innerHTML = '<p class="not-allow"> <img src="img/warning.svg" /> [course-details-17] </p>';
+  }
+  
+})
+
+function initVid(id_name){
+    let vid = document.getElementById("my-video");
+    vid.play();
+    //myPlayer = videojs(id_name);
+}
+
+function finishedVideo(){
+    lessonADD();
+}
+
+</script>
+
+    <hr />
+    <h3> [course-details-8]     </h3>
+    <p>  [course-desscription]  </p>
+    <hr />
+
+    <h3> [course-details-9] </h3>
+    <p>  [course-condition]  </p>
+                
+    <div id="loading-msg"></div>
+
+<input type="hidden" id="user_id"           value="[user-id]"       data-require="true" data-send="true"   /> 
+<input type="hidden" id="course_id"         value="[course-id]"     data-require="true" data-send="true"   />
+<input type="hidden" id="web_url"           value="[web-url]"       data-require="true" data-send="true"   />
+<input type="hidden" id="amount"            value="[course-price]"  data-require="true" data-send="true"   />
+<div class="[course_login]">
+    
+    <a class="btn btn-out-four" href="[lang]/pay-sadad/[course-id]" style="[class-not-paid]">
+        <span class="en">Complete Pay Now</span>
+        <span class="ar">استكمال عمليه الدفع الان</span>
+    </a>
+
+    <a class="btn btn-out-thrid"            onclick="openPay();"  style="display: inline-block; padding: 10px 40px; [class-start]">[course-details-14]</a>
+    <a class="btn btn-out-primary btn-more" onclick="saveCertification();" style="display: inline-block; padding: 10px 40px; margin-top: 14px; min-width:200px; [class-start]">[course-details-22]</a>
+</div>
+<div>[message_not_subscribe]</div>
+<div id="loading-certification"></div>
+
+<div class="row rating-course">
+    <div class="col-md-12">
+        <h3>[comment-number]  [course-details-23]</h3>
+        <div class="comments" id="comment_txt">
+            [comment-course]
+            
+        </div>
+
+        <div class="comx-form">
+            <h4 class="head-2">[course-details-21]</h4>
+            <form class="form">
+                <input type="hidden"  id="course_rating_id" name="course_rating_id"    value="[course-id]"  data-require="true" data-send="true"   />
+                <input type="hidden"  id="user_rating_id"   name="user_rating_id"      value="[user-id]"    data-require="true" data-send="true" />
+              
+                <textarea name="comment" id="comment"   placeholder="[course-details-20]" data-require="true" data-send="true"></textarea>
+
+                <label name="name">[course-details-19]</label>
+                <div id="divRating" class="rating_comm">
+                    <span id="spanRatingAwful"     title="5" >☆</span>
+                    <span id="spanRatingPoor"      title="4" >☆</span>
+                    <span id="spanRatingFair"      title="3" >☆</span>
+                    <span id="spanRatingGood"      title="2" >☆</span>
+                    <span id="spanRatingExcellent" title="1" >☆</span>
+                </div>
+
+                <button type="button" class="btn btn-primary" onclick="ADDRatingCourse();">[course-details-18]</button>
+                
+                <div id="loading-comment"></div>
+                <div id="msg_result"></div>
+            </form>
+    </div>
+    </div>
+</div>
+</div>
+
+<div class="col-md-4">
+    <div class="row course-owner">
+            <div class="col-md-3"><img  class="team-img" src="[team-image]" /></div> 
+            <div class="col-md-9">
+                <div class="rating">
+                    <img src="img/star.svg" class="img-rat" />
+                    <img src="img/star.svg" class="img-rat" />
+                    <img src="img/star.svg" class="img-rat" />
+                    <img src="img/star.svg" class="img-rat" />
+                    <img src="img/star.svg" class="img-rat" />
+                </div>
+                <a href="#"><h3>[team-name]<h3></a>
+                <p class="team-desc">[team-about]</p>
+            </div>
+        <hr />
+
+            <div class="course-widget">
+
+                    <div class="row item">
+                        <div class="col-md-5">
+                            <span class="en">Course Level</span>
+                            <span class="ar">مستوي الدوره التدربية</span>
+                        </div>
+                        <div class="col-md-7">[course-level]</div>
+                    </div>
+                    <hr />
+                
+                    <div class="row item">
+                        <div class="col-md-5">
+                            <span class="en">Course Language</span>
+                            <span class="ar">اللغة الدوره التدربية</span>
+                        </div>
+                        <div class="col-md-7">[course-language]</div>
+                    </div>
+                    <hr />
+
+
+                            <div class="row item">
+                                <div class="col-md-5">[course-details-11]</div>
+                                <div class="col-md-7">[team-jobname]</div>
+                            </div>
+                            <hr />
+
+                            <div class="row item">
+                                <div class="col-md-5">[course-details-13]</div>
+                                <div class="col-md-7">[team-num-courses]</div>
+                            </div>
+                           
+                            <hr />
+
+                            <div class="row item">
+                                <div class="col-md-5">[course-details-12]</div>
+                                <div class="col-md-7">[team-datecreated]</div>
+                            </div>
+                    </div>
+
+
+
+    </div>
+</div>
+
+</div>
+</section>
+</div>
+
+
+<br />
+<br />
+<!-- <hr /> -->
+
+
+ <section class="tp-course-details-2-related-area pb-80">
+    <div class="container">
+        <div class="tp-course-details-2-related-border"></div>
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="tp-course-details-2-related-heading pt-80">
+                <br />
+                <h3 class="tp-course-details-2-related-title">[course-details-35]</h3>
+                <p>[course-num]+ [course-details-17]</p>
+                </div>
+            </div>
+        </div>
+        <div class="row qual-height-row d-flex flex-wrap courses">[html_courses]</div>
+    </div>
+</section>
+
+
+
+<button data-bs-toggle="modal" data-bs-target="#payModal" data-bs-paid="1" id="openPayModal" class="openPayModal hide">Open Pay</button>
+<div class="modal fade" id="payModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="payModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width:550px !important;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="payModalLabel"> [course-details-27] </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <ul class="list-price">
+                    <li class="active" data-price="[course-price]">
+                        <h5 class="title"> [course-details-28] </h5>
+                        <p class="price">[course-price] <span>  [course-details-29] </span></p>
+
+                        <small> [course-details-30] </small>
+                    </li>
+                    <li data-price="29" style="display:none !important;">
+                        <h5 class="title"> [course-details-31] </h5>
+                        <p class="price">29 <span> [course-details-29] </span></p>
+
+                        <small>  [course-details-32] </small>
+                    </li>
+                </ul>
+
+                <p><span> [course-details-33]  </span> 
+                    <ul class="list-pay">
+                        <li><img src="img/Mada-knet.svg" /></li>
+                        <li><img src="img/NAPS.svg"       class="small" /></li>
+                        <li><img src="img/google-pay.svg" class="small-2" /></li>
+                        <li><img src="img/visa-card.svg" /></li>
+                    </ul>
+                </p>
+            </div>
+            <div class="modal-footer" >
+                <p id="loading-pay"></p>
+                <button type="button" class="btn btn-pay" onclick="goPay();"> [course-details-34] <span id="price_pay"> [course-price] </span> [course-details-29] </button>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+$( document ).ready(function() {
+  $(".list-price li").click(function(){
+    $(".list-price li").removeClass("active");
+    var price = $(this).attr("data-price");
+    $(this).addClass("active");
+
+    $("#price_pay").html( price );
+    ("#amount").val( price );
+  });
+});
+
+function openPay(){
+    if($("#user_id").val() == "0" ){
+        location.href = "[lang]/login";
+    }
+    else
+    $("#openPayModal").click();
+}
+function goPay(){
+   $(".btn-pay").css("display","none");
+   courseADD();
+}
+function scrollToDiv() {
+    var targetOffset = $('#course-payment-buttons').offset().top; // Get div's top position
+    var windowHeight = $(window).height(); // Get window height
+    var elementHeight = $('#course-payment-buttons').outerHeight(); // Get element height
+    var scrollToPosition = targetOffset - (windowHeight / 2) + (elementHeight / 2); 
+
+    $('html, body').animate({ scrollTop: scrollToPosition }, 500); // Smooth scroll
+}
+</script>
+
+
+
+
+
+ <br />
+ <br />
+ <br />
+ <br />
+ <br />

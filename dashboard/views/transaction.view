@@ -1,0 +1,204 @@
+<div class="row">
+    <div class="col-md-10">
+      <h4 class="fw-bold py-3 mb-4">  <span class="en">Transaction</span>
+      <span class="ar">عمليات الدفع</span>
+        <div class="filter-bth">
+          <a href="[lang]/[pagename]" class="btn btn-outline-info">
+            <span class="en">All</span>
+            <span class="ar">الكل</span>
+          </a>
+          <a href="[lang]/[pagename]/paid" class="btn btn-outline-warning">
+            <span class="en">Paid</span>
+            <span class="ar">عمليه الدفع ناجحه</span>
+          </a>
+          <a href="[lang]/[pagename]/not-paid" class="btn btn-outline-warning">
+            <span class="en">Not Paid</span>
+            <span class="ar">عمليه الدفع فاشله</span>
+          </a>
+        </div>
+        
+      </h4>
+    </div>
+    <div class="col-md-2 cell-left" style="display:none;">
+      <a href="[lang]/transaction-add" class="btn btn-outline-info"><i class='bx bx-plus'></i> [transaction-6] </a>
+    </div>
+  </div>
+
+  <br />
+  <div>
+  <div class="card">
+    <h5 class="card-header row">
+      <div class="col-md-3">
+        <div class="navbar-nav ">
+<form class="app-search" style="display:inline-block;" action="[language]/[pagename]" method="post">
+  <div class="nav-item d-flex align-items-center box-search">
+    <button class="btn input-group-text" type="submit" onclick="SearchKey();" style="padding:0px;">
+      <i class="bx bx-search fs-4 lh-0"></i>
+    </button>
+    <input type="search" name="keywords" id="keywords" class="form-control border-0 shadow-none" placeholder="[transaction-7]" aria-label="[transaction-7]">
+    <input class="submit" type="submit" value="Search" id="submitsearch" style="display:none;">
+  </div>
+</form>
+<script>
+  var input = document.getElementById("keywords");
+  input.addEventListener("keyup", function(event) {              
+    if (event.keyCode === 13) {
+      event.preventDefault();
+      document.getElementById("submitsearch").click();
+    }
+  });
+
+  function SearchKey(){
+    document.getElementById("submitsearch").click();
+  }
+</script>
+
+        </div>
+      </div>
+      <div class="col-md-9 cell-left">
+        <div class="btn-group">
+          <button type="button" class="btn btn-outline-info dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class='bx bx-sort-a-z' ></i> 
+            <span class="en">Sort</span>
+            <span class="ar">الترتيب</span>
+          </button>
+          <ul class="dropdown-menu" >
+            <li>
+            <a class="dropdown-item" href="[lang]/[pagename]/desc">  
+              <span class="en">From newest to oldest</span>
+              <span class="ar"> من الاحدث الي الاقدم </span> 
+            </a>
+            </li>
+            <li>
+            <a class="dropdown-item" href="[lang]/[pagename]/asc"> 
+              <span class="en">From oldest to newest</span>
+              <span class="ar"> من الاقدم الي الاحدث </span> 
+            </a>
+            </li>
+          </ul>
+        </div>
+        <div class="btn-group" >
+          <button type="button" class="btn btn-outline-info dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class='bx bx-filter-alt'></i>  
+            <span class="en">Filter </span> 
+            <span class="ar">تصفيه </span> 
+          </button>
+          <ul class="dropdown-menu" >
+            <li><a class="dropdown-item" href="[lang]/[pagename]">
+              <span class="en">All</span>
+              <span class="ar">الكل</span>
+            </a></li>
+            <li><a class="dropdown-item" href="[lang]/[pagename]/paid">  
+              <span class="en">Paid</span>
+              <span class="ar"> الدفع ناجحه</span>
+            </a></li>
+            <li><a class="dropdown-item" href="[lang]/[pagename]/not-paid"> 
+              <span class="en">Not Paid</span>
+              <span class="ar"> الدفع فاشله</span>
+            </a></li>
+          </ul>
+        </div>
+        <div class="btn-group" style="display:none;">
+          <button type="button" class="btn btn-outline-info dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class='bx bx-border-all'></i> 
+              <span class="en">Display View</span>
+              <span class="ar"> طريقه العرض</span>
+          </button>
+          <ul class="dropdown-menu" >
+            <li><a class="dropdown-item" href="javascript:void(0);" onclick="gridView('table')">
+              <span class="en">Table</span>
+              <span class="ar">جدول</span>
+            </a></li>
+            <li><a class="dropdown-item" href="javascript:void(0);" onclick="gridView('grid')">
+              <span class="en">Grid</span>
+              <span class="ar">مربعات</span>
+            </a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-md-10" style="font-size: 12px;margin: auto;text-align: center;">[msg_delete]</div>
+      <div class="col-md-10" style="font-size: 12px;margin: auto;text-align: center;"><p id="s_result">[msg_search]</p></div>
+
+    </h5>
+    <div class="table-responsive ">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th></th>
+            <th>
+              <span class="en">User</span>
+              <span class="ar">المستخدم</span>
+            </th>
+            <th>
+              <span class="en">Course</span>
+              <span class="ar">الدوره التدريبية</span>
+            </th>
+            <th>
+              <span class="en">Status</span>
+              <span class="ar">حاله الدفع</span>
+            </th>
+            <th>
+              <span class="ar">المبلغ</span>
+              <span class="en">Amount</span>
+            </th>
+            <th>
+              <span class="en">Date created</span>
+              <span class="ar">تاريخ الانشاء</span>
+            </th>
+            <th>
+              <span class="en">Actions</span>
+              <span class="ar">الاجراءات</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody class="table-border-bottom-0" id="contain_data">
+          [html_data]
+        </tbody>
+      </table>
+    </div>
+
+<div class="row row-cols-1 row-cols-sm-2 row-cols-md-5 g-4" id="grid-view" style="padding: 20px;">[html_grid]</div>
+    <div id="loading"></div>
+  </div>
+  </div>
+<br /><br />
+      
+
+<div id="m_details" class="modal">
+  <div class="modal-content-del" style="height: 100%; overflow-x: scroll;">
+    <div class="modal-body">
+      <a onclick="closeModal();"><img src="img/close.svg" style="width: 30px; float: left; left: 20px; top: 5px; position: absolute;" /></a>
+       
+      <h2 class="modal_title"> تفاصيل سريعه </h2>
+      <div class="page-profile-display row" id="details_"></div>
+    </div>
+  </div>
+</div>
+
+<div
+  class="offcanvas offcanvas-start"
+  tabindex="-1"
+  id="offcanvasStart"
+  aria-labelledby="offcanvasStartLabel"
+>
+  <div class="offcanvas-header">
+    <h5 id="offcanvasStartLabel" class="offcanvas-title">المنتجات</h5>
+    <button
+      type="button"
+      class="btn-close text-reset"
+      data-bs-dismiss="offcanvas"
+      aria-label="Close"
+    ></button>
+  </div>
+  <div class="offcanvas-body mx-0 flex-grow-0" id="display_more_data"> <!--  my-auto -->
+    <p class="text-center">
+     ( 0 ) عدد المنتجات التي تخص هـذه المقابله 
+    </p>
+   
+  </div>
+</div>
+
+<div class="layout-overlay layout-menu-toggle"></div>
+</div>

@@ -1,0 +1,65 @@
+<section id="sec2" class="hidden-section scroll-con-sec bot-element">
+
+<script>
+function ChangeActiveEn(){
+  var radio_en = $("input[name='radio_en']:checked").val();
+  var radio_ar = $("input[name='radio_ar']:checked").val();
+  if(typeof radio_en === 'undefined') {
+    document.getElementById("lang_ar").checked = true;
+  }else{
+    document.getElementById("lang_ar").checked = false;
+  }
+}
+
+function ChangeActiveAr(){
+  var radio_en = $("input[name='radio_en']:checked").val();
+  var radio_ar = $("input[name='radio_ar']:checked").val();
+  if(typeof radio_ar === 'undefined') {
+    document.getElementById("lang_en").checked = true;
+  }else{
+    document.getElementById("lang_en").checked = false;
+  }
+}
+</script>
+
+  <div class="container">
+    <div class="row">
+    <div class="section-title fl-wrap">
+      <h3>[setting-language-3]</h3>
+      <p>[setting-language-4]</p>
+    </div>
+    </div>
+    <div class="container">
+      <div class=" row justify-content-md-center ">
+      <form action="[language]/setting-language" method="post" enctype="multipart/form-data">
+          <div class="fl-wrap Forms">
+            <div class="col-lg-5">[setting-language-5]</div>
+            <div class="col-lg-5"><label class="switch">
+                <input type="checkbox" id="lang_en" value="en" name="radio_en" [ch_en] onclick="ChangeActiveEn();" />    <!-- checked -->
+                <span class="slider round"></span>
+              </label>
+              </div>
+
+              <div class="col-lg-5">[setting-language-6]</div>
+              <div class="col-lg-5"><label class="switch">
+                <input type="checkbox" id="lang_ar" value="ar" name="radio_ar" [ch_ar] onclick="ChangeActiveAr();" />
+                <span class="slider round"></span>
+              </label>
+              </div>
+             
+            </div>
+
+          
+          <p>[msg]</p>
+            <input type="submit" value="[setting-language-7]" name="save" class="btn  fl-btn color-bg" />
+            <input type="hidden" value="save"  name="updatelang" />
+
+            
+          </div>
+      </form>
+      </div>
+    </div>
+  </div>
+</section>
+<br/><br/><br/>
+<div class="clear"></div>

@@ -1,0 +1,115 @@
+<section id="sec2" class="hidden-section scroll-con-sec bot-element">
+<script>
+function validate_personal(){
+    var err_name_en = ""; var err_name_ar = "";  var err_address = "";     var err_mobile = "";
+    var msg = document.getElementById("msg");
+    msg.innerHTML = "";
+
+    var name_en = document.getElementById("name_en");
+    if(name_en.value == ""){
+      $('#name_en').addClass('err_input');        err_name_en = "Name ( english ) is empty";
+    }else{
+      $('#name_en').removeClass('err_input');     err_name_en = "";
+    }
+
+    var name_ar = document.getElementById("name_ar");
+    if(name_ar.value == ""){
+      $('#name_ar').addClass('err_input');        err_name_ar = "Name ( arabic ) is empty";
+    }else{
+      $('#name_ar').removeClass('err_input');     err_name_ar = "";
+    }
+
+    var mobile = document.getElementById("mobile");
+    if(mobile.value == ""){
+      $('#mobile').addClass('err_input');        err_mobile = "Phone is empty";
+    }else{
+      $('#mobile').removeClass('err_input');      err_mobile = "";
+    }
+
+    var address = document.getElementById("address");
+    if(address.value == ""){
+      $('#address').addClass('err_input');        err_address = "Address is empty";
+    }else{
+      $('#address').removeClass('err_input');     err_address = "";
+    }
+
+
+    if(err_fname != "" || err_lname != "" || err_mobile != "" ){
+            msg.innerHTML +=  "<p class='p_err'>" + err_name_en + "</p>";
+            msg.innerHTML +=  "<p class='p_err'>"+ err_name_ar +"</p>";
+            msg.innerHTML +=  "<p class='p_err'>"+ err_mobile +"</p>";
+          return false;
+    }else{
+      msg.innerHTML +='<div class="loader"></div>';
+      return true;
+    }
+}
+</script>
+  <div class="container">
+    <div class="row">
+    <div class="section-title fl-wrap">
+      <h3>[edit-3]</h3>
+      <p>[edit-4]</p>
+    </div>
+    </div>
+    <div class="row">
+    <form action="[language]/edit" method="post" onsubmit="return validate();" enctype="multipart/form-data">
+      <div class=" col-md-5 col-sm-5">
+          <div class="dec-img fl-wrap">
+          
+            <a  href="javascript:void(0);" class="btn-upload" onclick="OpenUploadimage();"> <img src="img/forms/upload-photo.svg" /> Change Image</a>
+            <input type="file" id="image" name="image" onchange="loadImage(event);"  multiple class="hidden"/>
+            <input type="hidden" name="old_image" id="old_image" value="[old_image]" />
+            <div id="output-image"><img src="../[old_image]" class="respimg" alt="edit profile"></div>
+
+          </div>
+          
+      </div>
+      <div class=" col-md-6 col-sm-6">
+          <div class="main-about fl-wrap Forms">
+            <div>
+              <label for="name_en">[edit-5]</label>
+              <input type="text" value="[name_en]" id="name_en" name="name_en" class="name" />
+            </div>
+
+            <div>
+              <label for="name_ar">[edit-6]</label>
+              <input type="text" value="[name_ar]" id="name_ar" name="name_ar" class="name" />
+            </div>
+
+            <div>
+              <label for="mobile">[edit-7]</label>
+              <input type="text" value="[mobile]" id="mobile" name="mobile" class="mobile" />
+            </div>
+
+            <div>
+              <label for="address">[edit-8]</label>
+              <input type="text" value="[address]" id="address" name="address" class="address" />
+            </div>
+
+            <div class="col-lg-12"><p id="msg">[msg]</p></div>
+
+            <input type="submit" value="[edit-9]" name="save" class="btn  fl-btn color-bg" />
+            <input type="hidden" value="save"  name="updatedate" />            
+          </div>
+      </div>
+
+      </form>
+    </div>
+  </div>
+</section>
+<div class="clear"></div>
+
+<script>
+function OpenUploadimage(){
+  document.getElementById("image").click();
+}
+var loadImage = function(event) {
+	var image = document.getElementById('output-image');
+    image.innerHTML = '';
+    for(var i=0;i< event.target.files.length;i++){
+        image.innerHTML += "<img class='img-output' src='"+ URL.createObjectURL(event.target.files[i])  +"' />";
+    }
+    
+};
+</script>

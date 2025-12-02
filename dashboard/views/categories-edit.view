@@ -1,0 +1,216 @@
+<script>
+function OpenUploadimage(){
+  document.getElementById("image").click();
+}
+
+function OpenUploadimageApp(){
+  document.getElementById("image-app").click();
+}
+
+function OpenUploadimageGifApp(){
+  document.getElementById("image-gif").click();
+}
+
+function OpenUploadimageGifEn(){
+  document.getElementById("image-gif-en").click();
+}
+
+var loadImageGif = function(event) {
+	var image = document.getElementById('output-image-gif');
+    image.innerHTML = '';
+    for(var i=0;i< event.target.files.length;i++){
+        image.innerHTML += "<img class='img-output' src='"+ URL.createObjectURL(event.target.files[i])  +"' />";
+    }
+};
+var loadImageGifEn = function(event) {
+	var image = document.getElementById('output-image-gif-en');
+    image.innerHTML = '';
+    for(var i=0;i< event.target.files.length;i++){
+        image.innerHTML += "<img class='img-output' src='"+ URL.createObjectURL(event.target.files[i])  +"' />";
+    }
+};
+
+$( document ).ready(function() {
+  let parent_id = $("#old_parent_id").val();
+  if(parent_id != "0"){
+    $("#check-parent-2").click();
+    $("#div_parent_id").css("display" , "block");
+  }else{
+    $("#div_parent_id").css("display" , "none");
+    document.getElementById("parent_id").value="0";
+  }
+    $('input[name="parent"]').on('change', '', function (e) {
+        $('input[name="parent"]:checked').each(function () {
+            let value = $(this).val();
+
+            if(value == "2"){
+                $("#div_parent_id").css("display" , "block");
+            }else{
+               $("#div_parent_id").css("display" , "none");
+               document.getElementById("parent_id").value="0";
+            }
+        });
+    });
+});
+</script>
+
+
+<script>
+$( document ).ready(function() {
+  let old_is_active = $("#old_is_active").val();
+  if(old_is_active == "1"){
+    $( "#slider-is-active" ).click();
+    $("#is_active").val("1");
+  }
+  $( "#slider-is-active" ).on( "change", function() {
+    let is_active = $("#is_active").val();
+    if(is_active == "1") { 
+     $("#is_active").prop('checked' , ""); 
+     $("#is_active").val('0'); 
+    }
+    else {
+     $("#is_active").prop('checked' , "checked"); 
+     $("#is_active").val('1'); 
+    }
+  });
+
+
+  let old_show_home = $("#old_show_home").val();
+  if(old_show_home == "1"){
+    $( "#slider-is-home" ).click();
+    $("#is_show_home").val("1");
+  }
+  $( "#slider-is-home" ).on( "change", function() {
+    let is_show_home = $("#is_show_home").val();
+    if(is_show_home == "1") { 
+     $("#is_show_home").prop('checked' , ""); 
+     $("#is_show_home").val('0'); 
+    }
+    else {
+     $("#is_show_home").prop('checked' , "checked"); 
+     $("#is_show_home").val('1'); 
+    }
+  });
+
+});
+</script>
+
+<div class="col-md-12">
+      <div class="card mb-4">
+          <h5 class="card-header row">
+            <div class="col-md-10"> <span>  [categories-edit-1]</span><a  class="menu_back" style="display: none;"><i class='bx bx-chevron-left'  class="arrow-back"></i></a></div>
+            <div class="col-md-2 cell-left">
+              <a href="javascript:void(0);" onclick="goBack();" class="btn btn-back btn-sm">العودة</a>
+            </div>
+          </h5>
+      <div class="card-body">
+        <form class="form row" action="[language]/[pagename]" onsubmit="return validate();" method="post" enctype="multipart/form-data">
+        <input type="hidden" id="id" name="id" value="[request_id]" /> 
+        <input type="hidden" id="old_parent_id" name="old_parent_id" value="[old_parent_id]" /> 
+        <hr />
+        <div class="col-md-6">
+          <b>  [categories-edit-2] </b>
+          <div style="width:70%; margin:auto;">
+
+           <label class="check-pay active" id="check-parent-1"> 
+                <input type="radio" id="pay_1" checked="checked" value="1" name="parent">
+                <span class="checkmark"></span>
+                <p>[categories-edit-3]</p>
+            </label>
+
+            <label class="check-pay" id="check-parent-2"> 
+                <input type="radio" id="pay_2" value="2" name="parent">
+                <span class="checkmark"></span>
+                <p>[categories-edit-4]</p>
+            </label>
+            </div>
+        </div>
+        <div class="col-md-6">
+          <div id="div_parent_id" style="display: none;">
+            <b> [categories-edit-5] </b>
+            <select id="parent_id" name="categories">[html_cat]</select>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <b>  [categories-edit-6] </b>
+          <input type="text"   id="name_en" name="name_en" data-require="true" data-send="true"  placeholder="الاسم بالانجليزي" value="[name_en]" />
+        </div>
+        <div class="col-md-6">
+          <b>  [categories-edit-7] </b>
+          <input type="text"   id="name_ar" name="name_ar"  data-require="true" data-send="true"  placeholder="الاسم بالعربي" value="[name_ar]" />
+        </div>
+        
+  
+        <div class="col-md-6"> 
+          <b>    [categories-edit-8] </b>
+          <a  href="javascript:void(0);" class="btn-upload" onclick="OpenUploadimage();">[categories-edit-9]</a>
+          <input type="file" id="image" name="image" onchange="loadImage(event);"  multiple class="hidden"/>
+          <div><img class="img-output" src="../[old_image]"></div>
+          <div id="output-image"></div>
+          <input type="text"   id="old_image" name="old_image" value="[old_image]" style="display: none;"/>
+        </div>
+
+    <div class="col-md-6"> 
+      <b> <span class="en">Icon App</span> <span class="ar">ايقونه التطبيق</span></b>
+      <a  href="javascript:void(0);" class="btn-upload" onclick="OpenUploadimageApp();">[categories-edit-9]</a>
+      <div><img class="img-output" src="../[old_image_app]"></div>
+      <input type="file" id="image-app" name="image-app" onchange="loadImageApp(event);"  multiple class="hidden"/>
+      <p>[img_app_err]</p>
+      <div id="output-image-app"></div>
+      <input type="hidden"   id="old_image_app" name="old_image_app" value="[old_image_app]" style="display: none;"/>
+    </div>
+
+    <div class="col-md-6"> 
+      <b> <span class="en">Sign language ( arabic ) </span> <span class="ar">حركه الاشاره بالعربية</span></b>
+      <a  href="javascript:void(0);" class="btn-upload" onclick="OpenUploadimageGifApp();">[categories-edit-9]</a>
+      <div><img class="img-output" src="../[old_image_gif]"></div>
+      <input type="file" id="image-gif" name="image-gif" onchange="loadImageGif(event);"  multiple class="hidden"/>
+      <p>[img_app_err]</p>
+      <div id="output-image-gif"></div>
+      <input type="hidden"   id="old_image_gif" name="old_image_gif" value="[old_image_gif]" style="display: none;"/>
+    </div>
+
+     <div class="col-md-6"> 
+      <b> <span class="en">Sign language ( english ) </span> <span class="ar">حركه الاشاره بالانجليزي</span></b>
+      <a  href="javascript:void(0);" class="btn-upload" onclick="OpenUploadimageGifEn();">[categories-edit-9]</a>
+      <div><img class="img-output" src="../[old_image_gif_en]"></div>
+      <input type="file" id="image-gif-en" name="image-gif-en" onchange="loadImageGifEn(event);"  multiple class="hidden"/>
+      <p>[img_app_err]</p>
+      <div id="output-image-gif-en"></div>
+      <input type="hidden"   id="old_image_gif_en" name="old_image_gif_en" value="[old_image_gif_en]" style="display: none;"/>
+    </div>
+
+    <div class="col-md-6">
+      <input type="hidden"   id="old_show_home" name="old_show_home"  value="[old_show_home]" />
+      <b class="label-small" style="width: 50% !important; margin-bottom: 0px !important; margin-left: 20px;"> 
+            <span class="en">Show In Home Page</span>
+            <span class="ar">العرض في الصفحه الرئيسية</span>
+      </b>  
+      <label class="switch" style="float:left !important; top:20px;" id="slider-is-home"> 
+          <input type="checkbox" id="is_show_home" name="is_show_home" value="0" />
+          <span class="slider round"></span>
+      </label>
+    </div>
+
+    <div class="col-md-6">
+      <b class="label-small">[categories-edit-10]</b>
+      <input type="hidden"   id="old_is_active" name="old_is_active"  value="[old_is_active]" />
+      <label class="switch" id="slider-is-active">
+        <input type="checkbox" id="is_active" name="is_active" value="0" />
+        <span class="slider round"></span>
+      </label>
+    </div>
+
+       
+        <hr />
+        <div class="row justify-content-md-center">
+          <p id="msg">[msg]</p>
+          <div class="col-md-2">
+            <input type="submit" value="[categories-edit-17]"    class="btn btn-primary btn-1"  name="save" />
+            <input type="hidden" value="save"     name="saverequest" />
+          </div>
+        </div>
+        </form>
+      </div>
+      </div>
+      </div>

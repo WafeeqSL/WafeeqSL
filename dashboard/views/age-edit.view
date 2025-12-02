@@ -1,0 +1,60 @@
+
+<div class="col-md-12">
+      <div class="card mb-4">
+          <h5 class="card-header row">
+            <div class="col-md-10"> 
+              <span class="en"> Age periods </span>
+              <span class="ar"> فترات الاعمار </span>
+              <a  class="menu_back" style="display: none;">
+              <i class='bx bx-chevron-left'  class="arrow-back"></i>
+              </a>
+            </div>
+            <div class="col-md-2 cell-left">
+              <a href="javascript:void(0);" onclick="goBack();" class="btn btn-back btn-sm">
+                <span class="en">Back</span>
+                <span class="ar">العودة</span>
+              </a>
+            </div>
+          </h5>
+      <div class="card-body">
+        <form class="form" action="[language]/[pagename]/[request_id]" onsubmit="return validate();" method="post" enctype="multipart/form-data">
+          <hr />
+<input type="hidden" name="id" id="id" value="[request_id]" />
+      <div class="row">
+        <div class="col-md-8">
+          <b> 
+            <span class="en">Name of Age ( english )</span>
+            <span class="ar">اسم الفتره باللغه الانجليزية</span>
+          </b>
+          <input type="text"   id="title_en" name="title_en" value="[title_en]" />
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-8">
+          <b> 
+            <span class="en">Name of Age ( english )</span>
+            <span class="ar">اسم الفتره باللغه الانجليزية</span>
+          </b>
+          <input type="text"  id="title_ar" name="title_ar" value="[title_ar]" />
+        </div>
+       </div>
+       
+        <hr />
+        <div class="row justify-content-md-center">
+        <p id="msg">[msg]</p>
+          <div class="col-md-2">
+          
+          <input type="submit" value="[age-edit-1]"    class="btn btn-primary btn-1"    name="save" />
+          <input type="hidden" value="save"   name="saverequest" />
+          </div>
+        </div>
+        </form>
+
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+      </div>
+      </div>
+      </div>

@@ -1,0 +1,319 @@
+<div class="row">
+  <div class="col-md-12">
+    <h4 class="fw-bold py-3 mb-4">
+      <span class="en">Add New Coupon</span>
+      <span class="ar">إضافة كوبون جديد</span>
+    </h4>
+  </div>
+</div>
+
+[message]
+
+<div class="row">
+  <div class="col-md-12">
+    <div class="card">
+      <div class="card-header d-flex align-items-center justify-content-between">
+        <h5 class="mb-0">
+          <span class="en">Coupon Details</span>
+          <span class="ar">تفاصيل الكوبون</span>
+        </h5>
+        <small class="text-muted float-end">
+          <a href="[lang]/coupons" class="btn btn-outline-secondary btn-sm">
+            <i class="bx bx-arrow-back"></i>
+            <span class="en">Back to Coupons</span>
+            <span class="ar">العودة للكوبونات</span>
+          </a>
+        </small>
+      </div>
+
+      <div class="card-body">
+        <form method="POST" action="">
+          <div class="row">
+
+            <!-- === BASIC INFORMATION === -->
+            <div class="col-md-6">
+              <h6 class="text-primary">
+                <span class="en">Basic Information</span>
+                <span class="ar">المعلومات الأساسية</span>
+              </h6>
+
+              <div class="mb-3">
+                <label class="form-label" for="code">
+                  <span class="en">Coupon Code *</span>
+                  <span class="ar">كود الكوبون *</span>
+                </label>
+                <input type="text" class="form-control" id="code" name="code" value="[code]" 
+                       placeholder="[code_placeholder]" required style="text-transform: uppercase;">
+                <small class="text-muted">
+                  <span class="en">Unique code that customers will enter</span>
+                  <span class="ar">كود فريد سيدخله العملاء</span>
+                </small>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label" for="name_en">
+                  <span class="en">Name (English) *</span>
+                  <span class="ar">الاسم (إنجليزي) *</span>
+                </label>
+                <input type="text" class="form-control" id="name_en" name="name_en" 
+                       value="[name_en]" placeholder="[name_en_placeholder]" required>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label" for="name_ar">
+                  <span class="en">Name (Arabic) *</span>
+                  <span class="ar">الاسم (عربي) *</span>
+                </label>
+                <input type="text" class="form-control" id="name_ar" name="name_ar" 
+                       value="[name_ar]" placeholder="[name_ar_placeholder]" required>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label" for="description_en">
+                  <span class="en">Description (English)</span>
+                  <span class="ar">الوصف (إنجليزي)</span>
+                </label>
+                <textarea class="form-control" id="description_en" name="description_en" rows="3" 
+                          placeholder="[desc_en_placeholder]">[description_en]</textarea>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label" for="description_ar">
+                  <span class="en">Description (Arabic)</span>
+                  <span class="ar">الوصف (عربي)</span>
+                </label>
+                <textarea class="form-control" id="description_ar" name="description_ar" rows="3" 
+                          placeholder="[desc_ar_placeholder]">[description_ar]</textarea>
+              </div>
+            </div>
+
+            <!-- === DISCOUNT SETTINGS === -->
+            <div class="col-md-6">
+              <h6 class="text-primary">
+                <span class="en">Discount Settings</span>
+                <span class="ar">إعدادات الخصم</span>
+              </h6>
+
+              <div class="mb-3">
+                <label class="form-label" for="discount_type">
+                  <span class="en">Discount Type *</span>
+                  <span class="ar">نوع الخصم *</span>
+                </label>
+                <select class="form-control" id="discount_type" name="discount_type" required>
+                  <option value="percentage" [discount_type_percentage_selected]>Percentage (%)</option>
+                  <option value="fixed" [discount_type_fixed_selected]>Fixed Amount (SAR)</option>
+                </select>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label" for="discount_value">
+                  <span class="en">Discount Value *</span>
+                  <span class="ar">قيمة الخصم *</span>
+                </label>
+                <div class="input-group">
+                  <input type="number" class="form-control" id="discount_value" name="discount_value" 
+                         value="[discount_value]" step="0.01" min="0" required>
+                  <span class="input-group-text" id="discount_unit">%</span>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label" for="min_amount">
+                  <span class="en">Minimum Order Amount (SAR)</span>
+                  <span class="ar">الحد الأدنى للطلب (ريال)</span>
+                </label>
+                <input type="number" class="form-control" id="min_amount" name="min_amount" 
+                       value="[min_amount]" step="0.01" min="0" placeholder="0 = No minimum">
+                <small class="text-muted">
+                  <span class="en">Minimum amount required to use this coupon</span>
+                  <span class="ar">الحد الأدنى المطلوب لاستخدام الكوبون</span>
+                </small>
+              </div>
+
+              <div class="mb-3" id="max_discount_field">
+                <label class="form-label" for="max_discount">
+                  <span class="en">Maximum Discount (SAR)</span>
+                  <span class="ar">الحد الأقصى للخصم (ريال)</span>
+                </label>
+                <input type="number" class="form-control" id="max_discount" name="max_discount" 
+                       value="[max_discount]" step="0.01" min="0" placeholder="0 = No limit">
+                <small class="text-muted">
+                  <span class="en">Maximum discount amount for percentage coupons</span>
+                  <span class="ar">الحد الأقصى للخصم في الكوبونات النسبية</span>
+                </small>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label" for="usage_limit">
+                  <span class="en">Usage Limit</span>
+                  <span class="ar">حد الاستخدام</span>
+                </label>
+                <input type="number" class="form-control" id="usage_limit" name="usage_limit" 
+                       value="[usage_limit]" min="1" placeholder="Leave empty for unlimited">
+                <small class="text-muted">
+                  <span class="en">Total number of times this coupon can be used</span>
+                  <span class="ar">إجمالي عدد مرات استخدام الكوبون</span>
+                </small>
+              </div>
+            </div>
+          </div>
+
+          <hr>
+
+          <div class="row">
+            <!-- === VALIDITY PERIOD === -->
+            <div class="col-md-6">
+              <h6 class="text-primary">
+                <span class="en">Validity Period</span>
+                <span class="ar">فترة الصلاحية</span>
+              </h6>
+
+              <div class="mb-3">
+                <label class="form-label" for="valid_from">
+                  <span class="en">Valid From *</span>
+                  <span class="ar">صالح من *</span>
+                </label>
+                <input type="date" class="form-control" id="valid_from" name="valid_from" 
+                       value="[valid_from]" required>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label" for="valid_until">
+                  <span class="en">Valid Until *</span>
+                  <span class="ar">صالح حتى *</span>
+                </label>
+                <input type="date" class="form-control" id="valid_until" name="valid_until" 
+                       value="[valid_until]" required>
+              </div>
+            </div>
+
+            <!-- === APPLICABLE TO === -->
+            <div class="col-md-6">
+              <h6 class="text-primary">
+                <span class="en">Applicable To</span>
+                <span class="ar">ينطبق على</span>
+              </h6>
+
+              <div class="mb-3">
+                <label class="form-label" for="applicable_to">
+                  <span class="en">Apply To *</span>
+                  <span class="ar">ينطبق على *</span>
+                </label>
+                <select class="form-control" id="applicable_to" name="applicable_to" required>
+                  <option value="all" [applicable_to_all_selected]>
+                    <span class="en">All Courses</span>
+                    <span class="ar">جميع الدورات</span>
+                  </option>
+                  <option value="specific_courses" [applicable_to_courses_selected]>
+                    <span class="en">Specific Courses</span>
+                    <span class="ar">دورات محددة</span>
+                  </option>
+                  <option value="specific_categories" [applicable_to_categories_selected]>
+                    <span class="en">Specific Categories</span>
+                    <span class="ar">تصنيفات محددة</span>
+                  </option>
+                </select>
+              </div>
+
+              <!-- Specific Courses Field -->
+              <div class="mb-3" id="courses_field" style="display: none;">
+                <label class="form-label" for="applicable_courses">
+                  <span class="en">Select Courses</span>
+                  <span class="ar">اختر الدورات</span>
+                </label>
+                <select class="form-control" id="applicable_courses" name="applicable_courses[]" multiple size="6">
+                  [html_courses]
+                </select>
+                <small class="text-muted">
+                  <span class="en">Hold Ctrl/Cmd to select multiple</span>
+                  <span class="ar">اضغط Ctrl/Cmd لتحديد أكثر من واحد</span>
+                </small>
+              </div>
+
+              <!-- Specific Categories Field -->
+              <div class="mb-3" id="categories_field" style="display: none;">
+                <label class="form-label" for="applicable_categories">
+                  <span class="en">Select Categories</span>
+                  <span class="ar">اختر التصنيفات</span>
+                </label>
+                <select class="form-control" id="applicable_categories" name="applicable_categories[]" multiple size="6">
+                  [html_categories]
+                </select>
+                <small class="text-muted">
+                  <span class="en">Hold Ctrl/Cmd to select multiple</span>
+                  <span class="ar">اضغط Ctrl/Cmd لتحديد أكثر من واحد</span>
+                </small>
+              </div>
+            </div>
+          </div>
+
+          <hr>
+
+          <!-- === SUBMIT BUTTONS === -->
+          <div class="row">
+            <div class="col-md-12 text-end">
+              <button type="submit" name="save" class="btn btn-primary">
+                <i class="bx bx-save"></i>
+                <span class="en">Create Coupon</span>
+                <span class="ar">إنشاء الكوبون</span>
+              </button>
+              <a href="[lang]/coupons" class="btn btn-outline-secondary ms-2">
+                <span class="en">Cancel</span>
+                <span class="ar">إلغاء</span>
+              </a>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- === JAVASCRIPT: Toggle Fields === -->
+<script>
+function toggleDiscountFields() {
+  const type = document.getElementById('discount_type').value;
+  const unit = document.getElementById('discount_unit');
+  const maxField = document.getElementById('max_discount_field');
+
+  if (type === 'percentage') {
+    unit.textContent = '%';
+    maxField.style.display = 'block';
+  } else {
+    unit.textContent = 'SAR';
+    maxField.style.display = 'none';
+  }
+}
+
+function toggleApplicableItems() {
+  const value = document.getElementById('applicable_to').value;
+  const coursesField = document.getElementById('courses_field');
+  const categoriesField = document.getElementById('categories_field');
+
+  // Hide both
+  coursesField.style.display = 'none';
+  categoriesField.style.display = 'none';
+
+  // Show correct one
+  if (value === 'specific_courses') {
+    coursesField.style.display = 'block';
+  } else if (value === 'specific_categories') {
+    categoriesField.style.display = 'block';
+  }
+}
+
+// Auto-uppercase coupon code
+document.getElementById('code')?.addEventListener('input', function() {
+  this.value = this.value.toUpperCase();
+});
+
+// Initialize on load
+document.addEventListener('DOMContentLoaded', function() {
+  toggleDiscountFields();
+  toggleApplicableItems();
+
+  // Attach change listeners
+  document.getElementById('discount_type').addEventListener('change', toggleDiscountFields);
+  document.getElementById('applicable_to').addEventListener('change', toggleApplicableItems);
+});
+</script>

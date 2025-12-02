@@ -1,0 +1,89 @@
+
+<script>
+$( document ).ready(function() {
+  let old_is_active = $("#old_is_active").val();
+  if(old_is_active == "1"){
+    $( "#slider-is-active" ).click();
+    $("#is_active").val("1");
+  }
+  $( "#slider-is-active" ).on( "change", function() {
+    let is_active = $("#is_active").val();
+    if(is_active == "1") { 
+     $("#is_active").prop('checked' , ""); 
+     $("#is_active").val('0'); 
+    }
+    else {
+     $("#is_active").prop('checked' , "checked"); 
+     $("#is_active").val('1'); 
+    }
+  });
+});
+
+</script>
+
+<div class="col-md-12">
+      <div class="card mb-4">
+          <h5 class="card-header row">
+            <div class="col-md-10"> 
+              <span class="en"> Related Course with zoom </span>
+              <span class="ar"> تعديل الربط بين الكروس و ZOOM </span>
+              <a  class="menu_back" style="display: none;">
+              <i class='bx bx-chevron-left'  class="arrow-back"></i>
+              </a>
+            </div>
+            <div class="col-md-2 cell-left">
+              <a href="javascript:void(0);" onclick="goBack();" class="btn btn-back btn-sm">
+                <span class="en">Back</span>
+                <span class="ar">العودة</span>
+              </a>
+            </div>
+          </h5>
+      <div class="card-body">
+        <form class="form " action="[language]/[pagename]/[request_id]" onsubmit="return validate();" method="post" enctype="multipart/form-data">
+        <hr />
+        <div class="row">
+        <input type="hidden" id="id" name="id" value="[request_id]" /> 
+        <div class="col-md-6">
+          <b> 
+            <span class="en">Choose Course</span>
+            <span class="ar">اختار الدوره التدريبة</span>
+          </b>
+          <select id="course_id" name="courses" data-require="true">[html_courses]</select>
+        </div>
+        </div>
+        <div class="row">
+        <div class="col-md-6">
+          <b> 
+            <span class="en">Choose Zoom</span>
+            <span class="ar">اختار الاجتماع</span>
+          </b>
+          <select id="zoom_id" name="zoom" data-require="true">[html_zoom]</select>
+        </div>
+        </div>
+ <div class="row">
+        <div class="col-md-6">
+          <b class="label-small"> 
+            <span class="en">Is Active</span>
+            <span class="ar">هل مفعل ام لا ؟</span>
+          </b>
+          <input type="hidden"   id="old_is_active" name="old_is_active"  value="[old_is_active]" />
+          <label class="switch" id="slider-is-active">
+            <input type="checkbox" id="is_active" name="is_active" value="0" />
+            <span class="slider round"></span>
+          </label>
+        </div>
+        </div>
+       
+        <hr />
+        <div class="row justify-content-md-center">
+        <p id="msg">[msg]</p>
+          <div class="col-md-2">
+          
+          <input type="submit" value="[course-zoom-edit-1]"    class="btn btn-primary btn-1"    name="save" />
+          <input type="hidden" value="save"   name="saverequest" />
+          </div>
+        </div>
+        </form>
+      </div>
+      </div>
+      </div>
